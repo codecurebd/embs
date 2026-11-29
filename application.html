@@ -328,24 +328,73 @@ tailwind.config = {
       <div id="reviewBody" class="space-y-2 text-sm"></div>
     </div>
 
-    <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-2xl p-5">
-      <div class="flex items-start justify-between mb-3 gap-3">
-        <div class="min-w-0">
-          <p class="text-xs text-rose-300 font-bold uppercase tracking-wider">bKash Cash In</p>
-          <p class="text-xl sm:text-2xl font-extrabold tracking-wider mt-1">01860319433</p>
+    <!-- Temporary payment notice -->
+    <div class="bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-300 rounded-2xl p-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 grid place-items-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/>
+          </svg>
         </div>
-        <button type="button" onclick="copyBkash()" class="bg-white text-slate-900 hover:bg-slate-100 text-xs font-bold px-3 py-2 rounded-lg shrink-0">কপি</button>
-      </div>
-      <div class="text-xs bg-rose-500/20 rounded-lg px-3 py-2 text-rose-100 flex items-center gap-1.5">
-        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/></svg>
-        শুধুমাত্র Cash in করুন, Send money / Cash Out নয়
+        <div class="min-w-0">
+          <p class="font-extrabold text-sm text-amber-900">অস্থায়ী পেমেন্ট পদ্ধতি — নভেম্বর ২০২৬</p>
+          <p class="text-xs text-amber-800 mt-1.5 leading-relaxed">
+            bKash-এর <b>Receive Money লিমিট শেষ</b> হওয়ায় এই মাসে শুধুমাত্র <b>Cash In</b> গ্রহণ করা হচ্ছে। <b>ডিসেম্বর থেকে আবার Send Money চালু</b> হবে। নিচের ধাপগুলো সঠিকভাবে অনুসরণ করুন।
+          </p>
+        </div>
       </div>
     </div>
 
+    <!-- Process steps -->
     <div class="bg-white rounded-2xl border border-slate-200 p-5">
-      <label class="text-xs font-bold text-slate-700 mb-1 block">যে নম্বর থেকে টাকা পাঠিয়েছেন <span class="text-rose-500">*</span></label>
-      <input type="tel" id="senderNumber" class="input" placeholder="01XXXXXXXXX" maxlength="11" inputmode="numeric" />
-      <p class="err-msg" id="senderNumber-err">সঠিক বিকাশ এজেন্ট নাম্বার দিন</p>
+      <h3 class="font-extrabold text-sm mb-4 flex items-center gap-2">
+        <span class="w-8 h-8 rounded-lg bg-brand-100 text-brand-700 grid place-items-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2"/>
+          </svg>
+        </span>
+        পেমেন্ট প্রসেস — মাত্র ৩ ধাপে
+      </h3>
+      <div class="space-y-3">
+        <div class="flex gap-3">
+          <span class="w-7 h-7 rounded-full bg-brand-600 text-white grid place-items-center text-xs font-extrabold shrink-0 mt-0.5">১</span>
+          <div class="min-w-0 flex-1">
+            <p class="font-bold text-sm text-slate-900">প্রথমে অর্ডার প্লেস করুন</p>
+            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">নিচের <b>"অর্ডার কনফার্ম করুন"</b> বাটনে ক্লিক করুন। <b>অর্ডারের আগে কোনো পেমেন্ট দিতে হবে না</b>।</p>
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <span class="w-7 h-7 rounded-full bg-brand-600 text-white grid place-items-center text-xs font-extrabold shrink-0 mt-0.5">২</span>
+          <div class="min-w-0 flex-1">
+            <p class="font-bold text-sm text-slate-900">১০ মিনিটের মধ্যে Cash In করুন</p>
+            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">নিকটস্থ <b>বিকাশ এজেন্টের</b> কাছে গিয়ে <b>01860319433</b> নম্বরে <b>Cash In</b> করুন। <span class="text-rose-600 font-semibold">(Send Money নয়!)</span></p>
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <span class="w-7 h-7 rounded-full bg-brand-600 text-white grid place-items-center text-xs font-extrabold shrink-0 mt-0.5">৩</span>
+          <div class="min-w-0 flex-1">
+            <p class="font-bold text-sm text-slate-900">পেমেন্ট ভেরিফাই করুন</p>
+            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">এজেন্ট নম্বরের <b>শেষ ৩ ডিজিট</b> ও <b>ইমার্জেন্সি নম্বর</b> দিয়ে ভেরিফাই করুন। কাজ সাথে সাথে শুরু হবে।</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- bKash number -->
+    <div class="bg-gradient-to-br from-rose-600 to-rose-700 text-white rounded-2xl p-5">
+      <div class="flex items-start justify-between mb-3 gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-bold uppercase tracking-wider text-rose-200">bKash Cash In Number</p>
+          <p class="text-2xl font-extrabold tracking-wider mt-1">01860319433</p>
+        </div>
+        <button type="button" onclick="copyBkash()" class="bg-white text-slate-900 hover:bg-slate-100 text-xs font-bold px-3 py-2 rounded-lg shrink-0">কপি</button>
+      </div>
+      <div class="text-xs bg-white/20 rounded-lg px-3 py-2 text-white flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/>
+        </svg>
+        <span><b>শুধুমাত্র Cash In</b> — Send Money বা Cash Out নয়</span>
+      </div>
     </div>
 
     <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 flex items-start gap-3">
@@ -372,7 +421,7 @@ tailwind.config = {
 
     <div class="flex gap-2">
       <button type="button" onclick="goStep(3)" class="flex-1 bg-white border-2 border-slate-200 text-slate-700 font-bold py-3.5 rounded-2xl">← পিছনে</button>
-      <button type="button" id="submitBtn" class="flex-[2] bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-4 rounded-2xl shadow-lg shadow-emerald-600/30 transition active:scale-[.98]">অর্ডার সাবমিট করুন</button>
+      <button type="button" id="submitBtn" class="flex-[2] bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-4 rounded-2xl shadow-lg shadow-emerald-600/30 transition active:scale-[.98]">অর্ডার কনফার্ম করুন</button>
     </div>
   </section>
 
@@ -391,12 +440,12 @@ tailwind.config = {
   </div>
 </div>
 
-<button type="button" id="chatToggleBtn" class="fixed bottom-24 right-4 w-14 h-14 bg-brand-600 hover:bg-brand-700 text-white rounded-full grid place-items-center shadow-xl z-40 transition hover:scale-105 active:scale-95" aria-label="Support chat">
+<button type="button" id="chatToggleBtn" class="fixed bottom-24 right-4 w-14 h-14 bg-brand-600 hover:bg-brand-700 text-white rounded-full grid place-items-center shadow-xl z-[90] transition hover:scale-105 active:scale-95" aria-label="Support chat">
   <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.9 9.9 0 0 1-4-.8L3 21l1.2-3.6A7.9 7.9 0 0 1 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8Z"/></svg>
   <span id="chatBadge" class="hidden absolute -top-1 -right-1 min-w-[20px] bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border-2 border-white">0</span>
 </button>
 
-<div id="chatPanel" class="fixed bottom-24 right-4 z-50 hidden w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+<div id="chatPanel" class="fixed bottom-24 right-4 z-[90] hidden w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
   <div class="flex items-center justify-between gap-3 bg-gradient-to-r from-brand-700 to-brand-900 px-4 py-3 text-white">
     <div class="flex items-center gap-2.5">
       <span class="grid h-8 w-8 place-items-center rounded-full bg-white/15">
@@ -422,6 +471,115 @@ tailwind.config = {
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.3 3.7a1 1 0 0 1 1.3-1.2l16.4 8.4a1 1 0 0 1 0 1.8L4.6 21.5a1 1 0 0 1-1.3-1.2L6 12Zm0 0h6"/></svg>
     </button>
   </form>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- PAYMENT VERIFY MODAL (fresh + gate mode)                     -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="verifyModal" class="fixed inset-0 z-[80] hidden overflow-y-auto bg-slate-900/85 backdrop-blur-sm">
+  <div class="flex min-h-full items-center justify-center p-4">
+    <div class="w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl anim-in">
+
+      <!-- Header -->
+      <div id="verifyHeader" class="bg-gradient-to-r from-emerald-600 to-emerald-500 px-5 py-4 text-white">
+        <div class="flex items-start gap-3">
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/20">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/>
+            </svg>
+          </span>
+          <div class="min-w-0 flex-1">
+            <h3 id="verifyTitle" class="text-base font-extrabold leading-tight sm:text-lg">অর্ডার সফলভাবে জমা হয়েছে</h3>
+            <p id="verifySub" class="mt-0.5 text-xs text-emerald-50 sm:text-sm">১০ মিনিটের মধ্যে পেমেন্ট সম্পন্ন করুন</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-5 space-y-4">
+
+        <!-- Order summary -->
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-slate-500">অর্ডার আইডি</span>
+            <span id="verifyOrderId" class="font-mono font-extrabold text-slate-900 break-all text-right">—</span>
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-slate-500">মোট পরিশোধ</span>
+            <span id="verifyAmount" class="text-lg font-extrabold text-brand-700">৳ —</span>
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-slate-500">আবেদনকারী</span>
+            <span id="verifyApplicant" class="font-semibold text-slate-800 text-right">—</span>
+          </div>
+        </div>
+
+        <!-- bKash cash-in reminder -->
+        <div class="rounded-xl bg-gradient-to-br from-rose-600 to-rose-700 p-4 text-white">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-rose-200">bKash Cash In</p>
+              <p class="text-2xl font-extrabold tracking-wider mt-1">01860319433</p>
+            </div>
+            <button type="button" onclick="copyBkash()" class="bg-white text-slate-900 text-xs font-bold px-3 py-2 rounded-lg shrink-0">কপি</button>
+          </div>
+          <p class="mt-2 text-[11px] leading-relaxed text-rose-100">
+            <b>১০ মিনিটের মধ্যে</b> নিকটস্থ বিকাশ এজেন্ট থেকে <b>Cash In</b> করুন। Send Money নয়।
+          </p>
+        </div>
+
+        <!-- Verify form (hidden after verify) -->
+        <div id="verifyFormSection" class="space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-brand-100 text-brand-700 grid place-items-center text-[11px] font-extrabold">✓</span>
+            <p class="text-sm font-extrabold text-slate-900">পেমেন্ট ভেরিফিকেশন</p>
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-bold text-slate-700">বিকাশ এজেন্ট নম্বরের শেষ ৩ ডিজিট <span class="text-rose-500">*</span></label>
+            <input type="text" id="agentLast3" maxlength="3" inputmode="numeric" class="input" placeholder="যেমন: 762" />
+            <p class="err-msg" id="agentLast3-err">৩ ডিজিট দিন</p>
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-bold text-slate-700">ইমার্জেন্সি যোগাযোগ নম্বর <span class="text-rose-500">*</span></label>
+            <input type="tel" id="emergencyPhone" maxlength="11" inputmode="numeric" class="input" placeholder="01XXXXXXXXX" />
+            <p class="err-msg" id="emergencyPhone-err">সঠিক ১১ ডিজিট নম্বর দিন</p>
+          </div>
+          <button type="button" id="verifySubmitBtn" class="w-full rounded-xl bg-emerald-600 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-emerald-600/30 transition hover:bg-emerald-700 active:scale-[.98]">
+            পেমেন্ট ভেরিফাই করুন
+          </button>
+        </div>
+
+        <!-- Success state (hidden initially) -->
+        <div id="verifySuccessSection" class="hidden rounded-xl border-2 border-emerald-200 bg-emerald-50 p-4 text-center">
+          <span class="mx-auto grid h-12 w-12 place-items-center rounded-full bg-emerald-500 text-white">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+          </span>
+          <p class="mt-2 text-sm font-extrabold text-emerald-900">পেমেন্ট ভেরিফিকেশন জমা হয়েছে</p>
+          <p class="mt-1 text-xs text-emerald-700">আমরা যাচাই করে দ্রুত কাজ শুরু করব। প্রয়োজনে সাপোর্ট চ্যাটে যোগাযোগ করুন।</p>
+        </div>
+
+        <!-- Pre-verify actions (cancel / new app / support) -->
+        <div id="verifyGateActions" class="space-y-2 border-t border-slate-200 pt-3">
+          <button type="button" data-open-chat class="w-full rounded-xl border-2 border-brand-200 bg-brand-50 py-3 text-xs font-bold text-brand-700 transition hover:bg-brand-100">সাপোর্ট চ্যাটে যোগাযোগ</button>
+          <div class="flex gap-2">
+            <button type="button" id="cancelOrderBtn" class="flex-1 rounded-xl border-2 border-rose-200 bg-rose-50 py-3 text-xs font-bold text-rose-700 transition hover:bg-rose-100">অর্ডার বাতিল</button>
+            <button type="button" id="newApplicationBtn" class="flex-1 rounded-xl border-2 border-brand-200 bg-brand-50 py-3 text-xs font-bold text-brand-700 transition hover:bg-brand-100">নতুন আবেদন</button>
+          </div>
+        </div>
+
+        <!-- Post-verify actions (invoice / support) -->
+        <div id="verifyFreshActions" class="hidden space-y-2 border-t border-slate-200 pt-3">
+          <button type="button" id="viewInvoiceBtn" class="w-full rounded-xl border-2 border-slate-200 bg-slate-50 py-3 text-xs font-bold text-slate-700 transition hover:bg-slate-100">ইনভয়েস দেখুন / প্রিন্ট</button>
+          <button type="button" data-open-chat class="w-full rounded-xl border-2 border-brand-200 bg-brand-50 py-3 text-xs font-bold text-brand-700 transition hover:bg-brand-100">সাপোর্ট চ্যাটে যোগাযোগ</button>
+        </div>
+
+        <!-- Close button (visible after verify) -->
+        <button type="button" id="closeVerifyBtn" class="hidden w-full rounded-xl bg-brand-600 py-3 text-sm font-extrabold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700">
+          ঠিক আছে
+        </button>
+
+      </div>
+    </div>
+  </div>
 </div>
 
 <div id="invoiceModal" class="fixed inset-0 z-[60] hidden overflow-y-auto bg-slate-900/70 backdrop-blur-sm">
@@ -486,7 +644,7 @@ tailwind.config = {
         <div><p class="text-xs text-slate-500">আবেদনকারী</p><p id="invCount" class="mt-0.5 font-semibold text-slate-800">—</p></div>
         <div><p class="text-xs text-slate-500">গ্রহীতার ধরন</p><p id="invAgeCategory" class="mt-0.5 font-semibold text-slate-800">—</p></div>
         <div class="col-span-2"><p class="text-xs text-slate-500">রিসিভার ইমেইল</p><p id="invEmail" class="mt-0.5 break-all font-semibold text-slate-800">—</p></div>
-        <div class="col-span-2"><p class="text-xs text-slate-500">বিকাশ পেমেন্ট নম্বর</p><p id="invSender" class="mt-0.5 font-semibold text-slate-800">—</p></div>
+        <div class="col-span-2"><p class="text-xs text-slate-500">পেমেন্ট পদ্ধতি</p><p id="invSender" class="mt-0.5 font-semibold text-slate-800">—</p></div>
       </div>
 
       <div id="invDemoWrap" class="mt-3 hidden rounded-xl border border-brand-200 bg-brand-50 px-4 py-2.5 text-xs font-semibold text-brand-800">একক গ্রাহিতা এবং প্রতিনিধির মাধ্যমে আবেদন — আমাদের টিম Account Holder / প্রতিনিধির তথ্য remove করে Birth Certificate এর গ্রাহকের তথ্য add করবে।</div>
@@ -977,9 +1135,6 @@ $('#togglePwd').addEventListener('click', () => {
 $('#landNumber').addEventListener('input', e => {
   e.target.value = digitsOnly(e.target.value).slice(0, 11);
 });
-$('#senderNumber').addEventListener('input', e => {
-  e.target.value = digitsOnly(e.target.value).slice(0, 11);
-});
 
 function showTrustInfo() {
   alert('আপনার পাসওয়ার্ড AES-256 এনক্রিপশনে সংরক্ষিত হয়। কাজ সম্পন্ন হলে স্বয়ংক্রিয়ভাবে মুছে ফেলা হয়। কোনো তৃতীয় পক্ষের সাথে শেয়ার করা হয় না।');
@@ -1037,17 +1192,80 @@ function uploadToCloudinary(file, onProgress) {
   });
 }
 
-$('#submitBtn').addEventListener('click', async () => {
-  const sender = digitsOnly($('#senderNumber').value);
-  const senderInp = $('#senderNumber');
-  const senderErr = $('#senderNumber-err');
-  if (!/^01[3-9]\d{8}$/.test(sender)) {
-    senderInp.classList.add('err'); senderErr.classList.add('show');
-    showToast('সঠিক বিকাশ এজেন্ট নম্বর দিন', 'err');
-    return;
-  }
-  senderInp.classList.remove('err'); senderErr.classList.remove('show');
+// ═══════════════════════════════════════════════
+// PENDING VERIFICATION STORAGE
+// ═══════════════════════════════════════════════
+const PENDING_KEY = 'em_pending_verification';
 
+function getPending() {
+  try {
+    const raw = localStorage.getItem(PENDING_KEY);
+    if (!raw) return null;
+    const p = JSON.parse(raw);
+    if (!p.orderId) return null;
+    if (p.createdAt && Date.now() - p.createdAt > 7 * 24 * 60 * 60 * 1000) {
+      localStorage.removeItem(PENDING_KEY); return null;
+    }
+    return p;
+  } catch { return null; }
+}
+function savePending(data) {
+  try { localStorage.setItem(PENDING_KEY, JSON.stringify(data)); } catch {}
+}
+function clearPending() {
+  try { localStorage.removeItem(PENDING_KEY); } catch {}
+}
+
+// ═══════════════════════════════════════════════
+// VERIFY MODAL — render + toggle
+// ═══════════════════════════════════════════════
+function showVerifyModal(pending, mode = 'fresh') {
+  if (!pending) return;
+
+  $('#verifyOrderId').textContent = pending.orderId || '—';
+  $('#verifyAmount').textContent = '৳ ' + toBn(pending.amount || 0);
+  $('#verifyApplicant').textContent = (pending.name || '—') + (pending.applicantCount ? ` · ${toBn(pending.applicantCount)} জন` : '');
+
+  const isVerified = !!pending.verifiedAt;
+  const isGate = mode === 'gate';
+
+  $('#verifyFormSection').classList.toggle('hidden', isVerified);
+  $('#verifySuccessSection').classList.toggle('hidden', !isVerified);
+  $('#verifyGateActions').classList.toggle('hidden', isVerified);
+  $('#verifyFreshActions').classList.toggle('hidden', !isVerified);
+  $('#closeVerifyBtn').classList.toggle('hidden', !isVerified);
+
+  if (isVerified) {
+    $('#verifyHeader').className = 'bg-gradient-to-r from-emerald-600 to-emerald-500 px-5 py-4 text-white';
+    $('#verifyTitle').textContent = 'পেমেন্ট ভেরিফাইড';
+    $('#verifySub').textContent = 'আমরা কাজ শুরু করছি';
+  } else if (isGate) {
+    $('#verifyHeader').className = 'bg-gradient-to-r from-amber-600 to-orange-500 px-5 py-4 text-white';
+    $('#verifyTitle').textContent = 'পেমেন্ট ভেরিফিকেশন প্রয়োজন';
+    $('#verifySub').textContent = 'অর্ডার সচল রাখতে ভেরিফাই করুন';
+  } else {
+    $('#verifyHeader').className = 'bg-gradient-to-r from-emerald-600 to-emerald-500 px-5 py-4 text-white';
+    $('#verifyTitle').textContent = 'অর্ডার সফলভাবে জমা হয়েছে';
+    $('#verifySub').textContent = '১০ মিনিটের মধ্যে পেমেন্ট সম্পন্ন করুন';
+  }
+
+  if (!isVerified && pending.agentLast3) $('#agentLast3').value = pending.agentLast3;
+  if (!isVerified && pending.emergencyPhone) $('#emergencyPhone').value = pending.emergencyPhone;
+
+  $('#verifyModal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+function hideVerifyModal() {
+  $('#verifyModal').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+window.showVerifyModal = showVerifyModal;
+window.hideVerifyModal = hideVerifyModal;
+
+// ═══════════════════════════════════════════════
+// SUBMIT ORDER — no sender, save pending, show verify
+// ═══════════════════════════════════════════════
+$('#submitBtn').addEventListener('click', async () => {
   const snap = snapshotApplicants();
   const isMinor = state.ageCategory === 'minor';
 
@@ -1121,7 +1339,8 @@ $('#submitBtn').addEventListener('click', async () => {
 
     const payload = {
       orderId, createdAt: serverTimestamp(), status: 'pending',
-      paymentStatus: 'pending-verification',
+      paymentStatus: 'awaiting-cash-in',
+      paymentMethod: 'bkash-cash-in',
       applicantCount: state.count,
       pricePerPerson: state.basePrice,
       basePrice: state.basePrice,
@@ -1135,8 +1354,7 @@ $('#submitBtn').addEventListener('click', async () => {
       landAccountNumber,
       landAccountPassword,
       receiverEmail,
-      bkashReceiverNumber: BKASH_NUMBER,
-      bkashSenderNumber: sender
+      bkashReceiverNumber: BKASH_NUMBER
     };
 
     await addDoc(collection(db, 'orders'), payload);
@@ -1147,38 +1365,52 @@ $('#submitBtn').addEventListener('click', async () => {
       localStorage.setItem('em_my_orders', JSON.stringify(myOrders.slice(0, 20)));
     } catch {}
 
-    renderInvoice({
+    const pendingData = {
       orderId, amount: total, applicantCount: state.count,
-      receiverEmail, sender, applicants, draftNumber,
-      usedDemoInfo, usedRepresentativeInfo
-    });
-    document.body.classList.add('invoice-open');
-    $('#invoiceModal').classList.remove('hidden');
+      name: applicants[0]?.name || '—',
+      receiverEmail,
+      applicants,
+      draftNumber: draftNumber || '',
+      recipientAgeCategory: state.ageCategory,
+      usedDemoInfo, usedRepresentativeInfo,
+      createdAt: Date.now(),
+      verifiedAt: null, agentLast3: null, emergencyPhone: null
+    };
+    savePending(pendingData);
+
+    hideProgressUI();
+    showVerifyModal(pendingData, 'fresh');
 
     try { localStorage.removeItem('em_draft_v2'); } catch {}
+
   } catch (err) {
     console.error(err);
     showToast(err?.message || 'কিছু সমস্যা হয়েছে', 'err');
   } finally {
     btn.disabled = false;
     btn.innerHTML = originalHTML;
-    $('#progressWrap').classList.add('hidden');
-    $('#progressBar').style.width = '0%';
-    $('#progressPct').textContent = '0%';
+    hideProgressUI();
   }
 });
+
+function hideProgressUI() {
+  $('#progressWrap').classList.add('hidden');
+  $('#progressBar').style.width = '0%';
+  $('#progressPct').textContent = '0%';
+}
 
 function renderInvoice(data) {
   $('#invOrderId').textContent = data.orderId;
   $('#invDate').textContent = fmtDate(new Date());
   $('#invCount').textContent = `${toBn(data.applicantCount)} জন`;
-  $('#invAgeCategory').textContent = getAgeLabel();
+  const ageCategory = data.ageCategory || state.ageCategory;
+  const isMinor = ageCategory === 'minor';
+  $('#invAgeCategory').textContent = isMinor ? 'অপ্রাপ্তবয়স্ক (Minor)' : 'প্রাপ্তবয়স্ক (Adult)';
   $('#invEmail').textContent = data.receiverEmail;
-  $('#invSender').textContent = data.sender;
+  $('#invSender').textContent = data.sender || 'bKash Cash In';
   $('#invTotal').textContent = `৳ ${toBn(data.amount)}`;
   $('#noticeOrderId').textContent = data.orderId;
 
-  const isMinor = state.ageCategory === 'minor';
   const badge = $('#invAgeBadge');
   if (isMinor) {
     badge.textContent = 'Minor (অপ্রাপ্তবয়স্ক)';
@@ -1191,7 +1423,7 @@ function renderInvoice(data) {
   const idLabel = isMinor ? 'জন্ম নিবন্ধন নম্বর' : 'জাতীয় পরিচয়পত্র / NID';
   const minorBadge = isMinor ? '<span class="text-[9px] bg-amber-100 text-amber-800 font-bold px-1.5 py-0.5 rounded-full ml-1">(NID ব্যতীত)</span>' : '';
 
-  $('#invApplicants').innerHTML = data.applicants.map((a, i) => `
+  $('#invApplicants').innerHTML = (data.applicants || []).map((a, i) => `
     <li class="flex items-start gap-2.5 pb-2.5 border-b border-slate-200 last:border-0 last:pb-0">
       <span class="w-6 h-6 bg-brand-600 text-white rounded-full grid place-items-center text-[10px] font-bold shrink-0 mt-0.5">${toBn(i+1)}</span>
       <div class="min-w-0 flex-1">
@@ -1211,6 +1443,8 @@ function renderInvoice(data) {
 $('#closeInvoice').addEventListener('click', () => {
   document.body.classList.remove('invoice-open');
   $('#invoiceModal').classList.add('hidden');
+  const pending = getPending();
+  if (pending && pending.verifiedAt) clearPending();
   resetAll();
 });
 $('#closeCallNotice').addEventListener('click', () => $('#callNotice').classList.add('hidden'));
@@ -1226,7 +1460,7 @@ function resetAll() {
   $$('.step-item').forEach(el => el.classList.remove('active', 'done'));
   $('.step-item[data-step="1"]').classList.add('active');
   $$('.step-line').forEach(l => l.classList.remove('done'));
-  $('#landNumber').value = ''; $('#landPassword').value = ''; $('#draftNumber').value = ''; $('#receiverEmail').value = ''; $('#senderNumber').value = '';
+  $('#landNumber').value = ''; $('#landPassword').value = ''; $('#draftNumber').value = ''; $('#receiverEmail').value = '';
   $('#landNumber').classList.remove('err'); $('#receiverEmail').classList.remove('err');
   $('#landNumber-err').classList.remove('show'); $('#receiverEmail-err').classList.remove('show');
   const singleCb = $('#singleApplicantDemo'); if (singleCb) singleCb.checked = false;
@@ -1247,7 +1481,6 @@ function saveDraft() {
       landPassword: $('#landPassword')?.value || '',
       draftNumber: $('#draftNumber')?.value || '',
       receiverEmail: $('#receiverEmail')?.value || '',
-      senderNumber: $('#senderNumber')?.value || '',
       singleApplicantDemo: !!$('#singleApplicantDemo')?.checked,
       representativeDemo: !!$('#representativeDemo')?.checked,
       savedAt: Date.now()
@@ -1276,7 +1509,6 @@ function loadDraft() {
     if (draft.landPassword) $('#landPassword').value = draft.landPassword;
     if (draft.draftNumber) $('#draftNumber').value = draft.draftNumber;
     if (draft.receiverEmail) $('#receiverEmail').value = draft.receiverEmail;
-    if (draft.senderNumber) $('#senderNumber').value = draft.senderNumber;
 
     updateCountUI();
 
@@ -1344,7 +1576,6 @@ async function fetchDynamicPrice() {
 const CHAT_KEY = 'em_chat_id';
 const TAG_KEY  = 'em_chat_tag';
 
-// Migration: v2 keys (from older application.html) → shared keys
 try {
   const v2Id = localStorage.getItem('em_chat_id_v2');
   const v2Tag = localStorage.getItem('em_chat_tag_v2');
@@ -1464,11 +1695,139 @@ async function initChatBadge() {
   } catch {}
 }
 
+// ═══════════════════════════════════════════════
+// VERIFY FORM + ORDER ACTIONS HANDLERS
+// ═══════════════════════════════════════════════
+$('#agentLast3')?.addEventListener('input', e => { e.target.value = digitsOnly(e.target.value).slice(0, 3); });
+$('#emergencyPhone')?.addEventListener('input', e => { e.target.value = digitsOnly(e.target.value).slice(0, 11); });
+
+$('#verifySubmitBtn')?.addEventListener('click', async () => {
+  const agentLast3 = digitsOnly($('#agentLast3').value);
+  const emergencyPhone = digitsOnly($('#emergencyPhone').value);
+  const a3Err = $('#agentLast3-err'), eErr = $('#emergencyPhone-err');
+
+  let ok = true;
+  if (!/^\d{3}$/.test(agentLast3)) { $('#agentLast3').classList.add('err'); a3Err.classList.add('show'); ok = false; }
+  else { $('#agentLast3').classList.remove('err'); a3Err.classList.remove('show'); }
+
+  if (!/^01[3-9]\d{8}$/.test(emergencyPhone)) { $('#emergencyPhone').classList.add('err'); eErr.classList.add('show'); ok = false; }
+  else { $('#emergencyPhone').classList.remove('err'); eErr.classList.remove('show'); }
+
+  if (!ok) { showToast('সব তথ্য সঠিকভাবে দিন', 'err'); return; }
+
+  const pending = getPending();
+  if (!pending) { showToast('অর্ডার পাওয়া যায়নি', 'err'); return; }
+
+  const btn = $('#verifySubmitBtn');
+  const orig = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = 'ভেরিফাই হচ্ছে…';
+
+  try {
+    const updated = { ...pending, agentLast3, emergencyPhone, verifiedAt: Date.now() };
+    savePending(updated);
+
+    try {
+      const id = await ensureChat();
+      const text = `✅ পেমেন্ট ভেরিফিকেশন\nঅর্ডার: ${pending.orderId}\nপরিমাণ: ৳${pending.amount}\nএজেন্ট নম্বর (শেষ ৩): ${agentLast3}\nইমার্জেন্সি নম্বর: ${emergencyPhone}`;
+      await addDoc(collection(db, 'chats', id, 'messages'), {
+        text, sender: 'client', createdAt: serverTimestamp()
+      });
+      await updateDoc(doc(db, 'chats', id), {
+        lastMessage: '✅ পেমেন্ট ভেরিফিকেশন',
+        lastMessageAt: serverTimestamp(),
+        unreadForAdmin: increment(1)
+      });
+    } catch (e) { console.warn('Chat notify failed', e); }
+
+    showVerifyModal(updated, 'fresh');
+    showToast('পেমেন্ট ভেরিফিকেশন জমা হয়েছে', 'ok');
+  } catch (err) {
+    console.error(err);
+    showToast('ভেরিফিকেশন জমা দেওয়া যায়নি', 'err');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = orig;
+  }
+});
+
+$('#cancelOrderBtn')?.addEventListener('click', async () => {
+  if (!confirm('আপনি কি অর্ডারটি বাতিল করতে চান? এটি ফেরানো যাবে না।')) return;
+  const pending = getPending();
+  if (pending) {
+    try {
+      const id = await ensureChat();
+      await addDoc(collection(db, 'chats', id, 'messages'), {
+        text: `❌ অর্ডার বাতিলের অনুরোধ\nঅর্ডার: ${pending.orderId}`,
+        sender: 'client', createdAt: serverTimestamp()
+      });
+      await updateDoc(doc(db, 'chats', id), {
+        lastMessage: '❌ অর্ডার বাতিলের অনুরোধ',
+        lastMessageAt: serverTimestamp(),
+        unreadForAdmin: increment(1)
+      });
+    } catch {}
+  }
+  clearPending();
+  hideVerifyModal();
+  resetAll();
+  showToast('অর্ডার বাতিল হয়েছে', 'ok');
+});
+
+$('#newApplicationBtn')?.addEventListener('click', () => {
+  clearPending();
+  hideVerifyModal();
+  resetAll();
+  showToast('নতুন আবেদন শুরু করুন', 'ok');
+});
+
+$('#viewInvoiceBtn')?.addEventListener('click', () => {
+  const pending = getPending();
+  if (!pending || !pending.applicants) { showToast('ইনভয়েস ডেটা পাওয়া যায়নি', 'err'); return; }
+  renderInvoice({
+    orderId: pending.orderId,
+    amount: pending.amount,
+    applicantCount: pending.applicantCount,
+    receiverEmail: pending.receiverEmail,
+    sender: 'bKash Cash In',
+    applicants: pending.applicants,
+    draftNumber: pending.draftNumber || '',
+    ageCategory: pending.recipientAgeCategory,
+    usedDemoInfo: pending.usedDemoInfo,
+    usedRepresentativeInfo: pending.usedRepresentativeInfo
+  });
+  hideVerifyModal();
+  document.body.classList.add('invoice-open');
+  $('#invoiceModal').classList.remove('hidden');
+});
+
+$('#closeVerifyBtn')?.addEventListener('click', () => {
+  hideVerifyModal();
+  clearPending();
+  resetAll();
+});
+
+// ═══════════════════════════════════════════════
+// INITIALIZATION
+// ═══════════════════════════════════════════════
 loadDraft();
 updateCountUI();
 renderApplicants();
 fetchDynamicPrice();
 initChatBadge();
+
+// ═══════════════════════════════════════════════
+// PAGE LOAD GATE CHECK
+// ═══════════════════════════════════════════════
+(function checkPendingGate() {
+  const pending = getPending();
+  if (pending && !pending.verifiedAt) {
+    ensureChat().catch(() => {});
+    showVerifyModal(pending, 'gate');
+  } else if (pending && pending.verifiedAt) {
+    clearPending();
+  }
+})();
 
 const topbar = $('#topbar');
 window.addEventListener('scroll', () => {
