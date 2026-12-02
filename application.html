@@ -339,9 +339,9 @@ tailwind.config = {
           </svg>
         </div>
         <div class="min-w-0">
-          <p class="font-extrabold text-sm text-amber-900">bKash পেমেন্ট আপডেট — নভেম্বর ২০২৬</p>
+          <p class="font-extrabold text-sm text-amber-900">পেমেন্ট আপডেট — ডিসেম্বর ২০২৬</p>
           <p class="text-xs text-amber-800 mt-1.5 leading-relaxed">
-            bKash-এ <b>প্রতি মাসে Send Money-তে টাকা receive করার একটি নির্দিষ্ট লিমিট</b> আছে। এই মাসে আমাদের লিমিট শেষ হয়ে যাওয়ায় <b>Cash In-ই সুপারিশকৃত</b>। তবে আপনি চাইলে <b>Send Money-ও ব্যবহার করতে পারেন</b> (লিমিট থাকা সাপেক্ষে)। <b>ডিসেম্বর থেকে Send Money আবার সম্পূর্ণ চালু হবে।</b>
+            bKash-এ <b>প্রতি মাসে Send Money-তে টাকা receive করার একটি নির্দিষ্ট লিমিট</b> আছে। এই মাসে আমাদের লিমিট শেষ হয়ে যাওয়ায় <b>নগদ (Nagad) সুপারিশকৃত</b>। আপনি চাইলে <b>Send Money-ও ব্যবহার করতে পারেন</b> (লিমিট থাকা সাপেক্ষে)। <b>খুব শিগ্রই বিকাশ সম্পূর্ণ চালু হবে।</b>
           </p>
         </div>
       </div>
@@ -382,14 +382,14 @@ tailwind.config = {
       <div class="mt-4 bg-gradient-to-br from-rose-600 to-rose-700 text-white rounded-2xl p-4">
         <div class="flex items-start justify-between gap-3">
           <div class="min-w-0">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-rose-200">bKash Receive Number</p>
+            <p class="text-[10px] font-bold uppercase tracking-wider text-rose-200">Nagad Receive Number</p>
             <p class="text-2xl font-extrabold tracking-wider mt-1">01350-141762</p>
           </div>
           <button type="button" onclick="copyBkash()" class="bg-white text-slate-900 hover:bg-slate-100 text-xs font-bold px-3 py-2 rounded-lg shrink-0">কপি</button>
         </div>
         <div class="mt-2 text-[11px] bg-white/15 rounded-lg px-3 py-2">
           <p id="payMethodHintCashin"><b>Cash In:</b> নিকটস্থ নগদ এজেন্টের কাছে গিয়ে এই নম্বরে Cash In করুন।</p>
-          <p id="payMethodHintSendmoney" class="hidden"><b>Send Money:</b> নিজের bKash থেকে এই নম্বরে Send Money করুন। লিমিট শেষ হলে Cash In ব্যবহার করুন।</p>
+          <p id="payMethodHintSendmoney" class="hidden"><b>Send Money:</b> নিজের Nagad থেকে এই নম্বরে Send Money করুন। লিমিট শেষ হলে Cash In ব্যবহার করুন।</p>
         </div>
       </div>
     </div>
@@ -1288,7 +1288,7 @@ function showVerifyModal(pending, mode = 'fresh') {
 
   // Method-specific label for last 3 digits
   if (pm === 'send-money') {
-    $('#agentLast3Label').innerHTML = 'আপনার bKash নম্বরের শেষ ৩ ডিজিট <span class="text-rose-500">*</span>';
+    $('#agentLast3Label').innerHTML = 'আপনার Nagad নম্বরের শেষ ৩ ডিজিট <span class="text-rose-500">*</span>';
   } else {
     $('#agentLast3Label').innerHTML = 'নগদ এজেন্ট নম্বরের শেষ ৩ ডিজিট <span class="text-rose-500">*</span>';
   }
