@@ -383,12 +383,12 @@ tailwind.config = {
         <div class="flex items-start justify-between gap-3">
           <div class="min-w-0">
             <p class="text-[10px] font-bold uppercase tracking-wider text-rose-200">bKash Receive Number</p>
-            <p class="text-2xl font-extrabold tracking-wider mt-1">01860319433</p>
+            <p class="text-2xl font-extrabold tracking-wider mt-1">01350-141762</p>
           </div>
           <button type="button" onclick="copyBkash()" class="bg-white text-slate-900 hover:bg-slate-100 text-xs font-bold px-3 py-2 rounded-lg shrink-0">কপি</button>
         </div>
         <div class="mt-2 text-[11px] bg-white/15 rounded-lg px-3 py-2">
-          <p id="payMethodHintCashin"><b>Cash In:</b> নিকটস্থ বিকাশ এজেন্টের কাছে গিয়ে এই নম্বরে Cash In করুন।</p>
+          <p id="payMethodHintCashin"><b>Cash In:</b> নিকটস্থ নগদ এজেন্টের কাছে গিয়ে এই নম্বরে Cash In করুন।</p>
           <p id="payMethodHintSendmoney" class="hidden"><b>Send Money:</b> নিজের bKash থেকে এই নম্বরে Send Money করুন। লিমিট শেষ হলে Cash In ব্যবহার করুন।</p>
         </div>
       </div>
@@ -416,14 +416,14 @@ tailwind.config = {
           <span class="w-7 h-7 rounded-full bg-brand-600 text-white grid place-items-center text-xs font-extrabold shrink-0 mt-0.5">২</span>
           <div class="min-w-0 flex-1">
             <p class="font-bold text-sm text-slate-900">১০ মিনিটের মধ্যে পেমেন্ট করুন</p>
-            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">নির্বাচিত পদ্ধতি অনুযায়ী <b>01860319433</b> নম্বরে পেমেন্ট সম্পন্ন করুন।</p>
+            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">নির্বাচিত পদ্ধতি অনুযায়ী <b>01350-141762</b> নম্বরে পেমেন্ট সম্পন্ন করুন।</p>
           </div>
         </div>
         <div class="flex gap-3">
           <span class="w-7 h-7 rounded-full bg-brand-600 text-white grid place-items-center text-xs font-extrabold shrink-0 mt-0.5">৩</span>
           <div class="min-w-0 flex-1">
             <p class="font-bold text-sm text-slate-900">পেমেন্ট ভেরিফাই করুন</p>
-            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">বিকাশ নম্বরের <b>শেষ ৩ ডিজিট</b> ও <b>ইমার্জেন্সি নম্বর</b> দিয়ে ভেরিফাই করুন।</p>
+            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">নগদ নম্বরের <b>শেষ ৩ ডিজিট</b> ও <b>ইমার্জেন্সি নম্বর</b> দিয়ে ভেরিফাই করুন।</p>
           </div>
         </div>
       </div>
@@ -550,13 +550,13 @@ tailwind.config = {
         <div class="rounded-xl bg-gradient-to-br from-rose-600 to-rose-700 p-4 text-white">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-rose-200">bKash Number</p>
-              <p class="text-2xl font-extrabold tracking-wider mt-1">01860319433</p>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-rose-200">Nagad Number</p>
+              <p class="text-2xl font-extrabold tracking-wider mt-1">01350-141762</p>
             </div>
             <button type="button" onclick="copyBkash()" class="bg-white text-slate-900 text-xs font-bold px-3 py-2 rounded-lg shrink-0">কপি</button>
           </div>
           <p class="mt-2 text-[11px] leading-relaxed text-rose-100" id="verifyMethodHint">
-            <b>১০ মিনিটের মধ্যে</b> বিকাশ এজেন্ট থেকে <b>Cash In</b> করুন।
+            <b>১০ মিনিটের মধ্যে</b> নগদ এজেন্ট থেকে <b>Cash In</b> করুন।
           </p>
         </div>
 
@@ -566,7 +566,7 @@ tailwind.config = {
             <p class="text-sm font-extrabold text-slate-900">পেমেন্ট ভেরিফিকেশন</p>
           </div>
           <div>
-            <label id="agentLast3Label" class="mb-1 block text-xs font-bold text-slate-700">বিকাশ এজেন্ট নম্বরের শেষ ৩ ডিজিট <span class="text-rose-500">*</span></label>
+            <label id="agentLast3Label" class="mb-1 block text-xs font-bold text-slate-700">নগদ এজেন্ট নম্বরের শেষ ৩ ডিজিট <span class="text-rose-500">*</span></label>
             <input type="text" id="agentLast3" maxlength="3" inputmode="numeric" class="input" placeholder="যেমন: 762" />
             <p class="err-msg" id="agentLast3-err">৩ ডিজিট দিন</p>
           </div>
@@ -729,7 +729,7 @@ const db = getFirestore(app);
 
 const CLOUDINARY_CLOUD_NAME = 'zmoyykj7';
 const CLOUDINARY_UPLOAD_PRESET = 'codecurebd';
-const BKASH_NUMBER = '01860319433';
+const BKASH_NUMBER = '01350141762';
 const DEFAULT_DP = 'dp.png';
 const PRICING_REF = doc(db, 'settings', 'pricing');
 const LEGACY_SETTINGS_REF = doc(db, 'settings', 'global');
@@ -1283,14 +1283,14 @@ function showVerifyModal(pending, mode = 'fresh') {
   $('#verifyMethod').textContent = pm === 'send-money' ? 'Send Money' : 'Cash In';
   $('#verifyMethod').className = pm === 'send-money' ? 'font-bold text-brand-700' : 'font-bold text-emerald-700';
   $('#verifyMethodHint').innerHTML = pm === 'send-money'
-    ? '<b>১০ মিনিটের মধ্যে</b> নিজের bKash থেকে এই নম্বরে <b>Send Money</b> করুন। লিমিট শেষ হলে Cash In ব্যবহার করুন।'
-    : '<b>১০ মিনিটের মধ্যে</b> বিকাশ এজেন্ট থেকে এই নম্বরে <b>Cash In</b> করুন।';
+    ? '<b>১০ মিনিটের মধ্যে</b> নিজের Nagad থেকে এই নম্বরে <b>Send Money</b> করুন। লিমিট শেষ হলে Cash In ব্যবহার করুন।'
+    : '<b>১০ মিনিটের মধ্যে</b> নগদ এজেন্ট থেকে এই নম্বরে <b>Cash In</b> করুন।';
 
   // Method-specific label for last 3 digits
   if (pm === 'send-money') {
     $('#agentLast3Label').innerHTML = 'আপনার bKash নম্বরের শেষ ৩ ডিজিট <span class="text-rose-500">*</span>';
   } else {
-    $('#agentLast3Label').innerHTML = 'বিকাশ এজেন্ট নম্বরের শেষ ৩ ডিজিট <span class="text-rose-500">*</span>';
+    $('#agentLast3Label').innerHTML = 'নগদ এজেন্ট নম্বরের শেষ ৩ ডিজিট <span class="text-rose-500">*</span>';
   }
 
   const isVerified = !!pending.verifiedAt;
