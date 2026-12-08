@@ -205,6 +205,423 @@
 
 <body class="bg-slate-50 font-sans text-slate-800 antialiased">
 
+
+<!-- ================= EMB-Support :: Maintenance & Pending Order Notice ================= -->
+<div id="embNotice" class="emb-notice" role="region" aria-label="EMB-Support গুরুত্বপূর্ণ নোটিশ">
+
+  <div class="emb-notice__bar"></div>
+
+  <div class="emb-notice__inner">
+
+    <!-- Header -->
+    <div class="emb-notice__header">
+      <div class="emb-notice__brand">
+        <span class="emb-notice__logo">E</span>
+        <span class="emb-notice__brandtext">
+          <strong>EMB-Support</strong>
+          <small>emb-support.vercel.app</small>
+        </span>
+      </div>
+
+      <button type="button" class="emb-notice__close" id="embNoticeClose" aria-label="নোটিশ বন্ধ করুন">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Status -->
+    <div class="emb-notice__status">
+      <span class="emb-notice__dot"></span>
+      কাজ চলছে
+    </div>
+
+    <!-- Title -->
+    <h2 class="emb-notice__title">গুরুত্বপূর্ণ নোটিশ: সার্ভার আপডেট ও অর্ডার প্রসেসিং চলমান</h2>
+
+    <!-- Body -->
+    <p class="emb-notice__text">
+      সম্মানিত ক্লায়েন্ট, আমাদের সার্ভারে রক্ষণাবেক্ষণ ও আপডেটের কাজ চলমান রয়েছে।
+      এই সময়ে <strong>নতুন অর্ডার গ্রহণ করা হচ্ছে না</strong> — অনুগ্রহ করে নতুন অর্ডার দেবেন না।
+    </p>
+
+    <p class="emb-notice__text">
+      নিচে তালিকাভুক্ত অর্ডারগুলো বর্তমানে <strong>প্রক্রিয়াধীন (Pending)</strong> অবস্থায় রয়েছে।
+      প্রতিটি অর্ডার ধাপে ধাপে সম্পন্ন করা হবে। কাজ শেষ হতে আনুমানিক
+      <strong>২৪–৪৮ ঘণ্টা</strong> সময় লাগতে পারে।
+    </p>
+
+    <!-- Alert -->
+    <div class="emb-notice__alert">
+      <svg class="emb-notice__alerticon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 8v5M12 16.5h.01"/>
+      </svg>
+      <div>
+        <strong>নতুন অর্ডার সাময়িকভাবে বন্ধ</strong>
+        <span>সার্ভারের কাজ সম্পন্ন হওয়ার পর পুনরায় অর্ডার গ্রহণ শুরু হবে। আনুমানিক সময়: ২৪–৪৮ ঘণ্টা।</span>
+      </div>
+    </div>
+
+    <!-- Trust note -->
+    <p class="emb-notice__text emb-notice__text--muted">
+      আপনার অর্ডার ও পেমেন্ট সম্পূর্ণ সংরক্ষিত আছে। কোনো অর্ডার বাতিল হয়নি — শুধু কিছুটা সময় প্রয়োজন।
+      অনুগ্রহ করে ধৈর্য ধরুন, প্রতিটি অর্ডার গুরুত্বের সাথে সম্পন্ন করা হবে।
+    </p>
+
+    <!-- Orders -->
+    <div class="emb-notice__orderswrap">
+      <div class="emb-notice__ordershead">
+        <span class="emb-notice__orderslabel">প্রক্রিয়াধীন অর্ডার তালিকা</span>
+        <span class="emb-notice__count">১৮টি অর্ডার</span>
+      </div>
+
+      <div class="emb-notice__orders">
+        <span>EMB-20261207-QW9I1</span>
+        <span>EMB-20261207-RXIA4</span>
+        <span>EMB-20261207-AVO31</span>
+        <span>EMB-20261206-Y5S3A</span>
+        <span>EMB-20261206-YCBYY</span>
+        <span>EMB-20261206-JF0W3</span>
+        <span>EMB-20261206-5YSMC</span>
+        <span>EMB-20261206-8PKOD</span>
+        <span>EMB-20261206-0H73R</span>
+        <span>EMB-20261203-WBNWO</span>
+        <span>EMB-20261203-QB1GD</span>
+        <span>EMB-20261202-JJOGF</span>
+        <span>EMB-20261203-D7FMW</span>
+        <span>EMB-20261202-JI4QE</span>
+        <span>EMB-20261202-YFCXT</span>
+        <span>EMB-20261202-PAUS7</span>
+        <span>EMB-20261202-43V3M</span>
+        <span>EMB-20261202-J0DLV</span>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="emb-notice__footer">
+      <div class="emb-notice__thanks">
+        সহযোগিতা ও ধৈর্যের জন্য আন্তরিক ধন্যবাদ।<br>
+        <strong>— টিম EMB-Support</strong>
+      </div>
+      <button type="button" class="emb-notice__btn" id="embNoticeClose2">
+        ঠিক আছে, বন্ধ করুন
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+
+#embNotice{
+  --emb-navy:#0f2744;
+  --emb-blue:#1d4ed8;
+  --emb-ink:#0f172a;
+  --emb-body:#3d4c63;
+  --emb-muted:#64748b;
+  --emb-line:#e3e9f2;
+  --emb-soft:#f7f9fc;
+  --emb-amber:#b45309;
+  --emb-amber-bg:#fff8ef;
+  --emb-amber-line:#fcd9a8;
+
+  position:relative;
+  width:min(1040px, calc(100% - 32px));
+  margin:18px auto;
+  background:#fff;
+  border:1px solid var(--emb-line);
+  border-radius:18px;
+  box-shadow:0 22px 50px -26px rgba(15,39,68,.45), 0 2px 10px rgba(15,39,68,.05);
+  overflow:hidden;
+  box-sizing:border-box;
+  font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--emb-ink);
+  -webkit-font-smoothing:antialiased;
+  animation:embNoticeIn .45s cubic-bezier(.22,.8,.3,1) both;
+}
+#embNotice *,#embNotice *::before,#embNotice *::after{box-sizing:border-box;}
+
+@keyframes embNoticeIn{
+  from{opacity:0;transform:translateY(-12px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* Top accent */
+.emb-notice__bar{
+  height:5px;
+  background:linear-gradient(90deg,#0f2744 0%,#1d4ed8 48%,#0ea5a4 100%);
+}
+
+.emb-notice__inner{
+  padding:clamp(18px,3vw,30px) clamp(18px,3.2vw,34px) clamp(20px,3vw,30px);
+}
+
+/* Header */
+.emb-notice__header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+.emb-notice__brand{display:flex;align-items:center;gap:11px;min-width:0;}
+.emb-notice__logo{
+  width:42px;height:42px;flex:0 0 auto;
+  display:grid;place-items:center;
+  border-radius:12px;
+  background:linear-gradient(145deg,#173a63,#1d4ed8);
+  color:#fff;font-weight:700;font-size:19px;letter-spacing:.5px;
+  box-shadow:0 8px 18px -10px rgba(29,78,216,.9);
+}
+.emb-notice__brandtext{display:flex;flex-direction:column;line-height:1.25;min-width:0;}
+.emb-notice__brandtext strong{font-size:16px;font-weight:700;color:var(--emb-navy);letter-spacing:.2px;}
+.emb-notice__brandtext small{font-size:12px;color:var(--emb-muted);font-weight:500;}
+
+.emb-notice__close{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:38px;height:38px;flex:0 0 auto;
+  border-radius:10px;
+  border:1px solid var(--emb-line);
+  background:var(--emb-soft);
+  color:#475569;
+  cursor:pointer;
+  transition:background .2s, border-color .2s, color .2s;
+}
+.emb-notice__close:hover{background:#fff1f2;border-color:#fecdd3;color:#be123c;}
+#embNotice :focus-visible{outline:2px solid #1d4ed8;outline-offset:2px;}
+
+/* Status pill */
+.emb-notice__status{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:20px;
+  padding:6px 13px;
+  border-radius:999px;
+  background:var(--emb-amber-bg);
+  border:1px solid var(--emb-amber-line);
+  color:var(--emb-amber);
+  font-size:12.5px;
+  font-weight:600;
+  letter-spacing:.2px;
+}
+.emb-notice__dot{
+  width:8px;height:8px;border-radius:50%;
+  background:#d97706;
+  animation:embPulse 1.9s infinite;
+}
+@keyframes embPulse{
+  0%{box-shadow:0 0 0 0 rgba(217,119,6,.5);}
+  70%{box-shadow:0 0 0 8px rgba(217,119,6,0);}
+  100%{box-shadow:0 0 0 0 rgba(217,119,6,0);}
+}
+
+/* Title & text */
+.emb-notice__title{
+  margin:14px 0 0;
+  font-size:clamp(18px,2.4vw,24px);
+  line-height:1.5;
+  font-weight:700;
+  color:var(--emb-navy);
+  letter-spacing:-.2px;
+}
+.emb-notice__text{
+  margin:12px 0 0;
+  font-size:15px;
+  line-height:1.9;
+  color:var(--emb-body);
+}
+.emb-notice__text strong{color:#12294a;font-weight:600;}
+.emb-notice__text--muted{color:#54657e;font-size:14.5px;}
+
+/* Alert */
+.emb-notice__alert{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  margin-top:18px;
+  padding:14px 16px;
+  border-radius:12px;
+  background:var(--emb-amber-bg);
+  border:1px solid var(--emb-amber-line);
+  border-left:4px solid #d97706;
+}
+.emb-notice__alerticon{flex:0 0 auto;color:#b45309;margin-top:2px;}
+.emb-notice__alert strong{
+  display:block;
+  font-size:14.5px;
+  color:#8a4b06;
+  font-weight:700;
+  margin-bottom:3px;
+}
+.emb-notice__alert span{
+  display:block;
+  font-size:13.8px;
+  line-height:1.75;
+  color:#8a5a22;
+}
+
+/* Orders */
+.emb-notice__orderswrap{
+  margin-top:20px;
+  padding:16px;
+  border-radius:14px;
+  background:var(--emb-soft);
+  border:1px solid var(--emb-line);
+}
+.emb-notice__ordershead{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.emb-notice__orderslabel{
+  font-size:13.5px;font-weight:700;color:var(--emb-navy);
+  letter-spacing:.2px;
+}
+.emb-notice__count{
+  font-size:11.5px;font-weight:600;
+  color:#1d4ed8;
+  background:#e9f0ff;
+  border:1px solid #cfdffb;
+  padding:3px 10px;
+  border-radius:999px;
+  font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;
+}
+.emb-notice__orders{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(212px,1fr));
+  gap:9px;
+}
+.emb-notice__orders span{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:9px 11px;
+  border-radius:9px;
+  background:#fff;
+  border:1px solid #e6ecf5;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12.3px;
+  font-weight:500;
+  letter-spacing:.2px;
+  color:#16304f;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  transition:border-color .2s, box-shadow .2s;
+}
+.emb-notice__orders span::before{
+  content:"";
+  width:6px;height:6px;flex:0 0 auto;
+  border-radius:50%;
+  background:#f59e0b;
+}
+.emb-notice__orders span:hover{
+  border-color:#c7d7ef;
+  box-shadow:0 4px 12px -6px rgba(15,39,68,.3);
+}
+
+/* Footer */
+.emb-notice__footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:22px;
+  padding-top:18px;
+  border-top:1px solid var(--emb-line);
+}
+.emb-notice__thanks{
+  font-size:14px;
+  line-height:1.75;
+  color:var(--emb-muted);
+}
+.emb-notice__thanks strong{color:var(--emb-navy);font-weight:700;}
+
+.emb-notice__btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 24px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(180deg,#1e56d6,#1a44b3);
+  color:#fff;
+  font-family:inherit;
+  font-size:14.5px;
+  font-weight:600;
+  letter-spacing:.2px;
+  cursor:pointer;
+  box-shadow:0 10px 20px -10px rgba(29,78,216,.85);
+  transition:filter .2s, box-shadow .2s, transform .12s;
+}
+.emb-notice__btn:hover{filter:brightness(1.07);box-shadow:0 14px 24px -12px rgba(29,78,216,.95);}
+.emb-notice__btn:active{transform:translateY(1px);}
+
+@media (max-width:560px){
+  .emb-notice__inner{padding:18px 16px 20px;}
+  .emb-notice__orders{grid-template-columns:1fr;}
+  .emb-notice__footer{flex-direction:column;align-items:stretch;}
+  .emb-notice__btn{width:100%;}
+  .emb-notice__orderswrap{padding:13px;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  #embNotice, .emb-notice__dot{animation:none !important;}
+}
+</style>
+
+<script>
+(function () {
+  var KEY = 'embSupportNoticeClosed_v1'; // localStorage key
+  var RESHOW_HOURS = 0;                  // 0 = বন্ধ করলে আর কখনোই দেখাবে না (চাইলে ঘণ্টা বসান, যেমন 24)
+
+  var el = document.getElementById('embNotice');
+  if (!el) return;
+
+  function isClosed() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return false;
+      if (RESHOW_HOURS > 0) {
+        return (Date.now() - Number(raw)) < RESHOW_HOURS * 3600 * 1000;
+      }
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function hide() {
+    el.style.transition = 'opacity .28s ease, transform .28s ease';
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(-10px)';
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 300);
+  }
+
+  function dismiss() {
+    try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+    hide();
+  }
+
+  // আগেই বন্ধ করা থাকলে সরাসরি সরিয়ে দাও
+  if (isClosed()) {
+    if (el.parentNode) el.parentNode.removeChild(el);
+    return;
+  }
+
+  var b1 = document.getElementById('embNoticeClose');
+  var b2 = document.getElementById('embNoticeClose2');
+  if (b1) b1.addEventListener('click', dismiss);
+  if (b2) b2.addEventListener('click', dismiss);
+
+  // Esc চাপলেও বন্ধ হবে
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && document.body.contains(el)) dismiss();
+  });
+})();
+</script>
+<!-- ================= /EMB-Support Notice ================= -->
+
+
 <a href="#main-content" class="skip-link">মূল কনটেন্টে যান</a>
 
 <!-- ═══ HEADER ═══ -->
