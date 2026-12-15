@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0b0f1a" />
+
+  <title>Private Group • Members Dashboard</title>
+
+  <link rel="icon" type="image/png" href="logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="dns-prefetch" href="https://cdn.tailwindcss.com" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Bengali"', '"Inter"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef5ff', 100: '#d9e8ff', 200: '#bcd7ff', 300: '#8ebdff',
+              400: '#5996ff', 500: '#3372ff', 600: '#1d51f5', 700: '#163ee1',
+              800: '#1935b6', 900: '#1a328f', 950: '#142a75'
+            },
+            private: {
+              50: '#f5f3ff', 100: '#ede9fe', 200: '#ddd6fe', 300: '#c4b5fd',
+              400: '#a78bfa', 500: '#8b5cf6', 600: '#7c3aed', 700: '#6d28d9',
+              800: '#5b21b6', 900: '#4c1d95', 950: '#2e1065'
+            }
+          },
+          boxShadow: {
+            'soft': '0 1px 2px 0 rgb(15 23 42 / 0.04), 0 4px 16px -4px rgb(15 23 42 / 0.06)',
+            'lift': '0 4px 12px -2px rgb(15 23 42 / 0.08), 0 12px 32px -8px rgb(15 23 42 / 0.10)',
+            'glow': '0 0 32px -8px rgb(124 58 237 / 0.45)',
+            'glow-emerald': '0 0 28px -6px rgb(16 185 129 / 0.35)',
+            'glow-brand': '0 0 28px -6px rgb(29 81 245 / 0.35)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    /* Private group ambient glow */
+    .private-bg {
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(124,58,237,.14), transparent 60%),
+        radial-gradient(ellipse 60% 50% at 85% 100%, rgba(16,185,129,.08), transparent 60%),
+        #0b0f1a;
+    }
+    .grid-overlay {
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 100%);
+    }
+
+    @keyframes floatIn { from { opacity:0; transform: translateY(14px) } to { opacity:1; transform:none } }
+    .anim-in { animation: floatIn .5s ease both; }
+
+    @keyframes pulseGlow {
+      0%,100% { opacity:.55; transform: scale(1); }
+      50% { opacity:.9; transform: scale(1.06); }
+    }
+    .pulse-glow { animation: pulseGlow 6s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-in, .pulse-glow { animation: none !important; }
+    }
+
+    :focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; border-radius: 6px; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0b0f1a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+  </style>
+</head>
+
+<body class="min-h-screen bg-[#0b0f1a] font-sans text-slate-100 antialiased">
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PRIVATE GROUP HEADER                                    -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <header class="sticky top-0 z-50 border-b border-white/5 bg-[#0b0f1a]/90 backdrop-blur-xl">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <a href="index.html" class="flex min-w-0 shrink-0 items-center gap-2.5" aria-label="Private Group Home">
+        <img src="logo.png" alt="Private Group Logo" width="40" height="40" class="h-9 w-9 shrink-0 object-contain sm:h-10 sm:w-10" decoding="async" />
+        <span class="min-w-0">
+          <span class="block truncate text-[13px] font-extrabold leading-tight text-white sm:text-[15px]">Private Group</span>
+          <span class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-private-300 sm:text-[11px]">Members Only</span>
+        </span>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <span class="hidden items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-[11px] font-bold text-emerald-300 sm:inline-flex">
+          <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"></span>
+          Online
+        </span>
+
+        <button type="button" id="menuBtn" aria-label="Toggle menu" aria-expanded="false"
+          class="grid h-10 w-10 place-items-center rounded-xl border border-white/10 text-slate-300 transition hover:border-private-400/40 hover:text-white md:hidden">
+          <svg id="menuIcon" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="closeIcon" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden border-t border-white/5 bg-[#0b0f1a] md:hidden">
+      <div class="mx-auto max-w-6xl space-y-1 px-4 py-3 sm:px-6">
+        <a href="group-chat.html" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-private-300 hover:bg-white/5">গ্রুপ চ্যাট</a>
+        <a href="support-chat.html" data-open-chat class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-emerald-300 hover:bg-white/5">সাপোর্ট চ্যাট</a>
+        <a href="application.html" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-brand-300 hover:bg-white/5">নতুন আবেদন</a>
+        <a href="#how" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-slate-300 hover:bg-white/5">কিভাবে কাজ করে</a>
+        <a href="#important" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-amber-300 hover:bg-white/5">সতর্কতা</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- MAIN                                                     -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <main class="private-bg relative overflow-hidden">
+    <div class="grid-overlay pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="pulse-glow pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-private-500/20 blur-3xl" aria-hidden="true"></div>
+    <div class="pulse-glow pointer-events-none absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-emerald-500/10 blur-3xl" aria-hidden="true"></div>
+
+    <div class="relative z-10 mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+
+      <!-- Welcome strip -->
+      <div class="anim-in mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-private-300">🔒 Private Dashboard</p>
+          <h1 class="mt-1.5 text-2xl font-extrabold leading-tight text-white sm:text-3xl lg:text-4xl">
+            স্বাগতম, মেম্বার
+          </h1>
+          <p class="mt-2 max-w-xl text-sm leading-relaxed text-slate-400">
+            এই গ্রুপটি সম্পূর্ণ প্রাইভেট। এখানে আপনার কাজ, চ্যাট ও আবেদন—সবকিছু গোপনীয়তার সাথে পরিচালিত হয়।
+          </p>
+        </div>
+
+        <div class="flex shrink-0 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-[11px] font-semibold text-slate-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          সিকিউর কানেকশন • এনক্রিপ্টেড
+        </div>
+      </div>
+
+      <!-- ═══ PRIMARY ACTIONS: GROUP CHAT + SUPPORT CHAT + APPLY ═══ -->
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+        <!-- Group Chat -->
+        <a href="group-chat.html"
+          class="anim-in group relative flex flex-col overflow-hidden rounded-2xl border border-private-500/25 bg-gradient-to-br from-private-950/80 via-[#120b24] to-[#0b0f1a] p-6 shadow-glow transition hover:border-private-400/50 hover:shadow-[0_0_40px_-8px_rgba(139,92,246,.5)]">
+          <div class="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-private-500/20 blur-2xl transition group-hover:bg-private-500/30"></div>
+          <div class="relative">
+            <span class="inline-grid h-12 w-12 place-items-center rounded-xl bg-private-500/20 text-private-300 ring-1 ring-private-400/30">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </span>
+            <h2 class="mt-4 text-lg font-extrabold text-white sm:text-xl">গ্রুপ চ্যাট</h2>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-400 sm:text-sm">
+              মেম্বারদের সাথে রিয়েল-টাইমে যুক্ত থাকুন। নতুন আপডেট, প্রশ্ন ও আলোচনা—সব এক জায়গায়।
+            </p>
+            <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-private-300 transition group-hover:text-private-200">
+              চ্যাটে যান
+              <svg class="h-3.5 w-3.5 transition group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- Support Chat -->
+        <a href="support-chat.html"
+          data-open-chat
+          onclick="if (typeof window.openSupportChat === 'function') { window.openSupportChat(); return false; }"
+          class="anim-in group relative flex flex-col overflow-hidden rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-emerald-950/60 via-[#071a14] to-[#0b0f1a] p-6 shadow-glow-emerald transition hover:border-emerald-400/50 hover:shadow-[0_0_40px_-8px_rgba(16,185,129,.45)]">
+          <div class="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-emerald-500/15 blur-2xl transition group-hover:bg-emerald-500/25"></div>
+          <div class="relative">
+            <span class="inline-grid h-12 w-12 place-items-center rounded-xl bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/30">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.9 9.9 0 01-4-.8L3 21l1.2-3.6A7.9 7.9 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+              </svg>
+            </span>
+            <h2 class="mt-4 text-lg font-extrabold text-white sm:text-xl">সাপোর্ট চ্যাট</h2>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-400 sm:text-sm">
+              ব্যক্তিগত সমস্যা বা জরুরি সহায়তা—সরাসরি সাপোর্ট টিমের সাথে গোপনীয়ভাবে কথা বলুন।
+            </p>
+            <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300 transition group-hover:text-emerald-200">
+              সাপোর্টে যান
+              <svg class="h-3.5 w-3.5 transition group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- New Application -->
+        <a href="application.html"
+          class="anim-in group relative flex flex-col overflow-hidden rounded-2xl border border-brand-500/25 bg-gradient-to-br from-brand-950/60 via-[#07122b] to-[#0b0f1a] p-6 shadow-glow-brand transition hover:border-brand-400/50 hover:shadow-[0_0_40px_-8px_rgba(29,81,245,.45)] sm:col-span-2 lg:col-span-1">
+          <div class="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-brand-500/15 blur-2xl transition group-hover:bg-brand-500/25"></div>
+          <div class="relative">
+            <span class="inline-grid h-12 w-12 place-items-center rounded-xl bg-brand-500/20 text-brand-300 ring-1 ring-brand-400/30">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2z"/>
+              </svg>
+            </span>
+            <h2 class="mt-4 text-lg font-extrabold text-white sm:text-xl">নতুন আবেদন</h2>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-400 sm:text-sm">
+              জন্ম নিবন্ধন নামজারি ড্রাফটের জন্য সরাসরি আবেদন করুন। তথ্য ১০০% গোপন রাখা হয়।
+            </p>
+            <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-brand-300 transition group-hover:text-brand-200">
+              ফর্মে যান
+              <svg class="h-3.5 w-3.5 transition group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </span>
+          </div>
+        </a>
+      </div>
+
+      <!-- ═══ FEE / PRICE STRIP (dynamic, kept from original) ═══ -->
+      <div class="anim-in mt-8 flex flex-col items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 sm:flex-row">
+        <div class="flex items-center gap-3">
+          <span class="grid h-9 w-9 place-items-center rounded-lg bg-white/5 text-slate-300">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.6 1M12 8V6m0 10c-1.11 0-2.08-.402-2.6-1M12 16v2M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </span>
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">প্রতি আবেদনের ফি</p>
+            <p class="text-sm font-extrabold text-white"><span id="priceLabel">লোড হচ্ছে...</span> <span class="font-medium text-slate-500">/ জন</span></p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 text-[11px] font-semibold text-slate-400">
+          <span class="inline-flex items-center gap-1"><span class="h-1 w-1 rounded-full bg-emerald-400"></span> স্বচ্ছ প্রাইসিং</span>
+          <span class="text-slate-600">•</span>
+          <span class="inline-flex items-center gap-1"><span class="h-1 w-1 rounded-full bg-emerald-400"></span> কোনো লুকানো চার্জ নেই</span>
+        </div>
+      </div>
+
+      <!-- ═══ SECONDARY LINKS: HOW IT WORKS + IMPORTANT + GUIDE ═══ -->
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+        <!-- How it works -->
+        <section id="how" class="scroll-mt-24 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6">
+          <div class="flex items-center gap-2.5">
+            <span class="grid h-8 w-8 place-items-center rounded-lg bg-slate-500/15 text-slate-300">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </span>
+            <h3 class="text-sm font-extrabold text-white">কিভাবে কাজ করে</h3>
+          </div>
+          <p class="mt-3 text-xs leading-relaxed text-slate-400">
+            গ্রুপে যোগ দিন → আবেদন ফর্ম পূরণ করুন → সাপোর্ট টিমের সাথে যোগাযোগ করুন → ড্রাফট ডেলিভারি নিন। পুরো প্রসেসটি প্রাইভেট ও এনক্রিপ্টেড।
+          </p>
+          <a href="18-plus-birth-certificate-mutation.html" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-slate-300 transition hover:text-white">
+            বিস্তারিত গাইড
+            <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+        </section>
+
+        <!-- Important notices -->
+        <section id="important" class="scroll-mt-24 rounded-2xl border border-amber-500/20 bg-amber-500/[0.04] p-5 sm:p-6">
+          <div class="flex items-center gap-2.5">
+            <span class="grid h-8 w-8 place-items-center rounded-lg bg-amber-500/15 text-amber-300">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+            </span>
+            <h3 class="text-sm font-extrabold text-white">সতর্কতা</h3>
+          </div>
+          <ul class="mt-3 space-y-2 text-xs leading-relaxed text-slate-400">
+            <li class="flex gap-2"><span class="mt-1 h-1 w-1 shrink-0 rounded-full bg-amber-400"></span> আপনার লগইন তথ্য কারো সাথে শেয়ার করবেন না।</li>
+            <li class="flex gap-2"><span class="mt-1 h-1 w-1 shrink-0 rounded-full bg-amber-400"></span> শুধুমাত্র এই প্রাইভেট গ্রুপের ভেতরেই সাপোর্ট নিন।</li>
+            <li class="flex gap-2"><span class="mt-1 h-1 w-1 shrink-0 rounded-full bg-amber-400"></span> সন্দেহজনক কোনো মেসেজ পেলে সাপোর্ট চ্যাটে জানান।</li>
+          </ul>
+        </section>
+
+        <!-- Group rules -->
+        <section class="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-6 sm:col-span-2 lg:col-span-1">
+          <div class="flex items-center gap-2.5">
+            <span class="grid h-8 w-8 place-items-center rounded-lg bg-private-500/15 text-private-300">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </span>
+            <h3 class="text-sm font-extrabold text-white">গ্রুপ নিয়ম</h3>
+          </div>
+          <p class="mt-3 text-xs leading-relaxed text-slate-400">
+            এই গ্রুপটি ইনভাইট-অনলি। মেম্বারদের গোপনীয়তা রক্ষা করা আমাদের সর্বোচ্চ অগ্রাধিকার। কোনো প্রকার পাবলিক শেয়ারিং বা স্ক্রিনশট গ্রহণযোগ্য নয়।
+          </p>
+        </section>
+      </div>
+
+      <!-- ═══ PRIVATE NOTICE FOOTER INSIDE MAIN ═══ -->
+      <div class="anim-in mt-10 flex flex-col items-center gap-2 rounded-2xl border border-private-500/15 bg-private-500/[0.04] px-5 py-4 text-center sm:flex-row sm:justify-between sm:text-left">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-private-300">🔒 Private & Confidential</p>
+        <p class="text-xs text-slate-500">এই পেজের সব কার্যক্রম মনিটর করা হয়। নিরাপত্তার স্বার্থে সন্দেহজনক কিছু দেখলে সাপোর্ট চ্যাটে রিপোর্ট করুন।</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- FOOTER (no contact numbers)                              -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <footer class="border-t border-white/5 bg-[#080b13]">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
+      <div class="flex items-center gap-2.5">
+        <img src="logo.png" alt="Private Group" width="28" height="28" class="h-7 w-7 object-contain" loading="lazy" />
+        <span class="text-xs font-bold text-slate-300">Private Group</span>
+      </div>
+      <p class="text-[11px] text-slate-600">© <span id="year"></span> Private Group. All activity is monitored.</p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- SCRIPTS                                                  -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    (function () {
+      const btn = document.getElementById('menuBtn');
+      const menu = document.getElementById('mobileMenu');
+      const openIcon = document.getElementById('menuIcon');
+      const closeIcon = document.getElementById('closeIcon');
+      if (!btn || !menu) return;
+
+      btn.addEventListener('click', function () {
+        const isOpen = !menu.classList.contains('hidden');
+        menu.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', String(!isOpen));
+        openIcon.classList.toggle('hidden', !isOpen);
+        closeIcon.classList.toggle('hidden', isOpen);
+      });
+    })();
+
+    // Price loader — original functionality preserved
+    // Adjust the endpoint below if your price API differs.
+    (function () {
+      const priceLabel = document.getElementById('priceLabel');
+      const cardPrice = document.getElementById('cardPrice'); // kept for backward compatibility
+      if (!priceLabel) return;
+
+      function setPrice(text) {
+        priceLabel.textContent = text;
+        if (cardPrice) cardPrice.textContent = text;
+      }
+
+      // Try to read from a global config first (if your original script sets it)
+      if (typeof window.APP_PRICE !== 'undefined') {
+        setPrice(String(window.APP_PRICE));
+        return;
+      }
+
+      // Otherwise, try fetching from a local API endpoint
+      fetch('/api/price')
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (data) {
+          setPrice(data.price || data.amount || '৳ ২০০');
+        })
+        .catch(function () {
+          // Fallback static price — replace with your real price if needed
+          setPrice('৳ ২০০');
+        });
+    })();
+
+    // Support chat fallback:
+    // If window.openSupportChat exists (from your existing chat widget), the
+    // inline onclick already calls it. Otherwise the link goes to support-chat.html.
+    // No additional binding is added here to avoid double-triggering.
+  </script>
+
+</body>
+</html>
