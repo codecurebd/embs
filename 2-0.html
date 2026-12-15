@@ -4,9 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#dee3ea" />
+  <meta name="theme-color" content="#eef1f5" />
 
-  <title>ইএমবি সাপোর্ট | EMB Support</title>
+  <title>EMB Support — 18+ Birth Certificate Mutation Draft</title>
+  <meta name="description" content="EMB Support — 18+ Birth Certificate Mutation Draft application support. Private member dashboard with group chat and support chat." />
 
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -41,15 +42,12 @@
   <style>
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body { -webkit-font-smoothing: antialiased; }
-
-    /* Medium-grey ambient background — not bright, not dark */
     .emb-bg {
       background:
-        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59,100,246,.07), transparent 65%),
-        radial-gradient(60% 45% at 90% 100%, rgba(16,185,129,.05), transparent 65%),
-        linear-gradient(180deg, #e6eaf0 0%, #dee3ea 50%, #d5dbe3 100%);
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59,100,246,.06), transparent 65%),
+        radial-gradient(60% 45% at 90% 100%, rgba(16,185,129,.04), transparent 65%),
+        linear-gradient(180deg, #eef1f5 0%, #e6eaf0 50%, #dfe4ea 100%);
     }
-
     @keyframes floatIn { from { opacity:0; transform: translateY(12px) } to { opacity:1; transform:none } }
     .anim-in { animation: floatIn .45s ease both; }
     @media (prefers-reduced-motion: reduce) { .anim-in { animation: none !important; } }
@@ -62,11 +60,11 @@
 <!-- ═════════════ HEADER ═════════════ -->
 <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/85 backdrop-blur-xl">
   <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-    <a href="index.html" class="flex min-w-0 shrink-0 items-center gap-2.5" aria-label="ইএমবি সাপোর্ট">
+    <a href="index.html" class="flex min-w-0 shrink-0 items-center gap-2.5" aria-label="EMB Support">
       <img src="logo.png" alt="EMB Support Logo" width="40" height="40" class="h-9 w-9 shrink-0 object-contain sm:h-10 sm:w-10" decoding="async" />
       <span class="min-w-0">
-        <span class="block truncate text-[15px] font-extrabold leading-tight text-slate-900 sm:text-base">ইএমবি সাপোর্ট</span>
-        <span class="block text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500 sm:text-[11px]">EMB Support</span>
+        <span class="block truncate text-[15px] font-extrabold leading-tight text-slate-900 sm:text-base">EMB Support</span>
+        <span class="block text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500 sm:text-[11px]">18+ Birth Certificate Mutation</span>
       </span>
     </a>
 
@@ -83,14 +81,12 @@
     </div>
   </div>
 
-  <!-- Mobile menu -->
   <div id="mobileMenu" class="hidden border-t border-slate-200 bg-white md:hidden">
     <div class="mx-auto max-w-6xl space-y-1 px-4 py-3 sm:px-6">
-      <a href="group-chat.html" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">গ্রুপ চ্যাট</a>
-      <a href="support-chat.html" data-open-chat class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-emerald-700 hover:bg-emerald-50">সাপোর্ট চ্যাট</a>
-      <a href="application.html" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-emb-700 hover:bg-emb-50">নতুন আবেদন</a>
-      <a href="#instructions" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-amber-700 hover:bg-amber-50">গুরুত্বপূর্ণ নির্দেশনা</a>
-      <a href="#how" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">কিভাবে কাজ করে</a>
+      <a href="group-chat.html" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">Group Chat</a>
+      <a href="support-chat.html" data-open-chat class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-emerald-700 hover:bg-emerald-50">Support Chat</a>
+      <a href="application.html" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-emb-700 hover:bg-emb-50">New Application</a>
+      <a href="#liability" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-amber-700 hover:bg-amber-50">Liability &amp; Legal</a>
     </div>
   </div>
 </header>
@@ -99,15 +95,15 @@
 <main class="emb-bg relative overflow-hidden">
   <div class="relative z-10 mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
 
-    <!-- Welcome strip -->
+    <!-- Welcome -->
     <div class="anim-in mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-emb-700">EMB Support</p>
+        <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-emb-700">Private Member Dashboard</p>
         <h1 class="mt-1.5 text-2xl font-extrabold leading-tight text-slate-900 sm:text-3xl lg:text-4xl">
-          স্বাগতম, মেম্বার
+          EMB Support
         </h1>
         <p class="mt-2 max-w-xl text-sm leading-relaxed text-slate-600">
-          ইএমবি সাপোর্টে আপনাকে স্বাগতম। নিচের যেকোনো একটি অপশন বেছে নিয়ে শুরু করুন।
+          18+ Birth Certificate Mutation Draft সাপোর্টের জন্য আপনার প্রাইভেট ড্যাশবোর্ড। নিচের যেকোনো অপশন বেছে নিন।
         </p>
       </div>
       <div class="flex shrink-0 items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-[11px] font-semibold text-slate-600 shadow-card">
@@ -128,12 +124,12 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
           </svg>
         </span>
-        <h2 class="mt-4 text-lg font-extrabold text-slate-900 sm:text-xl">গ্রুপ চ্যাট</h2>
+        <h2 class="mt-4 text-lg font-extrabold text-slate-900 sm:text-xl">Group Chat</h2>
         <p class="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-          মেম্বারদের সাথে যুক্ত থাকুন। নতুন আপডেট, প্রশ্ন ও আলোচনা—সব এক জায়গায়।
+          এজেন্ট, দলিল লেখক ও স্টেকহোল্ডারদের লাইভ কমিউনিটি গ্রুপ চ্যাট। প্রশ্ন করুন, অভিজ্ঞতা শেয়ার করুন।
         </p>
         <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-emb-600 transition group-hover:text-emb-700">
-          চ্যাটে যান
+          Open Group Chat
           <svg class="h-3.5 w-3.5 transition group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </span>
       </a>
@@ -147,12 +143,12 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.9 9.9 0 01-4-.8L3 21l1.2-3.6A7.9 7.9 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
           </svg>
         </span>
-        <h2 class="mt-4 text-lg font-extrabold text-slate-900 sm:text-xl">সাপোর্ট চ্যাট</h2>
+        <h2 class="mt-4 text-lg font-extrabold text-slate-900 sm:text-xl">Support Chat</h2>
         <p class="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-          যেকোনো সমস্যা বা জরুরি সহায়তা—সরাসরি সাপোর্ট টিমের সাথে কথা বলুন।
+          যেকোনো সমস্যা বা জরুরি সহায়তা—সরাসরি সাপোর্ট টিমের সাথে গোপনীয়ভাবে কথা বলুন।
         </p>
         <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 transition group-hover:text-emerald-700">
-          সাপোর্টে যান
+          Support Chat
           <svg class="h-3.5 w-3.5 transition group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </span>
       </a>
@@ -166,126 +162,218 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2z"/>
           </svg>
         </span>
-        <h2 class="mt-4 text-lg font-extrabold text-slate-900 sm:text-xl">নতুন আবেদন</h2>
+        <h2 class="mt-4 text-lg font-extrabold text-slate-900 sm:text-xl">New Application</h2>
         <p class="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-          জন্ম নিবন্ধন নামজারি ড্রাফটের জন্য সরাসরি আবেদন করুন। তথ্য গোপন রাখা হয়।
+          ১৮+ জন্ম নিবন্ধনে নামজারি ড্রাফটের জন্য সরাসরি আবেদন করুন। তথ্য ১০০% গোপন রাখা হয়।
         </p>
         <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 transition group-hover:text-amber-700">
-          ফর্মে যান
+          Application Form
           <svg class="h-3.5 w-3.5 transition group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </span>
       </a>
     </div>
 
-    <!-- ═══ FEE STRIP ═══ -->
-    <div class="anim-in mt-8 flex flex-col items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-card sm:flex-row">
-      <div class="flex items-center gap-3">
-        <span class="grid h-10 w-10 place-items-center rounded-xl bg-slate-100 text-slate-600 ring-1 ring-slate-200">
-          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.6 1M12 8V6m0 10c-1.11 0-2.08-.402-2.6-1M12 16v2M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
-        </span>
-        <div>
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">প্রতি আবেদনের ফি</p>
-          <p class="text-lg font-extrabold text-slate-900"><span id="priceLabel">লোড হচ্ছে...</span> <span class="text-sm font-medium text-slate-500">/ জন</span></p>
+    <!-- ═══ SERVICE INFO ═══ -->
+    <section id="service" class="anim-in mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
+      <div class="border-b border-slate-100 px-5 py-4 sm:px-6">
+        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-emb-600">Our Service</p>
+        <h2 class="mt-1 text-xl font-extrabold text-slate-900 sm:text-2xl">18+ Birth Certificate Mutation Application Support</h2>
+        <p class="mt-2 text-sm text-slate-600">
+          প্রতি আবেদনকারীর জন্য ফি <b class="text-emb-700" id="priceLabel">৪০০</b>। স্বচ্ছ প্রাইসিং, কোনো লুকানো চার্জ নেই।
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 p-5 sm:grid-cols-4 sm:p-6">
+        <div class="rounded-xl border border-slate-100 bg-slate-50 p-3 text-center">
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Per Applicant</p>
+          <p class="mt-0.5 text-lg font-extrabold text-slate-900" id="cardPrice">৳ ৪০০</p>
+        </div>
+        <div class="rounded-xl border border-slate-100 bg-slate-50 p-3 text-center">
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Delivery</p>
+          <p class="mt-0.5 text-lg font-extrabold text-slate-900">১০-৩০ মিনিট</p>
+        </div>
+        <div class="rounded-xl border border-slate-100 bg-slate-50 p-3 text-center">
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Client Protection</p>
+          <p class="mt-0.5 text-lg font-extrabold text-slate-900">১০০% গোপন</p>
+        </div>
+        <div class="rounded-xl border border-slate-100 bg-slate-50 p-3 text-center">
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Support</p>
+          <p class="mt-0.5 text-lg font-extrabold text-slate-900">২৪/৭ লাইভ</p>
         </div>
       </div>
-      <div class="flex items-center gap-2 text-[11px] font-semibold text-slate-500">
-        <span class="inline-flex items-center gap-1"><span class="h-1 w-1 rounded-full bg-emerald-500"></span> স্বচ্ছ প্রাইসিং</span>
-        <span class="text-slate-400">•</span>
-        <span class="inline-flex items-center gap-1"><span class="h-1 w-1 rounded-full bg-emerald-500"></span> কোনো লুকানো চার্জ নেই</span>
-      </div>
-    </div>
+    </section>
 
-    <!-- ═══ IMPORTANT / LEGAL INSTRUCTIONS ═══ -->
-    <!-- NOTE: এই সেকশনের ভেতরের লেখাগুলো আপনার আসল index.html-এ যেভাবে ছিল
-         সেভাবে রিপ্লেস করে নিন। আমি ধারণা থেকে লিখেছি। -->
-    <section id="instructions" class="anim-in mt-10 scroll-mt-24 overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-card">
+    <!-- ═══ HOW IT WORKS ═══ -->
+    <section id="how" class="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-card sm:p-6">
+      <h2 class="text-base font-extrabold text-slate-900 sm:text-lg">কিভাবে কাজ করে</h2>
+      <ol class="mt-4 space-y-3 text-sm leading-relaxed text-slate-700">
+        <li class="flex gap-3"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emb-100 text-[11px] font-extrabold text-emb-700">১</span><span><strong>land.gov.bd অ্যাকাউন্ট:</strong> যে অ্যাকাউন্ট দিয়ে আবেদন করা হবে, সেই অ্যাকাউন্টের মোবাইল নম্বর ও পাসওয়ার্ড এন্ট্রি করতে হবে।</span></li>
+        <li class="flex gap-3"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emb-100 text-[11px] font-extrabold text-emb-700">২</span><span><strong>ডেলিভারি সময়:</strong> কাজের সময় (সকাল ১০টা – রাত ১০টা) অর্ডার করলে সাধারণত ১০-৩০ মিনিটের মধ্যে ডেলিভারি হয়।</span></li>
+        <li class="flex gap-3"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emb-100 text-[11px] font-extrabold text-emb-700">৩</span><span><strong>সনদ ও ছবি:</strong> প্রত্যেকের জন্ম নিবন্ধন সনদের পরিষ্কার ছবি এবং আবেদনকারীর ছবি অ্যাটাচ করতে হবে।</span></li>
+        <li class="flex gap-3"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emb-100 text-[11px] font-extrabold text-emb-700">৪</span><span><strong>পেমেন্ট:</strong> পেমেন্টের বিবরণ ও পদ্ধতি সাপোর্ট চ্যাটে যোগাযোগ করে জেনে নিন।</span></li>
+        <li class="flex gap-3"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emb-100 text-[11px] font-extrabold text-emb-700">৫</span><span><strong>চূড়ান্ত ডেলিভারি:</strong> আমরা আপনার land.gov.bd অ্যাকাউন্টে লগইন করে প্রতিটি গ্রাহকের জন্ম নিবন্ধন আবেদন যোগ করে খসড়া (draft) সংরক্ষণ করে দিব।</span></li>
+        <li class="flex gap-3"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emb-100 text-[11px] font-extrabold text-emb-700">৬</span><span><strong>লাইভ সাপোর্ট:</strong> যেকোনো সমস্যায় সাপোর্ট চ্যাট বাটনে ক্লিক করে সরাসরি আমাদের সাথে কথা বলতে পারেন।</span></li>
+      </ol>
+    </section>
+
+    <!-- ═══ ADULT / MINOR ═══ -->
+    <section class="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-card sm:p-6">
+      <h2 class="text-base font-extrabold text-slate-900 sm:text-lg">গ্রহীতার বয়সের ধরণ — Adult ও Minor</h2>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600">
+        আবেদন ফর্মে আপনি গ্রহীতার বয়সের ধরণ নির্বাচন করবেন। উভয় ক্ষেত্রেই জন্ম নিবন্ধন নম্বর প্রয়োজন, কিন্তু প্রিন্ট আউটে লেবেল আলাদা হবে।
+      </p>
+      <div class="mt-4 grid gap-3 sm:grid-cols-2">
+        <div class="rounded-xl border border-slate-100 bg-slate-50 p-4">
+          <p class="text-sm font-extrabold text-slate-900">প্রাপ্তবয়স্ক (Adult)</p>
+          <p class="mt-1 text-xs leading-relaxed text-slate-600">১৮ বছর বা তার বেশি বয়সী গ্রহীতার জন্য উপযুক্ত। প্রিন্ট আউটে দেখাবে: জাতীয় পরিচয়পত্র / NID Card</p>
+        </div>
+        <div class="rounded-xl border border-slate-100 bg-slate-50 p-4">
+          <p class="text-sm font-extrabold text-slate-900">অপ্রাপ্তবয়স (Minor)</p>
+          <p class="mt-1 text-xs leading-relaxed text-slate-600">১৮ বছরের কম বয়সী গ্রহীতার জন্য উপযুক্ত। প্রিন্ট আউটে দেখাবে: জন্ম নিবন্ধন নম্বর / Birth Certificate Number</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ LIABILITY ═══ -->
+    <section id="liability" class="mt-8 scroll-mt-24 overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-card">
       <div class="border-b border-amber-100 bg-gradient-to-r from-amber-50 via-white to-white px-5 py-4 sm:px-6">
         <div class="flex items-center gap-3">
           <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-amber-100 text-amber-700 ring-1 ring-amber-200">
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/>
-            </svg>
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
           </span>
           <div>
-            <h2 class="text-base font-extrabold text-slate-900 sm:text-lg">গুরুত্বপূর্ণ নির্দেশনা ও আইনি তথ্য</h2>
+            <h2 class="text-base font-extrabold text-slate-900 sm:text-lg">তথ্যের সঠিকতা ও দায়বদ্ধতা</h2>
             <p class="text-xs text-slate-500">আবেদনের আগে অবশ্যই পড়ুন</p>
           </div>
         </div>
       </div>
       <div class="px-5 py-5 sm:px-6">
-        <ul class="space-y-3 text-sm leading-relaxed text-slate-700">
-          <li class="flex gap-3">
-            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500"></span>
-            <span>জন্ম ও মৃত্যু নিবন্ধন আইন, ২০০৪ (সংশোধিত ২০১৮) অনুযায়ী প্রতিটি নাগরিকের জন্ম নিবন্ধন থাকা বাধ্যতামূলক।</span>
-          </li>
-          <li class="flex gap-3">
-            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500"></span>
-            <span>১৮ বছরের বেশি বয়সীদের ক্ষেত্রে জন্ম নিবন্ধন সংশোধন বা নামজারি করতে হলে সংশ্লিষ্ট ইউনিয়ন পরিষদ/পৌরসভা/সিটি কর্পোরেশনের মাধ্যমে নির্ধারিত ফরমে আবেদন করতে হয়।</span>
-          </li>
-          <li class="flex gap-3">
-            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500"></span>
-            <span>আবেদনের সাথে সঠিক তথ্য ও প্রয়োজনীয় কাগজপত্র (এনআইডি/জন্ম নিবন্ধন কপি, শিক্ষা সনদ ইত্যাদি) সংযুক্ত করা আবশ্যক।</span>
-          </li>
-          <li class="flex gap-3">
-            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500"></span>
-            <span>মিথ্যা বা ভুয়া তথ্য/কাগজপত্র দাখিল করা আইনত দণ্ডনীয় অপরাধ। এ ধরনের আবেদন বাতিল হতে পারে এবং আইনানুগ ব্যবস্থা নেওয়া হতে পারে।</span>
-          </li>
-          <li class="flex gap-3">
-            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500"></span>
-            <span>ফি প্রদান শুধুমাত্র অফিসিয়াল চ্যানেলের মাধ্যমে করতে হবে। অনানুষ্ঠানিক কোনো লেনদেন গ্রহণযোগ্য নয়।</span>
-          </li>
-        </ul>
+        <p class="text-sm leading-relaxed text-slate-700">
+          যদি কোনো ব্যক্তি ভুল বা মিথ্যা তথ্য প্রদান করেন, তার দায় আমরা নেব না। ভবিষ্যতে কোনো সমস্যা হলে তথ্য প্রদানকারীর তথ্য আইনের কাছে প্রদান করা হবে।
+        </p>
       </div>
     </section>
 
-    <!-- ═══ HOW IT WORKS + RULES + HELP ═══ -->
-    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      <section id="how" class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-card sm:p-6">
-        <div class="flex items-center gap-2.5">
-          <span class="grid h-9 w-9 place-items-center rounded-lg bg-slate-100 text-slate-600 ring-1 ring-slate-200">
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          </span>
-          <h3 class="text-sm font-extrabold text-slate-900">কিভাবে কাজ করে</h3>
-        </div>
-        <p class="mt-3 text-xs leading-relaxed text-slate-600">
-          গ্রুপে যুক্ত হন → আবেদন ফর্ম পূরণ করুন → সাপোর্ট টিমের সাথে যোগাযোগ করুন → ড্রাফট ডেলিভারি নিন। পুরো প্রসেসটি নিরাপদ ও গোপনীয়।
-        </p>
-        <a href="18-plus-birth-certificate-mutation.html" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-emb-600 transition hover:text-emb-700">
-          বিস্তারিত গাইড
-          <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
-        </a>
-      </section>
+    <!-- ═══ LEGAL INFO ═══ -->
+    <section id="legal" class="mt-8 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-card sm:p-6">
+      <h2 class="text-base font-extrabold text-slate-900 sm:text-lg">আইনি তথ্য</h2>
 
-      <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-card sm:p-6">
-        <div class="flex items-center gap-2.5">
-          <span class="grid h-9 w-9 place-items-center rounded-lg bg-emb-50 text-emb-600 ring-1 ring-emb-100">
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          </span>
-          <h3 class="text-sm font-extrabold text-slate-900">সদস্য নিয়মাবলী</h3>
-        </div>
-        <p class="mt-3 text-xs leading-relaxed text-slate-600">
-          মেম্বারদের ব্যক্তিগত তথ্যের গোপনীয়তা রক্ষা করা আমাদের সর্বোচ্চ অগ্রাধিকার। সদস্যদের অনুমতি ছাড়া কোনো তথ্য বা স্ক্রিনশট শেয়ার করা নিষিদ্ধ।
-        </p>
-      </section>
+      <h3 class="mt-5 text-sm font-extrabold text-slate-900">গোপনীয়তা নীতি (Privacy Policy)</h3>
+      <p class="mt-2 text-sm leading-relaxed text-slate-700">
+        EMB Support আপনার ব্যক্তিগত তথ্যের গোপনীয়তাকে সর্বোচ্চ গুরুত্ব দেয়। এই নীতিতে আমরা কীভাবে আপনার তথ্য সংগ্রহ, ব্যবহার ও সুরক্ষিত রাখি তা বর্ণনা করা হয়েছে।
+      </p>
 
-      <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-card sm:p-6 sm:col-span-2 lg:col-span-1">
-        <div class="flex items-center gap-2.5">
-          <span class="grid h-9 w-9 place-items-center rounded-lg bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100">
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          </span>
-          <h3 class="text-sm font-extrabold text-slate-900">সহায়তা পান</h3>
-        </div>
-        <p class="mt-3 text-xs leading-relaxed text-slate-600">
-          যেকোনো প্রশ্ন বা সমস্যায় সাপোর্ট চ্যাটে যোগাযোগ করুন। সাপোর্ট টিম দ্রুততম সময়ে উত্তর দেওয়ার চেষ্টা করে।
-        </p>
-        <a href="support-chat.html" data-open-chat class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 transition hover:text-emerald-700">
-          সাপোর্ট চ্যাটে যান
-          <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
-        </a>
-      </section>
-    </div>
+      <h4 class="mt-4 text-xs font-bold uppercase tracking-wider text-slate-500">১. আমরা যে তথ্য সংগ্রহ করি</h4>
+      <ul class="mt-2 space-y-1.5 text-sm text-slate-700">
+        <li>• নাম, জন্ম তারিখ, পিতার নাম, মাতার নাম</li>
+        <li>• জন্ম নিবন্ধন নম্বর, জন্ম নিবন্ধন সনদের ছবি ও আবেদনকারীর ছবি</li>
+        <li>• ঠিকানা (বিভাগ, জেলা, উপজেলা/সার্কেল, বিস্তারিত ঠিকানা)</li>
+        <li>• গ্রহীতার বয়সের ধরণ (Adult / Minor)</li>
+        <li>• land.gov.bd অ্যাকাউন্টের মোবাইল নম্বর ও পাসওয়ার্ড</li>
+        <li>• রিসিভার ইমেইল ও পেমেন্ট নম্বর</li>
+      </ul>
+
+      <h4 class="mt-4 text-xs font-bold uppercase tracking-wider text-slate-500">২. তথ্য ব্যবহারের উদ্দেশ্য</h4>
+      <ul class="mt-2 space-y-1.5 text-sm text-slate-700">
+        <li>• জন্ম নিবন্ধন মিউটেশন আবেদন সম্পন্ন করা</li>
+        <li>• পেমেন্ট যাচাই করা ও অর্ডার প্রসেস করা</li>
+        <li>• গ্রাহককে অর্ডার সংক্রান্ত তথ্য জানানো</li>
+        <li>• আইনি বাধ্যবাধকতা পূরণ ও প্রতারণা প্রতিরোধ</li>
+      </ul>
+
+      <h4 class="mt-4 text-xs font-bold uppercase tracking-wider text-slate-500">৩. তথ্য সুরক্ষা</h4>
+      <ul class="mt-2 space-y-1.5 text-sm text-slate-700">
+        <li>• সমস্ত তথ্য এনক্রিপ্টেড সার্ভারে সংরক্ষিত থাকে</li>
+        <li>• শুধুমাত্র অনুমোদিত ব্যক্তিরা তথ্য অ্যাক্সেস করতে পারেন</li>
+        <li>• তৃতীয় পক্ষের কাছে আপনার তথ্য বিক্রি বা বাণিজ্যিকভাবে শেয়ার করা হয় না</li>
+      </ul>
+
+      <h4 class="mt-4 text-xs font-bold uppercase tracking-wider text-slate-500">৪. তৃতীয় পক্ষের সেবা</h4>
+      <ul class="mt-2 space-y-1.5 text-sm text-slate-700">
+        <li>• Google Firebase — ডেটাবেস ও অ্যাকাউন্ট ব্যবস্থাপনা</li>
+        <li>• Cloudinary — ছবি হোস্টিং</li>
+        <li>• Nagad — পেমেন্ট প্রসেসিং</li>
+      </ul>
+
+      <h4 class="mt-4 text-xs font-bold uppercase tracking-wider text-slate-500">৫. আপনার অধিকার</h4>
+      <ul class="mt-2 space-y-1.5 text-sm text-slate-700">
+        <li>• আপনার সংরক্ষিত তথ্য দেখার অধিকার</li>
+        <li>• ভুল তথ্য সংশোধনের অনুরোধ করার অধিকার</li>
+        <li>• আবেদন সম্পন্ন হওয়ার পর তথ্য মুছে ফেলার অনুরোধ করার অধিকার</li>
+      </ul>
+      <p class="mt-2 text-sm text-slate-600">অনুরোধ পাঠাতে সাপোর্ট চ্যাটের মাধ্যমে যোগাযোগ করুন।</p>
+
+      <h3 class="mt-6 text-sm font-extrabold text-slate-900">দাবিত্যাগ (Disclaimer)</h3>
+      <p class="mt-2 text-sm leading-relaxed text-slate-700">
+        EMB Support একটি স্বাধীন সাপোর্ট সার্ভিস প্রদানকারী প্রতিষ্ঠান। আমরা কোনো সরকারি সংস্থা নই এবং land.gov.bd বা mutation.land.gov.bd সহ কোনো সরকারি ওয়েবসাইটের সাথে সরাসরি সম্পর্কিত নই।
+      </p>
+
+      <h4 class="mt-4 text-xs font-bold uppercase tracking-wider text-slate-500">১. সেবার প্রকৃতি</h4>
+      <ul class="mt-2 space-y-1.5 text-sm text-slate-700">
+        <li>• আমরা শুধুমাত্র গ্রাহকের পক্ষ থেকে land.gov.bd পোর্টালে আবেদন প্রস্তুত ও জমা দেওয়ার সাপোর্ট প্রদান করি</li>
+        <li>• আবেদন অনুমোদন বা প্রত্যাখ্যানের চূড়ান্ত সিদ্ধান্ত সংশ্লিষ্ট সরকারি অফিসের এখতিয়ারভুক্ত</li>
+        <li>• উল্লেখিত ডেলিভারি সময় (১০-৩০ মিনিট) সরকারি সার্ভারের অবস্থার উপর নির্ভরশীল</li>
+      </ul>
+
+      <h4 class="mt-4 text-xs font-bold uppercase tracking-wider text-slate-500">২. দায়বদ্ধতার সীমাবদ্ধতা</h4>
+      <ul class="mt-2 space-y-1.5 text-sm text-slate-700">
+        <li>• গ্রাহকের প্রদত্ত ভুল বা মিথ্যা তথ্যের জন্য EMB Support দায়ী নয়</li>
+        <li>• সরকারি সার্ভার ডাউন, টেকনিক্যাল ত্রুটি বা নেটওয়ার্ক সমস্যার জন্য আমরা দায়ী নয়</li>
+        <li>• আবেদন বাতিল বা প্রত্যাখ্যাত হলে কোনো রিফান্ড প্রযোজ্য নয়</li>
+      </ul>
+
+      <h4 class="mt-4 text-xs font-bold uppercase tracking-wider text-slate-500">৩. তথ্য সংশোধনের সময়সীমা</h4>
+      <p class="mt-2 text-sm leading-relaxed text-slate-700">
+        ভুলবশত কোনো ভুল বা অসম্পূর্ণ তথ্য জমা হয়ে গেলে ৩০ মিনিটের মধ্যে সাপোর্ট চ্যাটে যোগাযোগ করে তা সংশোধন করে নিতে হবে।
+      </p>
+
+      <h4 class="mt-4 text-xs font-bold uppercase tracking-wider text-slate-500">৪. যোগাযোগ</h4>
+      <p class="mt-2 text-sm leading-relaxed text-slate-700">
+        সাপোর্ট চ্যাটের মাধ্যমে যোগাযোগ করুন। সাপোর্ট চ্যাট সাধারণত কয়েক মিনিটেই উত্তর দেয়।
+      </p>
+    </section>
+
+    <!-- ═══ FAQ ═══ -->
+    <section id="faq" class="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-card sm:p-6">
+      <h2 class="text-base font-extrabold text-slate-900 sm:text-lg">সচরাচর জিজ্ঞাসা (FAQ)</h2>
+      <div class="mt-4 space-y-3 text-sm">
+        <details class="group rounded-xl border border-slate-100 bg-slate-50 p-4">
+          <summary class="cursor-pointer list-none font-bold text-slate-800">EMB Support Birth Certificate Mutation Application কী?</summary>
+          <p class="mt-2 text-slate-600">এটি ১৮ বছর বয়সোর্ধ্ব নাগরিকদের জন্য জন্ম নিবন্ধন মিউটেশন আবেদন সেবা। land.gov.bd পোর্টালে আবেদনটি যোগ করে খসড়া (draft) সংরক্ষণ করা হয়।</p>
+        </details>
+        <details class="group rounded-xl border border-slate-100 bg-slate-50 p-4">
+          <summary class="cursor-pointer list-none font-bold text-slate-800">Adult এবং Minor এর পার্থক্য কী?</summary>
+          <p class="mt-2 text-slate-600">প্রাপ্তবয়স (Adult): প্রিন্ট আউটে জন্ম নিবন্ধন নম্বরটি জাতীয় পরিচয়পত্র / NID Card হিসেবে দেখাবে। অপ্রাপ্তবয়স (Minor): প্রিন্ট আউটে জন্ম নিবন্ধন নম্বর / Birth Certificate Number হিসেবে দেখাবে। দুটি ক্ষেত্রেই জন্ম নিবন্ধন নম্বর দিতে হবে — শুধু প্রিন্ট ফরম্যাট আলাদা হবে।</p>
+        </details>
+        <details class="group rounded-xl border border-slate-100 bg-slate-50 p-4">
+          <summary class="cursor-pointer list-none font-bold text-slate-800">ফি কত?</summary>
+          <p class="mt-2 text-slate-600">প্রতি আবেদনকারীর জন্য ফি মাত্র ৪০০ টাকা। জরুরি অর্ডারের ক্ষেত্রে অতিরিক্ত ৫০ টাকা। পেমেন্টের বিবরণ সাপোর্ট চ্যাটে যোগাযোগ করে জেনে নিন।</p>
+        </details>
+        <details class="group rounded-xl border border-slate-100 bg-slate-50 p-4">
+          <summary class="cursor-pointer list-none font-bold text-slate-800">একক গ্রাহিতা এবং প্রতিনিধির মাধ্যমে আবেদন কী?</summary>
+          <p class="mt-2 text-slate-600">একক গ্রাহিতা (Birth Certificate) এর আবেদনের ক্ষেত্রে গ্রাহকের তথ্যে Account Holder / প্রতিনিধির তথ্য দিয়ে খসড়া সংরক্ষণ করা হয়। একক গ্রাহিতা option mark করলে আমাদের টিম Account Holder / প্রতিনিধির তথ্য remove করে Birth Certificate এর প্রকৃত গ্রাহকের তথ্য add করে দেয়।</p>
+        </details>
+        <details class="group rounded-xl border border-slate-100 bg-slate-50 p-4">
+          <summary class="cursor-pointer list-none font-bold text-slate-800">land.gov.bd অ্যাকাউন্ট তথ্য কি লাগবে?</summary>
+          <p class="mt-2 text-slate-600">হ্যাঁ। যে land.gov.bd অ্যাকাউন্ট দিয়ে আবেদন করা হবে, সেই অ্যাকাউন্টের মোবাইল নম্বর ও পাসওয়ার্ড দিতে হবে। আপনার তথ্য ১০০% গোপন রাখা হয়।</p>
+        </details>
+        <details class="group rounded-xl border border-slate-100 bg-slate-50 p-4">
+          <summary class="cursor-pointer list-none font-bold text-slate-800">পেমেন্ট কীভাবে করব?</summary>
+          <p class="mt-2 text-slate-600">পেমেন্টের বিবরণ ও পদ্ধতি সাপোর্ট চ্যাটে যোগাযোগ করে জেনে নিন।</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ═══ WARNING NOTICE ═══ -->
+    <section id="warning" class="mt-8 rounded-2xl border border-amber-200 bg-amber-50/60 p-5 text-center sm:p-6">
+      <p class="text-xs font-bold uppercase tracking-[0.18em] text-amber-700">সতর্কীকরণ বিজ্ঞপ্তি</p>
+      <p class="mt-2 text-sm leading-relaxed text-slate-700">
+        ওয়েবসাইটটি ব্যবহার করার পূর্বে গুরুত্বপূর্ণ সতর্কতা, গোপনীয়তা নীতি ও দাবিত্যাগ পড়ে নেওয়ার জন্য বিনীত অনুরোধ করা হচ্ছে।
+      </p>
+      <ul class="mt-3 inline-block text-left text-xs leading-relaxed text-slate-600">
+        <li>• আপনার প্রদত্ত তথ্য সম্পূর্ণ গোপন রাখা হয়</li>
+        <li>• কাজের সময়: সকাল ১০টা – রাত ১০টা</li>
+      </ul>
+    </section>
 
   </div>
 </main>
@@ -295,15 +383,14 @@
   <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
     <div class="flex items-center gap-2.5">
       <img src="logo.png" alt="EMB Support" width="28" height="28" class="h-7 w-7 object-contain" loading="lazy" />
-      <span class="text-xs font-bold text-slate-700">ইএমবি সাপোর্ট</span>
+      <span class="text-xs font-bold text-slate-700">EMB Support</span>
     </div>
-    <p class="text-[11px] text-slate-500">© <span id="year"></span> ইএমবি সাপোর্ট | EMB Support. সর্বস্বত্ব সংরক্ষিত।</p>
+    <p class="text-[11px] text-slate-500">© <span id="year"></span> EMB Support. All rights reserved.</p>
   </div>
 </footer>
 
 <!-- ═════════════ SCRIPTS ═════════════ -->
 <script>
-  // Year
   document.getElementById('year').textContent = new Date().getFullYear();
 
   // Mobile menu toggle
@@ -322,7 +409,6 @@
       closeIcon.classList.toggle('hidden', isOpen);
     });
 
-    // close menu when any link inside is clicked
     document.querySelectorAll('#mobileMenu a').forEach(function (link) {
       link.addEventListener('click', function () {
         menu.classList.add('hidden');
@@ -333,9 +419,7 @@
     });
   })();
 
-  // Global [data-open-chat] handler.
-  // If your existing chat widget exposes window.openSupportChat(), it will be used.
-  // Otherwise the normal <a href="support-chat.html"> navigation happens.
+  // Support chat handler
   document.querySelectorAll('[data-open-chat]').forEach(function (el) {
     el.addEventListener('click', function (e) {
       if (typeof window.openSupportChat === 'function') {
@@ -345,24 +429,19 @@
     });
   });
 
-  // Price loader — tries admin panel / API endpoints, falls back to ৪০০
+  // Price loader — admin panel / API try, fallback ৪০০
   (async function loadPrice() {
-    const el = document.getElementById('priceLabel');
-    if (!el) return;
+    const els = [document.getElementById('priceLabel'), document.getElementById('cardPrice')].filter(Boolean);
+    if (!els.length) return;
 
     const set = function (v) {
-      let txt = v;
-      if (typeof v === 'number' || /^\d+$/.test(String(v))) {
-        try { txt = Number(v).toLocaleString('bn-BD'); }
-        catch (_) { txt = String(v); }
-      }
-      el.textContent = '৳ ' + txt;
+      const n = Number(v);
+      const txt = Number.isFinite(n) ? n.toLocaleString('bn-BD') : String(v);
+      els.forEach(function (el) { el.textContent = '৳ ' + txt; });
     };
 
-    // 1) Global override (if you set window.APP_PRICE elsewhere)
     if (window.APP_PRICE != null) { set(window.APP_PRICE); return; }
 
-    // 2) Try common admin panel / settings endpoints
     const endpoints = [
       '/api/price',
       '/api/settings/price',
@@ -371,6 +450,7 @@
       '/api/public/settings',
       '/api/config'
     ];
+
     for (const ep of endpoints) {
       try {
         const r = await fetch(ep, {
@@ -388,7 +468,7 @@
       } catch (_) { /* try next */ }
     }
 
-    // 3) Fallback — admin panel এর ৪০০ ধরে রাখা
+    // Fallback — admin panel এর ৪০০ ধরে রাখা
     set(400);
   })();
 </script>
