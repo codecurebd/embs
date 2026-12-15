@@ -7,13 +7,13 @@
   <meta name="theme-color" content="#eef1f5" />
 
   <title>EMB Support — 18+ Birth Certificate Mutation Draft</title>
-  <meta name="description" content="EMB Support — 18+ Birth Certificate Mutation Draft application support. Private member dashboard with group chat and support chat." />
+  <meta name="description" content="EMB Support — 18+ Birth Certificate Mutation Draft application support. Order now, fast and secure." />
 
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="dns-prefetch" href="https://cdn.tailwindcss.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
 
   <script>
@@ -32,7 +32,8 @@
           },
           boxShadow: {
             card: '0 1px 2px 0 rgb(15 23 42 / 0.04), 0 8px 24px -6px rgb(15 23 42 / 0.08)',
-            lift: '0 4px 12px -2px rgb(15 23 42 / 0.08), 0 16px 40px -12px rgb(15 23 42 / 0.12)'
+            lift: '0 4px 12px -2px rgb(15 23 42 / 0.08), 0 16px 40px -12px rgb(15 23 42 / 0.12)',
+            cta: '0 10px 30px -8px rgb(37 72 224 / 0.45)'
           }
         }
       }
@@ -42,22 +43,108 @@
   <style>
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body { -webkit-font-smoothing: antialiased; }
+    body.modal-open { overflow: hidden; }
+
     .emb-bg {
       background:
         radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59,100,246,.06), transparent 65%),
         radial-gradient(60% 45% at 90% 100%, rgba(16,185,129,.04), transparent 65%),
         linear-gradient(180deg, #eef1f5 0%, #e6eaf0 50%, #dfe4ea 100%);
     }
+
     @keyframes floatIn { from { opacity:0; transform: translateY(12px) } to { opacity:1; transform:none } }
     .anim-in { animation: floatIn .45s ease both; }
-    @media (prefers-reduced-motion: reduce) { .anim-in { animation: none !important; } }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(.92) translateY(12px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .anim-pop { animation: popIn .42s cubic-bezier(.16, 1, .3, 1) both; }
+
+    @keyframes fadeIn { from { opacity:0 } to { opacity:1 } }
+    .anim-fade { animation: fadeIn .3s ease both; }
+
+    @keyframes pulseRing {
+      0%   { transform: scale(1);   opacity:.6 }
+      70%  { transform: scale(1.8); opacity:0 }
+      100% { transform: scale(1.8); opacity:0 }
+    }
+    .pulse-ring { animation: pulseRing 2s ease-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-in, .anim-pop, .anim-fade, .pulse-ring { animation: none !important; }
+    }
     :focus-visible { outline: 2px solid #3b64f6; outline-offset: 2px; border-radius: 6px; }
   </style>
 </head>
 
-<body class="min-h-screen bg-slate-100 font-sans text-slate-800 antialiased">
+<body class="min-h-screen bg-slate-100 font-sans text-slate-800 antialiased modal-open">
 
-<!-- ═════════════ HEADER ═════════════ -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SERVER UPDATE MODAL — shows on EVERY load (no storage)   -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="serverModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
+     class="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
+  <div class="anim-fade absolute inset-0 bg-slate-900/55 backdrop-blur-sm"></div>
+
+  <div class="anim-pop relative w-full max-w-md overflow-hidden rounded-2xl border border-white/20 bg-white shadow-2xl">
+    <!-- top accent -->
+    <div class="h-1.5 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-400"></div>
+
+    <div class="px-6 pb-6 pt-6 sm:px-7 sm:pb-7">
+      <!-- icon -->
+      <div class="flex justify-center">
+        <div class="relative grid h-16 w-16 place-items-center rounded-2xl bg-amber-50 ring-1 ring-amber-200">
+          <svg class="h-8 w-8 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          <span class="pulse-ring absolute inset-0 rounded-2xl bg-amber-400/40"></span>
+        </div>
+      </div>
+
+      <!-- title -->
+      <h2 id="modalTitle" class="mt-5 text-center text-xl font-extrabold text-slate-900 sm:text-2xl">
+        সার্ভার আপডেট চলছে
+      </h2>
+      <p class="mt-1 text-center text-[11px] font-bold uppercase tracking-[0.2em] text-amber-600">
+        Server Update in Progress
+      </p>
+
+      <!-- body -->
+      <div class="mt-5 space-y-3 text-sm leading-relaxed text-slate-700">
+        <p>
+          আমাদের সিস্টেমে একটি বড় <b>আপডেট</b> চলমান। কিছু টেকনিক্যাল সমস্যা সমাধানের কাজ চলছে।
+        </p>
+        <p>
+          আপডেট চলাকালীন অর্ডার করতে <b class="text-emerald-700">সাপোর্ট চ্যাটে</b> অ্যাডমিনের সাথে যোগাযোগ করুন।
+        </p>
+
+        <!-- safety reassurance -->
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5">
+          <p class="flex items-center gap-2 text-sm font-extrabold text-emerald-800">
+            <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            আপনার সব টাকা ১০০% নিরাপদ
+          </p>
+          <p class="mt-1.5 text-xs leading-relaxed text-emerald-700">
+            যারা অর্ডার করেছেন বা পেমেন্ট করেছেন—সবার টাকা সম্পূর্ণ সুরক্ষিত আছে। শুধু একটু সময় দিন, আপডেট শেষ হলেই সব অর্ডার প্রসেস করা হবে।
+          </p>
+        </div>
+      </div>
+
+      <!-- button -->
+      <button id="modalOkBtn" type="button"
+        class="mt-6 w-full rounded-xl bg-slate-900 px-5 py-3.5 text-sm font-extrabold text-white shadow-lg transition hover:bg-slate-800 active:scale-[0.98]">
+        ঠিক আছে, বুঝেছি
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- HEADER                                                   -->
+<!-- ═══════════════════════════════════════════════════════ -->
 <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/85 backdrop-blur-xl">
   <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
     <a href="index.html" class="flex min-w-0 shrink-0 items-center gap-2.5" aria-label="EMB Support">
@@ -83,129 +170,143 @@
 
   <div id="mobileMenu" class="hidden border-t border-slate-200 bg-white md:hidden">
     <div class="mx-auto max-w-6xl space-y-1 px-4 py-3 sm:px-6">
+      <a href="application.html" class="flex items-center gap-3 rounded-lg bg-emb-50 px-3 py-3 text-sm font-extrabold text-emb-700 hover:bg-emb-100">নতুন অর্ডার / আবেদন</a>
       <a href="group-chat.html" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">Group Chat</a>
       <a href="support-chat.html" data-open-chat class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-emerald-700 hover:bg-emerald-50">Support Chat</a>
-      <a href="application.html" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-emb-700 hover:bg-emb-50">New Application</a>
       <a href="#liability" class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-amber-700 hover:bg-amber-50">Liability &amp; Legal</a>
     </div>
   </div>
 </header>
 
-<!-- ═════════════ MAIN ═════════════ -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- MAIN                                                     -->
+<!-- ═══════════════════════════════════════════════════════ -->
 <main class="emb-bg relative overflow-hidden">
-  <div class="relative z-10 mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+  <div class="relative z-10 mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
 
-    <!-- Welcome -->
-    <div class="anim-in mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-emb-700">Private Member Dashboard</p>
-        <h1 class="mt-1.5 text-2xl font-extrabold leading-tight text-slate-900 sm:text-3xl lg:text-4xl">
-          EMB Support
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- ═══ HERO — BIGGEST FOCUS ON ORDER ═══            -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section class="anim-in relative overflow-hidden rounded-3xl border border-emb-200 bg-white p-6 shadow-lift sm:p-9">
+      <span class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-emb-600 via-emb-500 to-emb-400"></span>
+      <div class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-emb-100/60 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-20 -left-16 h-56 w-56 rounded-full bg-emerald-100/50 blur-3xl"></div>
+
+      <div class="relative">
+        <!-- badges -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-emb-50 px-3 py-1 text-[11px] font-bold text-emb-700 ring-1 ring-emb-100">
+            <span class="h-1.5 w-1.5 rounded-full bg-emb-500"></span> Verified Service
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-bold text-emerald-700 ring-1 ring-emerald-100">
+            ⚡ Fast Delivery
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-[11px] font-bold text-slate-700 ring-1 ring-slate-200">
+            🔒 100% Confidential
+          </span>
+        </div>
+
+        <!-- headline -->
+        <h1 class="mt-4 text-3xl font-extrabold leading-[1.15] tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+          18+ Birth Certificate<br class="hidden sm:block" />
+          <span class="bg-gradient-to-r from-emb-700 via-emb-600 to-emb-500 bg-clip-text text-transparent">
+            Mutation Application
+          </span>
         </h1>
-        <p class="mt-2 max-w-xl text-sm leading-relaxed text-slate-600">
-          18+ Birth Certificate Mutation Draft সাপোর্টের জন্য আপনার প্রাইভেট ড্যাশবোর্ড। নিচের যেকোনো অপশন বেছে নিন।
+        <p class="mt-3 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
+          দ্রুত, নিরাপদ ও পেশাদারভাবে ১৮+ জন্ম নিবন্ধন নামজারি ড্রাফট আবেদনের সাপোর্ট। আপনার তথ্য ১০০% গোপন রাখা হয়।
         </p>
-      </div>
-      <div class="flex shrink-0 items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-[11px] font-semibold text-slate-600 shadow-card">
-        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-        নিরাপদ কানেকশন
-      </div>
-    </div>
 
-    <!-- ═══ PRIMARY CARDS ═══ -->
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- price + CTA -->
+        <div class="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex items-baseline gap-2">
+            <span class="text-4xl font-extrabold tracking-tight text-slate-900"><span id="priceLabel">৳ ৪০০</span></span>
+            <span class="text-sm font-medium text-slate-500">/ applicant</span>
+          </div>
 
-      <!-- Group Chat -->
-      <a href="group-chat.html"
-        class="anim-in group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-0.5 hover:border-emb-300 hover:shadow-lift">
-        <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emb-500 via-emb-400 to-emb-300"></span>
-        <span class="inline-grid h-12 w-12 place-items-center rounded-xl bg-emb-50 text-emb-600 ring-1 ring-emb-100">
-          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
-          </svg>
-        </span>
-        <h2 class="mt-4 text-lg font-extrabold text-slate-900 sm:text-xl">Group Chat</h2>
-        <p class="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-          এজেন্ট, দলিল লেখক ও স্টেকহোল্ডারদের লাইভ কমিউনিটি গ্রুপ চ্যাট। প্রশ্ন করুন, অভিজ্ঞতা শেয়ার করুন।
-        </p>
-        <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-emb-600 transition group-hover:text-emb-700">
-          Open Group Chat
-          <svg class="h-3.5 w-3.5 transition group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
-        </span>
-      </a>
-
-      <!-- Support Chat -->
-      <a href="support-chat.html" data-open-chat
-        class="anim-in group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-lift">
-        <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 via-emerald-400 to-emerald-300"></span>
-        <span class="inline-grid h-12 w-12 place-items-center rounded-xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100">
-          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.9 9.9 0 01-4-.8L3 21l1.2-3.6A7.9 7.9 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
-          </svg>
-        </span>
-        <h2 class="mt-4 text-lg font-extrabold text-slate-900 sm:text-xl">Support Chat</h2>
-        <p class="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-          যেকোনো সমস্যা বা জরুরি সহায়তা—সরাসরি সাপোর্ট টিমের সাথে গোপনীয়ভাবে কথা বলুন।
-        </p>
-        <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 transition group-hover:text-emerald-700">
-          Support Chat
-          <svg class="h-3.5 w-3.5 transition group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
-        </span>
-      </a>
-
-      <!-- New Application -->
-      <a href="application.html"
-        class="anim-in group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-card transition hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-lift sm:col-span-2 lg:col-span-1">
-        <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-500 via-amber-400 to-amber-300"></span>
-        <span class="inline-grid h-12 w-12 place-items-center rounded-xl bg-amber-50 text-amber-600 ring-1 ring-amber-100">
-          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2z"/>
-          </svg>
-        </span>
-        <h2 class="mt-4 text-lg font-extrabold text-slate-900 sm:text-xl">New Application</h2>
-        <p class="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-          ১৮+ জন্ম নিবন্ধনে নামজারি ড্রাফটের জন্য সরাসরি আবেদন করুন। তথ্য ১০০% গোপন রাখা হয়।
-        </p>
-        <span class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 transition group-hover:text-amber-700">
-          Application Form
-          <svg class="h-3.5 w-3.5 transition group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
-        </span>
-      </a>
-    </div>
-
-    <!-- ═══ SERVICE INFO ═══ -->
-    <section id="service" class="anim-in mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
-      <div class="border-b border-slate-100 px-5 py-4 sm:px-6">
-        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-emb-600">Our Service</p>
-        <h2 class="mt-1 text-xl font-extrabold text-slate-900 sm:text-2xl">18+ Birth Certificate Mutation Application Support</h2>
-        <p class="mt-2 text-sm text-slate-600">
-          প্রতি আবেদনকারীর জন্য ফি <b class="text-emb-700" id="priceLabel">৪০০</b>। স্বচ্ছ প্রাইসিং, কোনো লুকানো চার্জ নেই।
-        </p>
-      </div>
-      <div class="grid grid-cols-2 gap-3 p-5 sm:grid-cols-4 sm:p-6">
-        <div class="rounded-xl border border-slate-100 bg-slate-50 p-3 text-center">
-          <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Per Applicant</p>
-          <p class="mt-0.5 text-lg font-extrabold text-slate-900" id="cardPrice">৳ ৪০০</p>
+          <a href="application.html"
+             class="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-emb-600 to-emb-500 px-7 py-4 text-base font-extrabold text-white shadow-cta transition hover:shadow-[0_14px_36px_-8px_rgb(37_72_224/0.6)] hover:brightness-105 active:scale-[0.98]">
+            এখনই অর্ডার করুন
+            <svg class="h-5 w-5 transition group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
+            </svg>
+          </a>
         </div>
-        <div class="rounded-xl border border-slate-100 bg-slate-50 p-3 text-center">
-          <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Delivery</p>
-          <p class="mt-0.5 text-lg font-extrabold text-slate-900">১০-৩০ মিনিট</p>
-        </div>
-        <div class="rounded-xl border border-slate-100 bg-slate-50 p-3 text-center">
-          <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Client Protection</p>
-          <p class="mt-0.5 text-lg font-extrabold text-slate-900">১০০% গোপন</p>
-        </div>
-        <div class="rounded-xl border border-slate-100 bg-slate-50 p-3 text-center">
-          <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Support</p>
-          <p class="mt-0.5 text-lg font-extrabold text-slate-900">২৪/৭ লাইভ</p>
+
+        <!-- trust row -->
+        <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-slate-100 pt-4 text-xs font-semibold text-slate-600">
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="h-4 w-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            100% Secure
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="h-4 w-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            100% Confidential
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="h-4 w-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            24/7 Support
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="h-4 w-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            10–30 min Delivery
+          </span>
         </div>
       </div>
     </section>
 
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- ═══ SECONDARY ACTIONS ═══                        -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+
+      <!-- Group Chat -->
+      <a href="group-chat.html"
+        class="anim-in group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-card transition hover:-translate-y-0.5 hover:border-emb-300 hover:shadow-lift sm:p-5">
+        <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-emb-50 text-emb-600 ring-1 ring-emb-100">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </span>
+        <div class="min-w-0 flex-1">
+          <h2 class="text-base font-extrabold text-slate-900">Group Chat</h2>
+          <p class="mt-0.5 text-xs leading-relaxed text-slate-600">লাইভ কমিউনিটি গ্রুপ—প্রশ্ন, আপডেট ও আলোচনা।</p>
+        </div>
+        <svg class="h-5 w-5 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-emb-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </a>
+
+      <!-- Support Chat -->
+      <a href="support-chat.html" data-open-chat
+        class="anim-in group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-card transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-lift sm:p-5">
+        <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-100">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.9 9.9 0 01-4-.8L3 21l1.2-3.6A7.9 7.9 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+          </svg>
+        </span>
+        <div class="min-w-0 flex-1">
+          <h2 class="text-base font-extrabold text-slate-900">Support Chat</h2>
+          <p class="mt-0.5 text-xs leading-relaxed text-slate-600">সরাসরি অ্যাডমিনের সাথে গোপনীয়ভাবে কথা বলুন।</p>
+        </div>
+        <svg class="h-5 w-5 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- ═══ SERVER NOTICE (compact, less prominent) ═══ -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <div class="anim-in mt-5 flex items-start gap-3 rounded-2xl border border-amber-200/70 bg-amber-50/70 px-4 py-3 text-xs text-amber-900 sm:px-5">
+      <svg class="mt-0.5 h-4 w-4 shrink-0 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/>
+      </svg>
+      <p class="leading-relaxed">
+        <b class="font-bold">সার্ভার আপডেট চলছে।</b> কিছু টেকনিক্যাল সমস্যা সমাধানের কাজ চলমান। আপডেট চলাকালীন অর্ডার করতে সাপোর্ট চ্যাটে অ্যাডমিনের সাথে যোগাযোগ করুন। <b>আপনার সব টাকা ১০০% নিরাপদ।</b>
+      </p>
+    </div>
+
     <!-- ═══ HOW IT WORKS ═══ -->
-    <section id="how" class="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-card sm:p-6">
+    <section id="how" class="anim-in mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-card sm:p-6">
       <h2 class="text-base font-extrabold text-slate-900 sm:text-lg">কিভাবে কাজ করে</h2>
-      <ol class="mt-4 space-y-3 text-sm leading-relaxed text-slate-700">
+      <ol class="mt-4 grid gap-3 text-sm leading-relaxed text-slate-700 sm:grid-cols-2">
         <li class="flex gap-3"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emb-100 text-[11px] font-extrabold text-emb-700">১</span><span><strong>land.gov.bd অ্যাকাউন্ট:</strong> যে অ্যাকাউন্ট দিয়ে আবেদন করা হবে, সেই অ্যাকাউন্টের মোবাইল নম্বর ও পাসওয়ার্ড এন্ট্রি করতে হবে।</span></li>
         <li class="flex gap-3"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emb-100 text-[11px] font-extrabold text-emb-700">২</span><span><strong>ডেলিভারি সময়:</strong> কাজের সময় (সকাল ১০টা – রাত ১০টা) অর্ডার করলে সাধারণত ১০-৩০ মিনিটের মধ্যে ডেলিভারি হয়।</span></li>
         <li class="flex gap-3"><span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emb-100 text-[11px] font-extrabold text-emb-700">৩</span><span><strong>সনদ ও ছবি:</strong> প্রত্যেকের জন্ম নিবন্ধন সনদের পরিষ্কার ছবি এবং আবেদনকারীর ছবি অ্যাটাচ করতে হবে।</span></li>
@@ -216,7 +317,7 @@
     </section>
 
     <!-- ═══ ADULT / MINOR ═══ -->
-    <section class="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-card sm:p-6">
+    <section class="anim-in mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-card sm:p-6">
       <h2 class="text-base font-extrabold text-slate-900 sm:text-lg">গ্রহীতার বয়সের ধরণ — Adult ও Minor</h2>
       <p class="mt-2 text-sm leading-relaxed text-slate-600">
         আবেদন ফর্মে আপনি গ্রহীতার বয়সের ধরণ নির্বাচন করবেন। উভয় ক্ষেত্রেই জন্ম নিবন্ধন নম্বর প্রয়োজন, কিন্তু প্রিন্ট আউটে লেবেল আলাদা হবে।
@@ -234,7 +335,7 @@
     </section>
 
     <!-- ═══ LIABILITY ═══ -->
-    <section id="liability" class="mt-8 scroll-mt-24 overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-card">
+    <section id="liability" class="anim-in mt-6 scroll-mt-24 overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-card">
       <div class="border-b border-amber-100 bg-gradient-to-r from-amber-50 via-white to-white px-5 py-4 sm:px-6">
         <div class="flex items-center gap-3">
           <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-amber-100 text-amber-700 ring-1 ring-amber-200">
@@ -254,7 +355,7 @@
     </section>
 
     <!-- ═══ LEGAL INFO ═══ -->
-    <section id="legal" class="mt-8 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-card sm:p-6">
+    <section id="legal" class="anim-in mt-6 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-card sm:p-6">
       <h2 class="text-base font-extrabold text-slate-900 sm:text-lg">আইনি তথ্য</h2>
 
       <h3 class="mt-5 text-sm font-extrabold text-slate-900">গোপনীয়তা নীতি (Privacy Policy)</h3>
@@ -333,7 +434,7 @@
     </section>
 
     <!-- ═══ FAQ ═══ -->
-    <section id="faq" class="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-card sm:p-6">
+    <section id="faq" class="anim-in mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-card sm:p-6">
       <h2 class="text-base font-extrabold text-slate-900 sm:text-lg">সচরাচর জিজ্ঞাসা (FAQ)</h2>
       <div class="mt-4 space-y-3 text-sm">
         <details class="group rounded-xl border border-slate-100 bg-slate-50 p-4">
@@ -346,11 +447,7 @@
         </details>
         <details class="group rounded-xl border border-slate-100 bg-slate-50 p-4">
           <summary class="cursor-pointer list-none font-bold text-slate-800">ফি কত?</summary>
-          <p class="mt-2 text-slate-600">প্রতি আবেদনকারীর জন্য ফি মাত্র ৪০০ টাকা। জরুরি অর্ডারের ক্ষেত্রে অতিরিক্ত ৫০ টাকা। পেমেন্টের বিবরণ সাপোর্ট চ্যাটে যোগাযোগ করে জেনে নিন।</p>
-        </details>
-        <details class="group rounded-xl border border-slate-100 bg-slate-50 p-4">
-          <summary class="cursor-pointer list-none font-bold text-slate-800">একক গ্রাহিতা এবং প্রতিনিধির মাধ্যমে আবেদন কী?</summary>
-          <p class="mt-2 text-slate-600">একক গ্রাহিতা (Birth Certificate) এর আবেদনের ক্ষেত্রে গ্রাহকের তথ্যে Account Holder / প্রতিনিধির তথ্য দিয়ে খসড়া সংরক্ষণ করা হয়। একক গ্রাহিতা option mark করলে আমাদের টিম Account Holder / প্রতিনিধির তথ্য remove করে Birth Certificate এর প্রকৃত গ্রাহকের তথ্য add করে দেয়।</p>
+          <p class="mt-2 text-slate-600">প্রতি আবেদনকারীর জন্য ফি মাত্র <b>৪০০ টাকা</b>। জরুরি অর্ডারের ক্ষেত্রে অতিরিক্ত ৫০ টাকা। পেমেন্টের বিবরণ সাপোর্ট চ্যাটে যোগাযোগ করে জেনে নিন।</p>
         </details>
         <details class="group rounded-xl border border-slate-100 bg-slate-50 p-4">
           <summary class="cursor-pointer list-none font-bold text-slate-800">land.gov.bd অ্যাকাউন্ট তথ্য কি লাগবে?</summary>
@@ -363,16 +460,15 @@
       </div>
     </section>
 
-    <!-- ═══ WARNING NOTICE ═══ -->
-    <section id="warning" class="mt-8 rounded-2xl border border-amber-200 bg-amber-50/60 p-5 text-center sm:p-6">
-      <p class="text-xs font-bold uppercase tracking-[0.18em] text-amber-700">সতর্কীকরণ বিজ্ঞপ্তি</p>
-      <p class="mt-2 text-sm leading-relaxed text-slate-700">
-        ওয়েবসাইটটি ব্যবহার করার পূর্বে গুরুত্বপূর্ণ সতর্কতা, গোপনীয়তা নীতি ও দাবিত্যাগ পড়ে নেওয়ার জন্য বিনীত অনুরোধ করা হচ্ছে।
-      </p>
-      <ul class="mt-3 inline-block text-left text-xs leading-relaxed text-slate-600">
-        <li>• আপনার প্রদত্ত তথ্য সম্পূর্ণ গোপন রাখা হয়</li>
-        <li>• কাজের সময়: সকাল ১০টা – রাত ১০টা</li>
-      </ul>
+    <!-- ═══ FINAL CTA STRIP ═══ -->
+    <section class="anim-in mt-6 overflow-hidden rounded-2xl border border-emb-200 bg-gradient-to-br from-emb-600 to-emb-500 p-5 text-center shadow-cta sm:p-7">
+      <h2 class="text-lg font-extrabold text-white sm:text-2xl">আজই আপনার অর্ডার শুরু করুন</h2>
+      <p class="mt-1.5 text-sm text-emb-50">দ্রুত ডেলিভারি, নিরাপদ সেবা, ২৪/৭ সাপোর্ট।</p>
+      <a href="application.html"
+         class="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-extrabold text-emb-700 shadow-lg transition hover:bg-emb-50 active:scale-[0.98] sm:text-base">
+        অর্ডার ফর্মে যান
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
     </section>
 
   </div>
@@ -393,7 +489,28 @@
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Mobile menu toggle
+  /* ═══ SERVER UPDATE MODAL — appears on every load ═══ */
+  (function () {
+    const modal = document.getElementById('serverModal');
+    const okBtn = document.getElementById('modalOkBtn');
+    if (!modal || !okBtn) return;
+
+    document.body.classList.add('modal-open');
+
+    okBtn.addEventListener('click', function () {
+      modal.style.display = 'none';
+      document.body.classList.remove('modal-open');
+    });
+
+    // ESC does NOT close — user must click OK
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.style.display !== 'none') {
+        e.preventDefault();
+      }
+    });
+  })();
+
+  /* ═══ Mobile menu ═══ */
   (function () {
     const btn = document.getElementById('menuBtn');
     const menu = document.getElementById('mobileMenu');
@@ -419,7 +536,7 @@
     });
   })();
 
-  // Support chat handler
+  /* ═══ Support chat handler ═══ */
   document.querySelectorAll('[data-open-chat]').forEach(function (el) {
     el.addEventListener('click', function (e) {
       if (typeof window.openSupportChat === 'function') {
@@ -429,7 +546,7 @@
     });
   });
 
-  // Price loader — admin panel / API try, fallback ৪০০
+  /* ═══ Price loader — admin/API first, fallback ৪০০ ═══ */
   (async function loadPrice() {
     const els = [document.getElementById('priceLabel'), document.getElementById('cardPrice')].filter(Boolean);
     if (!els.length) return;
@@ -468,7 +585,7 @@
       } catch (_) { /* try next */ }
     }
 
-    // Fallback — admin panel এর ৪০০ ধরে রাখা
+    // fallback — admin panel এর ৪০০ ধরে রাখা
     set(400);
   })();
 </script>
