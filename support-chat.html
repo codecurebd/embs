@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#eef1f5" />
+  <title>Support Chat — EMB Support</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Bengali"', '"Inter"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            emb: { 50:'#eef4ff',100:'#dbe7ff',200:'#bfd3ff',300:'#93b4ff',400:'#6089ff',500:'#3b64f6',600:'#2548e0',700:'#1d38b5',800:'#1c3392',900:'#1c2f75' }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html, body { height: 100vh; height: 100dvh; overflow: hidden; }
+    body { -webkit-font-smoothing: antialiased; }
+    .emb-bg {
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(59,100,246,.06), transparent 65%),
+        radial-gradient(60% 45% at 90% 100%, rgba(16,185,129,.04), transparent 65%),
+        linear-gradient(180deg, #eef1f5 0%, #e6eaf0 50%, #dfe4ea 100%);
+    }
+    .chat-scroll { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+    .chat-scroll::-webkit-scrollbar { width: 6px; }
+    .chat-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+
+    @keyframes msgIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .msg-in { animation: msgIn .25s ease both; }
+    @media (prefers-reduced-motion: reduce) { .msg-in { animation: none !important; } }
+    :focus-visible { outline: 2px solid #3b64f6; outline-offset: 2px; border-radius: 6px; }
+  </style>
+</head>
+
+<body class="emb-bg font-sans text-slate-800 antialiased">
+
+<div class="flex h-full">
+
+  <!-- ═════════════ MOBILE SIDEBAR BACKDROP ═════════════ -->
+  <div id="sidebarBackdrop" class="fixed inset-0 z-30 hidden bg-slate-900/50 backdrop-blur-sm lg:hidden"></div>
+
+  <!-- ═════════════ SIDEBAR ═════════════ -->
+  <aside id="sidebar"
+    class="fixed inset-y-0 left-0 z-40 flex w-72 -translate-x-full flex-col border-r border-slate-200 bg-white transition-transform duration-200 ease-out lg:relative lg:inset-y-auto lg:left-auto lg:translate-x-0 lg:transition-none">
+
+    <!-- Brand -->
+    <div class="flex h-16 shrink-0 items-center gap-2.5 border-b border-slate-100 px-5">
+      <img src="logo.png" alt="EMB Support" width="36" height="36" class="h-9 w-9 shrink-0 object-contain" decoding="async" />
+      <div class="min-w-0">
+        <p class="truncate text-[15px] font-extrabold leading-tight text-slate-900">EMB Support</p>
+        <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">Support Dashboard</p>
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <nav class="flex-1 space-y-1 overflow-y-auto p-3">
+
+      <p class="px-3 pb-1 pt-2 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">Chats</p>
+
+      <!-- Support Chat (ACTIVE) -->
+      <a href="support-chat.html"
+        class="flex items-center gap-3 rounded-xl bg-emb-50 px-3 py-2.5 text-sm font-bold text-emb-700 ring-1 ring-emb-100">
+        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-emb-600 text-white">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.9 9.9 0 01-4-.8L3 21l1.2-3.6A7.9 7.9 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+          </svg>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block truncate">Support Chat</span>
+          <span class="block text-[11px] font-medium text-emb-600/80">সরাসরি অ্যাডমিনের সাথে</span>
+        </span>
+      </a>
+
+      <!-- Group Chat (link) -->
+      <a href="group-chat.html"
+        class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-slate-100 text-slate-600 ring-1 ring-slate-200">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block truncate">Group Chat</span>
+          <span class="block text-[11px] font-medium text-slate-500">কমিউনিটি গ্রুপ</span>
+        </span>
+      </a>
+
+      <div class="my-3 border-t border-slate-100"></div>
+
+      <p class="px-3 pb-1 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">More</p>
+
+      <a href="application.html"
+        class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-amber-50 text-amber-600 ring-1 ring-amber-100">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2z"/>
+          </svg>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block truncate">New Application</span>
+          <span class="block text-[11px] font-medium text-slate-500">নতুন অর্ডার</span>
+        </span>
+      </a>
+
+      <a href="index.html"
+        class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-slate-100 text-slate-600 ring-1 ring-slate-200">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3m10-11v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block truncate">Home</span>
+          <span class="block text-[11px] font-medium text-slate-500">মূল পেজ</span>
+        </span>
+      </a>
+
+    </nav>
+
+    <!-- Footer -->
+    <div class="border-t border-slate-100 px-5 py-3">
+      <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">EMB Support</p>
+      <p class="mt-0.5 text-[11px] text-slate-500">© <span id="year"></span> All rights reserved.</p>
+    </div>
+  </aside>
+
+  <!-- ═════════════ MAIN CHAT AREA ═════════════ -->
+  <main class="flex min-w-0 flex-1 flex-col overflow-hidden">
+
+    <!-- Chat header -->
+    <header class="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white/95 px-4 backdrop-blur-sm sm:px-6">
+      <div class="flex min-w-0 items-center gap-3">
+
+        <!-- Mobile hamburger -->
+        <button id="sidebarToggle" type="button" aria-label="Open sidebar"
+          class="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:border-slate-300 hover:text-slate-900 lg:hidden">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+        <!-- Avatar + Title -->
+        <span class="relative grid h-10 w-10 shrink-0 place-items-center rounded-full bg-emb-100 text-emb-700 ring-1 ring-emb-200">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.9 9.9 0 01-4-.8L3 21l1.2-3.6A7.9 7.9 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+          </svg>
+          <span class="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-500"></span>
+        </span>
+
+        <div class="min-w-0">
+          <h1 class="truncate text-sm font-extrabold text-slate-900 sm:text-base">Support Chat</h1>
+          <p class="flex items-center gap-1 text-[11px] font-semibold text-emerald-600">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+            সাধারণত কয়েক মিনিটেই উত্তর
+          </p>
+        </div>
+      </div>
+
+      <!-- Chat tag pill -->
+      <div class="hidden items-center gap-2 sm:flex">
+        <span class="text-[11px] font-semibold text-slate-400">Chat ID</span>
+        <span id="chatTagDisplay"
+          class="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold tracking-wider text-slate-700">—</span>
+      </div>
+    </header>
+
+    <!-- Messages -->
+    <div id="chatBody" class="chat-scroll flex-1 overflow-y-auto bg-slate-50 px-4 py-5 sm:px-6"></div>
+
+    <!-- Input bar -->
+    <form id="chatForm" class="shrink-0 border-t border-slate-200 bg-white px-3 py-3 sm:px-4 sm:py-3.5">
+      <div class="mx-auto flex max-w-3xl items-center gap-2">
+        <input type="file" id="chatImageInput" accept="image/jpeg,image/png,image/jpg,image/webp" class="hidden" />
+
+        <button type="button" id="chatImageBtn" aria-label="Attach image"
+          class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slate-300 bg-white text-slate-600 transition hover:border-emb-400 hover:text-emb-700 disabled:opacity-50">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.5-5 3 3.5L15 10l5 6M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+        </button>
+
+        <input id="chatInput" type="text" autocomplete="off" placeholder="আপনার মেসেজ লিখুন…"
+          class="min-w-0 flex-1 rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-emb-500 focus:bg-white focus:ring-2 focus:ring-emb-100" />
+
+        <button type="submit" aria-label="Send message"
+          class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-emb-600 text-white transition hover:bg-emb-700 disabled:opacity-50">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.3 3.7a1 1 0 011.3-1.2l16.4 8.4a1 1 0 010 1.8L4.6 21.5a1 1 0 01-1.3-1.2L6 12zm0 0h6"/>
+          </svg>
+        </button>
+      </div>
+    </form>
+
+  </main>
+</div>
+
+<!-- ═════════════ SCRIPTS ═════════════ -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {
+  getFirestore, collection, addDoc, doc, updateDoc, onSnapshot,
+  query, orderBy, serverTimestamp, getDoc, increment
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+/* ═══ Firebase (same project as index.html) ═══ */
+const firebaseConfig = {
+  apiKey: "AIzaSyDbNC1ZD67zcwpLHZL3WB41dE_z8WmjbK8",
+  authDomain: "emutationbirth.firebaseapp.com",
+  projectId: "emutationbirth",
+  storageBucket: "emutationbirth.firebasestorage.app",
+  messagingSenderId: "200454817186",
+  appId: "1:200454817186:web:b28e3cbe6f72a1f4cfdefb"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+/* ═══ Cloudinary (same account as index.html) ═══ */
+const CLOUDINARY_CLOUD_NAME    = 'zmoyykj7';
+const CLOUDINARY_UPLOAD_PRESET = 'codecurebd';
+
+/* ═══ Shared keys — same as index.html & application.html ═══ */
+const CHAT_KEY = 'em_chat_id';
+const TAG_KEY  = 'em_chat_tag';
+
+let chatId  = localStorage.getItem(CHAT_KEY);
+let chatTag = localStorage.getItem(TAG_KEY);
+if (!chatTag) {
+  chatTag = 'C-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+  localStorage.setItem(TAG_KEY, chatTag);
+}
+
+/* ═══ Helpers ═══ */
+const BN_DIGITS = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+const toBn = n => String(n).replace(/\d/g, d => BN_DIGITS[+d]);
+const $ = s => document.querySelector(s);
+
+function fmtDate(ts) {
+  if (!ts) return '—';
+  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  return d.toLocaleString('en-GB', { hour:'2-digit', minute:'2-digit', day:'2-digit', month:'short' });
+}
+function escapeHtml(str='') {
+  return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ═══ Year + chat tag display ═══ */
+$('#year').textContent = new Date().getFullYear();
+$('#chatTagDisplay').textContent = chatTag;
+
+/* ═══ Ensure chat exists (same logic as index.html) ═══ */
+async function ensureChat() {
+  if (chatId) {
+    try {
+      const snap = await getDoc(doc(db, 'chats', chatId));
+      if (snap.exists()) return chatId;
+    } catch (_) { /* fall through */ }
+  }
+  const ref = await addDoc(collection(db, 'chats'), {
+    tag: chatTag,
+    clientName: 'ক্লায়েন্ট ' + chatTag,
+    createdAt: serverTimestamp(),
+    lastMessage: 'চ্যাট শুরু হয়েছে',
+    lastMessageAt: serverTimestamp(),
+    unreadForAdmin: 0,
+    unreadForClient: 0
+  });
+  chatId = ref.id;
+  localStorage.setItem(CHAT_KEY, chatId);
+  return chatId;
+}
+
+/* ═══ Render messages ═══ */
+function renderChatMessages(msgs, forceScroll = false) {
+  const body = $('#chatBody');
+  const wasNearBottom = body.scrollHeight - body.scrollTop - body.clientHeight < 150;
+
+  if (!msgs.length) {
+    body.innerHTML = `
+      <div class="flex h-full min-h-full flex-col items-center justify-center px-6 text-center">
+        <span class="grid h-14 w-14 place-items-center rounded-full bg-emb-100 text-emb-700 ring-1 ring-emb-200">
+          <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.9 9.9 0 01-4-.8L3 21l1.2-3.6A7.9 7.9 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+          </svg>
+        </span>
+        <p class="mt-4 text-base font-extrabold text-slate-800">স্বাগতম!</p>
+        <p class="mt-1.5 max-w-xs text-sm leading-relaxed text-slate-500">
+          আপনার যেকোনো প্রশ্ন বা সমস্যা লিখুন — আমাদের সাপোর্ট টিম দ্রুত উত্তর দেবে।
+        </p>
+      </div>`;
+    return;
+  }
+
+  body.innerHTML = msgs.map(m => {
+    const mine = m.sender === 'client';
+    const imageHtml = m.imageUrl
+      ? `<a href="${escapeHtml(m.imageUrl)}" target="_blank" rel="noopener" class="block">
+           <img src="${escapeHtml(m.imageUrl)}" alt="attachment" loading="lazy" decoding="async"
+                class="mb-1 max-h-64 w-full rounded-lg object-cover" />
+         </a>`
+      : '';
+    const textHtml = m.text
+      ? `<p class="whitespace-pre-wrap break-words">${escapeHtml(m.text)}</p>`
+      : '';
+    return `<div class="msg-in flex ${mine ? 'justify-end' : 'justify-start'}">
+      <div class="max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm
+        ${mine ? 'rounded-br-md bg-emb-600 text-white' : 'rounded-bl-md border border-slate-200 bg-white text-slate-800'}">
+        ${imageHtml}${textHtml}
+        <p class="mt-1 text-[10px] ${mine ? 'text-emb-100' : 'text-slate-400'}">${fmtDate(m.createdAt)}</p>
+      </div>
+    </div>`;
+  }).join('');
+
+  if (forceScroll || wasNearBottom) {
+    body.scrollTop = body.scrollHeight;
+  }
+}
+
+/* ═══ Live listeners — same collection as index.html ═══ */
+let msgUnsub = null;
+let chatUnsub = null;
+let currentChatId = null;
+
+async function startChat() {
+  const id = await ensureChat();
+  currentChatId = id;
+
+  if (msgUnsub) msgUnsub();
+  msgUnsub = onSnapshot(
+    query(collection(db, 'chats', id, 'messages'), orderBy('createdAt', 'asc')),
+    snap => {
+      const msgs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderChatMessages(msgs, snap.docChanges().every(c => c.type === 'added') && msgs.length <= 1);
+      // Mark read: user is on the chat page
+      updateDoc(doc(db, 'chats', id), { unreadForClient: 0 }).catch(() => {});
+    },
+    err => console.error('messages listener:', err)
+  );
+
+  if (chatUnsub) chatUnsub();
+  chatUnsub = onSnapshot(doc(db, 'chats', id), snap => {
+    if (snap.exists()) {
+      const unread = snap.data().unreadForClient || 0;
+      if (unread > 0) {
+        updateDoc(doc(db, 'chats', id), { unreadForClient: 0 }).catch(() => {});
+      }
+    }
+  }, err => console.error('chat listener:', err));
+}
+
+/* ═══ Mark read when tab becomes visible again ═══ */
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && currentChatId) {
+    updateDoc(doc(db, 'chats', currentChatId), { unreadForClient: 0 }).catch(() => {});
+  }
+});
+
+startChat();
+
+/* ═══ Send text message ═══ */
+$('#chatForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const input = $('#chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  input.value = '';
+
+  try {
+    const id = await ensureChat();
+    await addDoc(collection(db, 'chats', id, 'messages'), {
+      text,
+      sender: 'client',
+      createdAt: serverTimestamp()
+    });
+    await updateDoc(doc(db, 'chats', id), {
+      lastMessage: text,
+      lastMessageAt: serverTimestamp(),
+      unreadForAdmin: increment(1)
+    });
+  } catch (err) {
+    console.error(err);
+    input.value = text;
+    alert('মেসেজ পাঠানো যায়নি। ইন্টারনেট সংযোগ চেক করে আবার চেষ্টা করুন।');
+  } finally {
+    btn.disabled = false;
+    input.focus();
+  }
+});
+
+/* ═══ Cloudinary upload (same as index.html) ═══ */
+function uploadToCloudinary(file, onProgress) {
+  return new Promise((resolve, reject) => {
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`);
+    xhr.upload.onprogress = e => {
+      if (e.lengthComputable && onProgress) onProgress(Math.round((e.loaded / e.total) * 100));
+    };
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) {
+        try {
+          const data = JSON.parse(xhr.responseText);
+          if (!data.secure_url) return reject(new Error('আপলোড URL পাওয়া যায়নি'));
+          resolve(data.secure_url);
+        } catch {
+          reject(new Error('আপলোড রেসপন্স পড়া যায়নি'));
+        }
+      } else {
+        let msg = 'ছবি আপলোড ব্যর্থ হয়েছে';
+        try { msg = JSON.parse(xhr.responseText)?.error?.message || msg; } catch (_) {}
+        reject(new Error(msg));
+      }
+    };
+    xhr.onerror = () => reject(new Error('নেটওয়ার্ক সমস্যা — ইন্টারনেট চেক করুন'));
+    xhr.send(fd);
+  });
+}
+
+/* ═══ Send image ═══ */
+$('#chatImageBtn').addEventListener('click', () => $('#chatImageInput').click());
+$('#chatImageInput').addEventListener('change', async e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const inputEl = e.target;
+
+  if (!['image/jpeg','image/png','image/jpg','image/webp'].includes(file.type)) {
+    alert('শুধুমাত্র JPG / PNG / WEBP ফরম্যাটের ছবি আপলোড করুন।');
+    inputEl.value = ''; return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    alert('ছবির সাইজ সর্বোচ্চ ৫ MB হতে পারবে।');
+    inputEl.value = ''; return;
+  }
+
+  const btn = $('#chatImageBtn');
+  const original = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = `<svg class="h-4 w-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" opacity=".25"/><path fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"/></svg>`;
+
+  try {
+    const url = await uploadToCloudinary(file);
+    const id = await ensureChat();
+    await addDoc(collection(db, 'chats', id, 'messages'), {
+      text: '',
+      imageUrl: url,
+      sender: 'client',
+      createdAt: serverTimestamp()
+    });
+    await updateDoc(doc(db, 'chats', id), {
+      lastMessage: 'ছবি',
+      lastMessageAt: serverTimestamp(),
+      unreadForAdmin: increment(1)
+    });
+  } catch (err) {
+    console.error(err);
+    alert(err?.message || 'ছবি পাঠানো যায়নি। আবার চেষ্টা করুন।');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = original;
+    inputEl.value = '';
+  }
+});
+
+/* ═══ Mobile sidebar toggle ═══ */
+const sidebar  = document.getElementById('sidebar');
+const backdrop = document.getElementById('sidebarBackdrop');
+const toggleBtn = document.getElementById('sidebarToggle');
+
+function openSidebar() {
+  sidebar.classList.remove('-translate-x-full');
+  backdrop.classList.remove('hidden');
+}
+function closeSidebar() {
+  sidebar.classList.add('-translate-x-full');
+  backdrop.classList.add('hidden');
+}
+
+toggleBtn?.addEventListener('click', openSidebar);
+backdrop?.addEventListener('click', closeSidebar);
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !sidebar.classList.contains('-translate-x-full')) {
+    closeSidebar();
+  }
+});
+
+document.querySelectorAll('#sidebar a').forEach(a => {
+  a.addEventListener('click', () => {
+    if (window.innerWidth < 1024) closeSidebar();
+  });
+});
+</script>
+
+</body>
+</html>
