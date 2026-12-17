@@ -4,11 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EMB-Support | সিস্টেম আপগ্রেড ও প্রাইভেট মেম্বারশিপ পোর্টাল</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Hind Siliguri & Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         body {
@@ -126,7 +123,6 @@
             <!-- Left Column: Official Notice & Rules (7 cols) -->
             <div class="lg:col-span-7 space-y-6">
 
-                <!-- Free Account Guarantee Box -->
                 <div class="glass-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-emerald-500">
                     <div class="flex items-start gap-3.5">
                         <div class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 shrink-0">
@@ -141,7 +137,6 @@
                     </div>
                 </div>
 
-                <!-- Special Offer Banner -->
                 <div class="rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-amber-500/15 via-slate-900 to-slate-900 border border-amber-500/30">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
@@ -156,7 +151,6 @@
                     </div>
                 </div>
 
-                <!-- New System Guidelines Card -->
                 <div class="glass-card rounded-2xl p-5 sm:p-6">
                     <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
                         <i data-lucide="file-text" class="w-5 h-5 text-emerald-400"></i>
@@ -182,7 +176,6 @@
                     </div>
                 </div>
 
-                <!-- Trust Badges -->
                 <div class="grid grid-cols-3 gap-3 text-center">
                     <div class="glass-card rounded-xl p-3.5">
                         <i data-lucide="lock" class="w-5 h-5 text-emerald-400 mx-auto mb-1.5"></i>
@@ -214,7 +207,6 @@
                         <p class="text-xs text-slate-400 mt-1">আগামীকাল সকাল ১০:০০ টার মধ্যে আবেদন করে ৫০% ছাড়ে (৳৫০০) ফাউন্ডিং মেম্বারশিপ নিশ্চিত করুন।</p>
                     </div>
 
-                    <!-- Payment Box (Nagad) -->
                     <div class="bg-slate-900/90 border border-orange-500/30 rounded-xl p-4 mb-5">
                         <div class="flex items-center justify-between mb-2">
                             <span class="text-xs font-bold text-orange-400 uppercase tracking-wider flex items-center gap-1.5">
@@ -235,7 +227,6 @@
                         </p>
                     </div>
 
-                    <!-- Application Form -->
                     <form id="registrationForm" class="space-y-4">
                         <div>
                             <label class="block text-xs font-medium text-slate-300 mb-1.5">আপনার পূর্ণ নাম <span class="text-red-400">*</span></label>
@@ -289,10 +280,8 @@
                         </button>
                     </form>
 
-                    <!-- Error Message Box -->
-                    <div id="errorBox" class="hidden mt-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-300"></div>
+                    <div id="errorBox" class="hidden mt-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-300 break-words"></div>
 
-                    <!-- Success Message (Hidden by default) -->
                     <div id="successBox" class="hidden mt-4 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-center">
                         <i data-lucide="check-circle" class="w-10 h-10 text-emerald-400 mx-auto mb-2"></i>
                         <h4 class="text-base font-bold text-white mb-1">আবেদন সফলভাবে গৃহীত হয়েছে!</h4>
@@ -313,7 +302,6 @@
         </div>
     </main>
 
-    <!-- Footer -->
     <footer class="border-t border-slate-800/80 bg-[#080b12] py-6 px-4 text-center text-xs text-slate-500">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
             <p>&copy; 2026 <strong class="text-slate-300">EMB-Support</strong>. সর্বস্বত্ব সংরক্ষিত।</p>
@@ -325,7 +313,6 @@
         </div>
     </footer>
 
-    <!-- UI & Timer Scripts -->
     <script>
         lucide.createIcons();
 
@@ -340,12 +327,10 @@
             });
         }
 
-        // Countdown to Tomorrow 10:00 AM
         function getTargetDeadline() {
             const now = new Date();
             const target = new Date(now);
             target.setHours(10, 0, 0, 0);
-            // If current time is already past 10:00 AM today, set target to 10:00 AM tomorrow
             if (now >= target) {
                 target.setDate(target.getDate() + 1);
             }
@@ -359,30 +344,29 @@
             const diff = deadlineTarget - now;
 
             if (diff <= 0) {
-                document.getElementById('hours').innerText = '00';
-                document.getElementById('minutes').innerText = '00';
-                document.getElementById('seconds').innerText = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
                 return;
             }
 
-            const hrs = Math.floor((diff / (1000 * 60 * 60)));
-            const mins = Math.floor((diff / 1000 / 60) % 60);
+            const hrs = Math.floor(diff / (1000 * 60 * 60));
+            const mins = Math.floor((diff / (1000 * 60)) % 60);
             const secs = Math.floor((diff / 1000) % 60);
 
-            document.getElementById('hours').innerText = String(hrs).padStart(2, '0');
-            document.getElementById('minutes').innerText = String(mins).padStart(2, '0');
-            document.getElementById('seconds').innerText = String(secs).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hrs).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(mins).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(secs).padStart(2, '0');
         }
         setInterval(updateCountdown, 1000);
         updateCountdown();
     </script>
 
-    <!-- Firebase Firestore Order Submission Module -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        // আপনার বিদ্যমান Firebase Config এখানে বসান
+        // আপনার আসল Firebase Config এখানে বসান
         const firebaseConfig = {
             apiKey: "YOUR_API_KEY",
             authDomain: "YOUR_AUTH_DOMAIN",
@@ -404,8 +388,16 @@
 
             const submitBtn = document.getElementById('submitBtn');
             const errorBox = document.getElementById('errorBox');
+            const originalBtnHtml = '<i data-lucide="send" class="w-4 h-4"></i> ৫০% ছাড়ে একাউন্ট আবেদন করুন';
+
             errorBox.classList.add('hidden');
             errorBox.textContent = '';
+
+            if (!firebaseConfig.apiKey || firebaseConfig.apiKey === "YOUR_API_KEY") {
+                errorBox.textContent = 'Firebase Config বসানো হয়নি। কোডে আপনার আসল apiKey ও projectId বসান।';
+                errorBox.classList.remove('hidden');
+                return;
+            }
 
             const fullName = document.getElementById('fullName').value.trim();
             const email = document.getElementById('email').value.trim();
@@ -432,7 +424,7 @@
                     relationship: '',
                     address: '',
                     imageUrl: null,
-                    photoUrl: null,
+                    photoUrl: '',
                     useDefaultPhoto: true
                 }];
 
@@ -487,12 +479,14 @@
                 document.getElementById('confirmedOrderId').textContent = orderId;
                 document.getElementById('registrationForm').classList.add('hidden');
                 document.getElementById('successBox').classList.remove('hidden');
+                lucide.createIcons();
             } catch (err) {
-                console.error(err);
-                errorBox.textContent = 'সাবমিট করতে সমস্যা হয়েছে। Firebase কনফিগারেশন বা ইন্টারনেট সংযোগ যাচাই করুন।';
+                console.error('Order submit error:', err);
+                const codeText = err?.code ? ` (${err.code})` : '';
+                errorBox.textContent = `সাবমিট ব্যর্থ হয়েছে${codeText}: ${err?.message || 'Firestore বা নেটওয়ার্ক সমস্যা'}`;
                 errorBox.classList.remove('hidden');
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i> ৫০% ছাড়ে একাউন্ট আবেদন করুন';
+                submitBtn.innerHTML = originalBtnHtml;
                 lucide.createIcons();
             }
         });
