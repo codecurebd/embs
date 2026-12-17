@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMB-Support | সিস্টেম আপগ্রেড ও প্রাইভেট মেম্বারশিপ পোর্টাল</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
+            background-color: #0b0f19;
+            color: #e2e8f0;
+        }
+        .glass-card {
+            background: rgba(17, 24, 39, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glow-accent {
+            box-shadow: 0 0 40px -10px rgba(16, 185, 129, 0.25);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+
+    <!-- Top Status Bar -->
+    <div class="bg-amber-500/10 border-b border-amber-500/20 py-2 px-4 text-center text-xs sm:text-sm text-amber-300 font-medium flex items-center justify-center gap-2">
+        <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
+        </span>
+        <span>সিস্টেম মেইনটেন্যান্স ও প্রাইভেট মাইগ্রেশন চলছে — আজ রাত ১২:০০ টা পর্যন্ত ডাউনটাইম কার্যকর।</span>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-[#0b0f19]/90 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-900/40">
+                    <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white leading-none">EMB-Support</h1>
+                    <p class="text-[11px] text-emerald-400 font-medium tracking-wider uppercase mt-0.5">Private Enterprise Portal</p>
+                </div>
+            </div>
+
+            <nav class="flex items-center gap-2 sm:gap-3">
+                <a href="group-chat.html" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/60 transition flex items-center gap-1.5">
+                    <i data-lucide="users" class="w-4 h-4 text-emerald-400"></i>
+                    <span class="hidden sm:inline">গ্রুপ চ্যাট</span>
+                    <span class="sm:hidden">গ্রুপ</span>
+                </a>
+                <a href="support-chat.html" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1.5 shadow-lg shadow-emerald-900/30">
+                    <i data-lucide="headphones" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">সাপোর্ট চ্যাট</span>
+                    <span class="sm:hidden">সাপোর্ট</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 w-full">
+
+        <!-- Hero Section -->
+        <section class="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs sm:text-sm font-semibold mb-5">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                আপডেট কমপ্লিট — প্রাইভেট সার্ভিস চালু হচ্ছে
+            </div>
+
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-4">
+                নিরাপত্তার স্বার্থে <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">EMB-Support</span> এখন সম্পূর্ণ প্রাইভেট প্ল্যাটফর্ম
+            </h2>
+
+            <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-8">
+                আমাদের পূর্বের সেবা ও বিশ্বস্ততা সম্পর্কে আপনারা অবগত। সার্ভার আপগ্রেড ও ডেটা সুরক্ষার কারণে আগামীকাল সকাল ১০:০০ টা থেকে এই প্ল্যাটফর্মটি শুধুমাত্র ভেরিফাইড মেম্বারদের জন্য চালু থাকবে। আজ রাত ১২:০০ টা পর্যন্ত ডাউনটাইম চলাকালীন শুধুমাত্র গ্রুপ চ্যাট এবং সাপোর্ট চ্যাট সক্রিয় থাকবে।
+            </p>
+
+            <!-- Countdown Timer -->
+            <div class="glass-card inline-flex items-center gap-3 sm:gap-6 px-5 sm:px-8 py-4 rounded-2xl mb-8 glow-accent">
+                <div class="text-left mr-2 hidden sm:block">
+                    <p class="text-[11px] uppercase tracking-wider text-slate-400">অফার ও ডাউনটাইম শেষ হতে বাকি</p>
+                    <p class="text-xs text-amber-400 font-semibold">আজ রাত ১২:০০ টা পর্যন্ত</p>
+                </div>
+                <div class="flex items-center gap-3 sm:gap-4 font-mono">
+                    <div class="text-center">
+                        <div id="hours" class="text-2xl sm:text-3xl font-bold text-white bg-slate-900/90 border border-slate-700/70 rounded-xl px-3 py-1.5 min-w-[54px]">00</div>
+                        <span class="text-[10px] text-slate-400 uppercase mt-1 block">ঘণ্টা</span>
+                    </div>
+                    <span class="text-xl text-slate-500 font-bold pb-4">:</span>
+                    <div class="text-center">
+                        <div id="minutes" class="text-2xl sm:text-3xl font-bold text-white bg-slate-900/90 border border-slate-700/70 rounded-xl px-3 py-1.5 min-w-[54px]">00</div>
+                        <span class="text-[10px] text-slate-400 uppercase mt-1 block">মিনিট</span>
+                    </div>
+                    <span class="text-xl text-slate-500 font-bold pb-4">:</span>
+                    <div class="text-center">
+                        <div id="seconds" class="text-2xl sm:text-3xl font-bold text-emerald-400 bg-slate-900/90 border border-slate-700/70 rounded-xl px-3 py-1.5 min-w-[54px]">00</div>
+                        <span class="text-[10px] text-slate-400 uppercase mt-1 block">সেকেন্ড</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Chat CTAs -->
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <a href="group-chat.html" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition flex items-center justify-center gap-2">
+                    <i data-lucide="messages-square" class="w-4 h-4 text-emerald-400"></i>
+                    লাইভ গ্রুপ চ্যাটে যুক্ত হোন
+                </a>
+                <a href="support-chat.html" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold text-sm shadow-lg shadow-emerald-900/30 transition flex items-center justify-center gap-2">
+                    <i data-lucide="headset" class="w-4 h-4"></i>
+                    সরাসরি সাপোর্ট চ্যাটে কথা বলুন
+                </a>
+            </div>
+        </section>
+
+        <!-- Two Column Layout: Notice Details & Registration Form -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+            <!-- Left Column: Official Notice & Rules (7 cols) -->
+            <div class="lg:col-span-7 space-y-6">
+
+                <!-- Free Account Guarantee Box -->
+                <div class="glass-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-emerald-500">
+                    <div class="flex items-start gap-3.5">
+                        <div class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 shrink-0">
+                            <i data-lucide="award" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white mb-1">পেন্ডিং অর্ডার গ্রাহকদের জন্য ফ্রি একাউন্ট নিশ্চয়তা</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                যাদের ইতিমধ্যেই টাকা পরিশোধ করা অর্ডার পেন্ডিং রয়েছে কিন্তু এখনো ডেলিভারি পাননি, তাদের নতুন করে কোনো মেম্বারশিপ ফি দিতে হবে না। আমাদের প্রাইভেট সিস্টেম চালু হওয়ার <strong class="text-emerald-400">২৪ ঘণ্টার মধ্যে</strong> অ্যাডমিন নিজ উদ্যোগে আপনার ইমেইলে একাউন্টের Login Email ও Password পাঠিয়ে দেবেন।
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Special Offer Banner -->
+                <div class="rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-amber-500/15 via-slate-900 to-slate-900 border border-amber-500/30">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs font-bold mb-2">সীমিত সময়ের বিশেষ ছাড় (৫০% OFF)</span>
+                            <h3 class="text-xl font-bold text-white">আজ রাত ১২:০০ টার মধ্যে আবেদন করলেই মাত্র <span class="text-amber-400">৫০০ টাকা</span></h3>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">আগামীকাল থেকে নতুন রেজিস্ট্রেশনের জন্য নির্ধারিত সার্ভার মেইনটেন্যান্স ফি <span class="line-through text-slate-500">১,০০০ টাকা</span> প্রযোজ্য হবে।</p>
+                        </div>
+                        <div class="text-left sm:text-right shrink-0">
+                            <div class="text-3xl font-extrabold text-amber-400">৳৫০০</div>
+                            <div class="text-[11px] text-slate-400">এককালীন ভেরিফিকেশন ফি</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- New System Guidelines Card -->
+                <div class="glass-card rounded-2xl p-5 sm:p-6">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <i data-lucide="file-text" class="w-5 h-5 text-emerald-400"></i>
+                        নতুন প্রাইভেট সিস্টেমের গুরুত্বপূর্ণ নিয়মাবলি
+                    </h3>
+                    <div class="space-y-4 text-sm text-slate-300">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="clock" class="w-4 h-4 text-emerald-400 mt-1 shrink-0"></i>
+                            <p><strong class="text-white">অর্ডার ও ডেলিভারি শিডিউল:</strong> সপ্তাহে ৭ দিন ২৪ ঘণ্টা অর্ডার গ্রহণ করা হবে। তবে সব ডেলিভারি কনফার্ম ও সম্পন্ন করা হবে প্রতিদিন <strong class="text-emerald-300">রাত ১০:০০ টা থেকে ১১:০০ টার মধ্যে</strong>।</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="server" class="w-4 h-4 text-emerald-400 mt-1 shrink-0"></i>
+                            <p><strong class="text-white">ডেলিভারি সময়সীমা (২৪–৪৮ ঘণ্টা):</strong> সার্ভার সাইড স্কিমা ভ্যালিডেশনের কারণে ডেটাবেসে তথ্য সংরক্ষণের প্রক্রিয়াটি দীর্ঘ। তাই প্রতিটি অর্ডারে ২৪ থেকে ৪৮ ঘণ্টা সময় লাগতে পারে। সিস্টেম আরও আপগ্রেড হলে এই সময় কমে আসবে।</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="shield-alert" class="w-4 h-4 text-amber-400 mt-1 shrink-0"></i>
+                            <p><strong class="text-white">কঠোর সতর্কতা:</strong> অর্ডার প্রসেসিং চলাকালীন (ডেলিভারি কনফার্ম না হওয়া পর্যন্ত) কোনো অবস্থাতেই সংশ্লিষ্ট একাউন্ট বা পোর্টালে লগইন করা যাবে না।</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="bell" class="w-4 h-4 text-emerald-400 mt-1 shrink-0"></i>
+                            <p><strong class="text-white">আপডেট ও নোটিফিকেশন:</strong> কাজ সম্পন্ন হলে ড্যাশবোর্ডের নোটিশ বোর্ডে জানিয়ে দেওয়া হবে এবং প্রয়োজন অনুযায়ী কল করেও নিশ্চিত করা হবে।</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="grid grid-cols-3 gap-3 text-center">
+                    <div class="glass-card rounded-xl p-3.5">
+                        <i data-lucide="lock" class="w-5 h-5 text-emerald-400 mx-auto mb-1.5"></i>
+                        <p class="text-xs font-semibold text-white">১০০% প্রাইভেট</p>
+                        <p class="text-[10px] text-slate-400">এনক্রিপ্টেড অ্যাক্সেস</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-3.5">
+                        <i data-lucide="check-check" class="w-5 h-5 text-emerald-400 mx-auto mb-1.5"></i>
+                        <p class="text-xs font-semibold text-white">ম্যানুয়াল ভেরিফিকেশন</p>
+                        <p class="text-[10px] text-slate-400">অ্যাডমিন অনুমোদিত</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-3.5">
+                        <i data-lucide="zap" class="w-5 h-5 text-emerald-400 mx-auto mb-1.5"></i>
+                        <p class="text-xs font-semibold text-white">২৪/৭ সাপোর্ট</p>
+                        <p class="text-[10px] text-slate-400">ডেডিকেটেড চ্যাট</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Column: Account Application Form (5 cols) -->
+            <div class="lg:col-span-5">
+                <div class="glass-card rounded-2xl p-5 sm:p-6 border border-emerald-500/30 shadow-2xl shadow-emerald-950/30 sticky top-24">
+                    <div class="mb-5">
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i data-lucide="user-plus" class="w-5 h-5 text-emerald-400"></i>
+                            প্রাইভেট একাউন্টের আবেদন
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-1">রাত ১২:০০ টার মধ্যে আবেদন করে ৫০% ছাড়ে (৳৫০০) স্থায়ী মেম্বারশিপ নিশ্চিত করুন।</p>
+                    </div>
+
+                    <!-- Payment Box (Nagad) -->
+                    <div class="bg-slate-900/90 border border-orange-500/30 rounded-xl p-4 mb-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-orange-400 uppercase tracking-wider flex items-center gap-1.5">
+                                <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
+                                নগদ পেমেন্ট (Send Money / Cash In)
+                            </span>
+                            <span class="text-xs font-bold bg-orange-500/20 text-orange-300 px-2 py-0.5 rounded">৳৫০০</span>
+                        </div>
+                        <div class="flex items-center justify-between bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5">
+                            <span id="nagadNumber" class="font-mono text-lg font-bold text-white tracking-wider">01350141762</span>
+                            <button type="button" onclick="copyNagadNumber()" class="text-xs font-semibold px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-400 transition flex items-center gap-1">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span id="copyBtnText">কপি</span>
+                            </button>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-2">
+                            উপরোক্ত <strong class="text-slate-200">নগদ (Nagad)</strong> নম্বরে ৫০০ টাকা <strong class="text-slate-200">Send Money</strong> বা <strong class="text-slate-200">Cash In</strong> করে আপনার Transaction ID নিচে দিন।
+                        </p>
+                    </div>
+
+                    <!-- Application Form -->
+                    <form id="registrationForm" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1.5">আপনার পূর্ণ নাম <span class="text-red-400">*</span></label>
+                            <input type="text" id="fullName" required placeholder="যেমন: মো: রফিকুল ইসলাম"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1.5">ইমেইল অ্যাড্রেস (লগইন আইডি হিসেবে ব্যবহৃত হবে) <span class="text-red-400">*</span></label>
+                            <input type="email" id="email" required placeholder="example@gmail.com"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1.5">পাসওয়ার্ড (একাউন্টের জন্য কাঙ্ক্ষিত পাসওয়ার্ড) <span class="text-red-400">*</span></label>
+                            <input type="password" id="password" required minlength="6" placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-slate-300 mb-1.5">মোবাইল নম্বর (যে নম্বর থেকে যোগাযোগ করা যাবে) <span class="text-red-400">*</span></label>
+                            <input type="tel" id="phone" required placeholder="01XXXXXXXXX"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition font-mono">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">পেমেন্টের মাধ্যম <span class="text-red-400">*</span></label>
+                                <select id="payMethod" class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 text-sm text-white outline-none">
+                                    <option value="Nagad Send Money">Nagad Send Money</option>
+                                    <option value="Nagad Cash In">Nagad Cash In</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-300 mb-1.5">Transaction ID (TrxID) <span class="text-red-400">*</span></label>
+                                <input type="text" id="trxId" required placeholder="যেমন: 72A8B9C1"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 text-sm text-white outline-none uppercase font-mono">
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-2.5 pt-1">
+                            <input type="checkbox" id="confirmCheck" required class="mt-1 rounded border-slate-700 bg-slate-900 text-emerald-500 focus:ring-emerald-500">
+                            <label for="confirmCheck" class="text-xs text-slate-400 leading-relaxed">
+                                আমি নিশ্চিত করছি যে 01350141762 নগদ নম্বরে ৫০০ টাকা পরিশোধ করেছি এবং প্রাইভেট পোর্টালের সকল নিয়মাবলি মেনে নিতে সম্মত।
+                            </label>
+                        </div>
+
+                        <button type="submit" id="submitBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-900/40 transition flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            আবেদন সাবমিট করুন
+                        </button>
+                    </form>
+
+                    <!-- Error Message Box -->
+                    <div id="errorBox" class="hidden mt-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-300"></div>
+
+                    <!-- Success Message (Hidden by default) -->
+                    <div id="successBox" class="hidden mt-4 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-center">
+                        <i data-lucide="check-circle" class="w-10 h-10 text-emerald-400 mx-auto mb-2"></i>
+                        <h4 class="text-base font-bold text-white mb-1">আবেদন সফলভাবে গৃহীত হয়েছে!</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-2">
+                            অর্ডার আইডি: <strong id="confirmedOrderId" class="text-emerald-400 font-mono"></strong>
+                        </p>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-3">
+                            আপনার তথ্য ও Transaction ID যাচাই করে অ্যাডমিন দ্রুত আপনার একাউন্ট সক্রিয় করবেন। জরুরি প্রয়োজনে সাপোর্ট চ্যাটে যোগাযোগ করুন।
+                        </p>
+                        <a href="support-chat.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300">
+                            সাপোর্ট চ্যাটে জানাতে এখানে ক্লিক করুন <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 bg-[#080b12] py-6 px-4 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p>&copy; 2026 <strong class="text-slate-300">EMB-Support</strong>. সর্বস্বত্ব সংরক্ষিত।</p>
+            <div class="flex items-center gap-4">
+                <a href="group-chat.html" class="hover:text-emerald-400 transition">গ্রুপ চ্যাট</a>
+                <a href="support-chat.html" class="hover:text-emerald-400 transition">সাপোর্ট চ্যাট</a>
+                <span class="text-slate-600">Private Enterprise System</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- UI & Timer Scripts -->
+    <script>
+        lucide.createIcons();
+
+        function copyNagadNumber() {
+            const number = document.getElementById('nagadNumber').innerText;
+            navigator.clipboard.writeText(number).then(() => {
+                const btnText = document.getElementById('copyBtnText');
+                btnText.innerText = 'কপি হয়েছে!';
+                setTimeout(() => {
+                    btnText.innerText = 'কপি';
+                }, 2000);
+            });
+        }
+
+        function updateCountdown() {
+            const now = new Date();
+            const midnight = new Date();
+            midnight.setHours(24, 0, 0, 0);
+
+            const diff = midnight - now;
+
+            if (diff <= 0) {
+                document.getElementById('hours').innerText = '00';
+                document.getElementById('minutes').innerText = '00';
+                document.getElementById('seconds').innerText = '00';
+                return;
+            }
+
+            const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / 1000 / 60) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('hours').innerText = String(hrs).padStart(2, '0');
+            document.getElementById('minutes').innerText = String(mins).padStart(2, '0');
+            document.getElementById('seconds').innerText = String(secs).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+
+    <!-- Firebase Firestore Order Submission Module -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // আপনার বিদ্যমান Firebase Config এখানে বসান
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_AUTH_DOMAIN",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_STORAGE_BUCKET",
+            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        function generateAccountOrderId() {
+            return 'ACC-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+        }
+
+        document.getElementById('registrationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submitBtn');
+            const errorBox = document.getElementById('errorBox');
+            errorBox.classList.add('hidden');
+            errorBox.textContent = '';
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const phone = document.getElementById('phone').value.trim();
+            const payMethod = document.getElementById('payMethod').value;
+            const trxId = document.getElementById('trxId').value.trim().toUpperCase();
+            const amount = 500;
+            const orderId = generateAccountOrderId();
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span>সাবমিট হচ্ছে...</span>';
+
+            try {
+                const applicants = [{
+                    certNo: '',
+                    birthDate: '',
+                    name: fullName,
+                    fatherName: '',
+                    motherName: '',
+                    division: '',
+                    district: '',
+                    upazila: '',
+                    relationship: '',
+                    address: '',
+                    imageUrl: null,
+                    photoUrl: null,
+                    useDefaultPhoto: true
+                }];
+
+                const payload = {
+                    orderId,
+                    orderType: 'account-registration',
+                    createdAt: serverTimestamp(),
+                    status: 'pending',
+                    paymentStatus: 'payment-submitted',
+                    paymentMethod: payMethod,
+                    applicantCount: 1,
+                    pricePerPerson: amount,
+                    basePrice: amount,
+                    tier: 1,
+                    recipientAgeCategory: 'minor',
+                    amount,
+                    savings: 0,
+                    applicants,
+                    applicantName: fullName,
+                    accountEmail: email,
+                    accountPassword: password,
+                    transactionId: trxId,
+                    phoneNumber: phone,
+                    draftNumber: `TrxID: ${trxId}`,
+                    usedDemoInfo: false,
+                    usedRepresentativeInfo: false,
+                    landAccountNumber: trxId,
+                    landAccountPassword: password,
+                    receiverEmail: email,
+                    bkashReceiverNumber: '01350141762'
+                };
+
+                await addDoc(collection(db, 'orders'), payload);
+
+                try {
+                    const myOrders = JSON.parse(localStorage.getItem('em_my_orders') || '[]');
+                    myOrders.unshift({
+                        orderId,
+                        orderType: 'account-registration',
+                        createdAt: Date.now(),
+                        amount,
+                        applicantCount: 1,
+                        name: fullName,
+                        status: 'pending',
+                        paymentMethod: payMethod,
+                        receiverEmail: email,
+                        transactionId: trxId
+                    });
+                    localStorage.setItem('em_my_orders', JSON.stringify(myOrders.slice(0, 20)));
+                } catch {}
+
+                document.getElementById('confirmedOrderId').textContent = orderId;
+                document.getElementById('registrationForm').classList.add('hidden');
+                document.getElementById('successBox').classList.remove('hidden');
+            } catch (err) {
+                console.error(err);
+                errorBox.textContent = 'সাবমিট করতে সমস্যা হয়েছে। Firebase কনফিগারেশন বা ইন্টারনেট সংযোগ যাচাই করুন।';
+                errorBox.classList.remove('hidden');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i> আবেদন সাবমিট করুন';
+                lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>
