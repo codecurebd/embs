@@ -3,214 +3,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EMB-Support | Auth & Account Access</title>
+    <title>EMB-Support | Sign In & Sign Up</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         body {
             font-family: 'Hind Siliguri', 'Inter', sans-serif;
-            background: radial-gradient(circle at top, #102033 0%, #0b0f19 52%, #070a11 100%);
+            background: radial-gradient(circle at top, #1e1b4b 0%, #090d16 58%);
             color: #e2e8f0;
-        }
-        .glass-card {
-            background: rgba(15, 23, 42, 0.88);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(148, 163, 184, 0.14);
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+<body class="min-h-screen flex flex-col">
 
-    <!-- Top Bar -->
-    <header class="sticky top-0 z-40 bg-[#0b0f19]/90 backdrop-blur-md border-b border-slate-800/80">
+    <header class="border-b border-indigo-950/80 bg-[#090d16]/90">
         <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
-            <a href="index.html" class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center">
-                    <i data-lucide="shield-check" class="w-5 h-5 text-white"></i>
-                </div>
-                <div>
-                    <div class="text-base font-bold text-white leading-none">EMB-Support</div>
-                    <div class="text-[10px] text-emerald-400 uppercase tracking-wider mt-0.5">Private Gateway</div>
-                </div>
+            <a href="index.html" class="flex items-center gap-2 font-bold text-white">
+                <i data-lucide="key-round" class="w-5 h-5 text-indigo-400"></i>
+                <span>EMB-Support Auth</span>
             </a>
-            <div class="flex items-center gap-2">
-                <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/70">Index</a>
-                <a href="group-chat.html" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">গ্রুপ চ্যাট</a>
-                <a href="support-chat.html" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white">সাপোর্ট চ্যাট</a>
+            <div class="flex items-center gap-2 text-xs">
+                <a href="index.html" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-200">Home</a>
+                <a href="group-chat.html" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-200">গ্রুপ চ্যাট</a>
+                <a href="support-chat.html" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white">সাপোর্ট চ্যাট</a>
             </div>
         </div>
     </header>
 
-    <!-- Main Auth Card -->
     <main class="flex-grow flex items-center justify-center px-4 py-10">
-        <div class="w-full max-w-md glass-card rounded-2xl p-6 sm:p-7 shadow-2xl">
-            <div class="text-center mb-6">
-                <h1 class="text-2xl font-bold text-white">প্রাইভেট অ্যাকাউন্ট অ্যাক্সেস</h1>
-                <p class="text-xs text-slate-400 mt-1">সাইন ইন অথবা অ্যাকাউন্ট আবেদনের পর ড্যাশবোর্ডে প্রবেশ করুন</p>
+        <div class="w-full max-w-md bg-slate-950/90 border border-indigo-500/25 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-5">
+            <!-- Upload indicator -->
+            <div class="px-3.5 py-2 rounded-xl bg-indigo-500/10 border border-indigo-400/20 flex items-center justify-between text-xs text-indigo-200">
+                <span class="flex items-center gap-2">
+                    <span class="w-3 h-3 border-2 border-indigo-400 border-t-transparent rounded-full animate-spin"></span>
+                    সার্ভারে আপলোড হচ্ছে
+                </span>
+                <span class="font-mono">SYNCING</span>
             </div>
 
-            <!-- Tabs -->
-            <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-900 border border-slate-800 mb-5">
-                <button type="button" id="tabLogin" class="py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 text-white transition">Sign In</button>
-                <button type="button" id="tabSignup" class="py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition">Create Account</button>
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-900 border border-slate-800">
+                <button type="button" id="tabLogin" class="py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white">Sign In</button>
+                <button type="button" id="tabSignup" class="py-2 rounded-lg text-xs font-bold text-slate-400">Create Account</button>
             </div>
 
-            <!-- Google Sign In -->
-            <button type="button" id="googleLoginBtn" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-semibold text-sm transition flex items-center justify-center gap-2.5 mb-5">
-                <svg class="w-4 h-4" viewBox="0 0 24 24">
-                    <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-.11 2.77-.83 3.63l2.74 2.13c1.6-1.48 2.57-3.66 2.57-6.37z"/>
-                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-2.74-2.13c-1.08.72-2.45 1.16-5.19 1.16-3.17 0-5.86-2.14-6.82-5.02l-2.83 2.18C4.29 21.37 7.83 24 12 24z"/>
-                    <path fill="#FBBC05" d="M5.18 15.08A7.19 7.19 0 0 1 4.8 12c0-1.07.18-2.11.38-3.08L2.35 6.74A11.93 11.93 0 0 0 0 12c0 1.92.46 3.74 1.35 5.26l3.83-2.18z"/>
-                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.83 0 4.29 2.63 2.35 6.74l2.83 2.18c.96-2.88 3.65-5.02 6.82-5.17z"/>
-                </svg>
-                Continue with Google
+            <button type="button" id="googleLoginBtn" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-semibold text-sm flex items-center justify-center gap-2">
+                <span>Continue with Google</span>
             </button>
 
-            <div class="relative flex items-center justify-center mb-5">
-                <div class="border-t border-slate-800 w-full"></div>
-                <span class="bg-[#0f172a] px-3 text-[11px] text-slate-500 uppercase">অথবা</span>
-                <div class="border-t border-slate-800 w-full"></div>
-            </div>
-
-            <!-- Login Form -->
-            <form id="loginForm" class="space-y-4">
-                <div>
-                    <label class="block text-xs text-slate-300 mb-1.5">ইমেইল</label>
-                    <input type="email" id="loginEmail" required placeholder="example@gmail.com"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 text-sm text-white outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs text-slate-300 mb-1.5">পাসওয়ার্ড</label>
-                    <input type="password" id="loginPassword" required placeholder="••••••••"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 text-sm text-white outline-none">
-                </div>
-                <button type="submit" id="loginBtn" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">
-                    Sign In
-                </button>
+            <form id="loginForm" class="space-y-3.5">
+                <input type="email" id="loginEmail" required placeholder="ইমেইল" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white outline-none">
+                <input type="password" id="loginPassword" required placeholder="পাসওয়ার্ড" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white outline-none">
+                <button type="submit" id="loginBtn" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm">Sign In</button>
             </form>
 
-            <!-- Sign Up / Account Application Form -->
-            <form id="signupForm" class="space-y-3.5 hidden">
-                <div class="bg-slate-900/90 border border-orange-500/30 rounded-xl p-3 text-xs">
-                    <div class="flex items-center justify-between">
-                        <span class="text-orange-400 font-semibold">Nagad (Send Money / Cash In)</span>
-                        <span class="font-mono font-bold text-white">01350141762</span>
-                    </div>
-                    <p class="text-[11px] text-slate-400 mt-1">আবেদনের আগে পেমেন্ট সম্পন্ন করে Transaction ID দিন।</p>
+            <form id="signupForm" class="space-y-3 hidden">
+                <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/25 text-xs text-amber-200 flex justify-between">
+                    <span>Nagad (Send Money / Cash In)</span>
+                    <span class="font-mono font-bold">01350141762</span>
                 </div>
-
-                <div>
-                    <label class="block text-xs text-slate-300 mb-1">পূর্ণ নাম</label>
-                    <input type="text" id="signupName" required placeholder="আপনার নাম"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 text-sm text-white outline-none">
+                <input type="text" id="signupName" required placeholder="পূর্ণ নাম" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white outline-none">
+                <input type="email" id="signupEmail" required placeholder="ইমেইল" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white outline-none">
+                <input type="tel" id="signupPhone" required placeholder="মোবাইল নম্বর" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white font-mono outline-none">
+                <div class="grid grid-cols-2 gap-2">
+                    <select id="signupPayMethod" class="px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white">
+                        <option value="Nagad Send Money">Nagad Send Money</option>
+                        <option value="Nagad Cash In">Nagad Cash In</option>
+                    </select>
+                    <input type="text" id="signupTrxId" required placeholder="Transaction ID" class="px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white uppercase font-mono">
                 </div>
-                <div>
-                    <label class="block text-xs text-slate-300 mb-1">ইমেইল</label>
-                    <input type="email" id="signupEmail" required placeholder="example@gmail.com"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 text-sm text-white outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs text-slate-300 mb-1">মোবাইল নম্বর</label>
-                    <input type="tel" id="signupPhone" required placeholder="01XXXXXXXXX"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 text-sm text-white outline-none font-mono">
-                </div>
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div>
-                        <label class="block text-xs text-slate-300 mb-1">পেমেন্ট মাধ্যম</label>
-                        <select id="signupPayMethod" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white outline-none">
-                            <option value="Nagad Send Money">Nagad Send Money</option>
-                            <option value="Nagad Cash In">Nagad Cash In</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs text-slate-300 mb-1">Transaction ID</label>
-                        <input type="text" id="signupTrxId" required placeholder="TrxID"
-                            class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white outline-none uppercase font-mono">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs text-slate-300 mb-1">পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label>
-                    <input type="password" id="signupPassword" required minlength="6" placeholder="••••••••"
-                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-500 text-sm text-white outline-none">
-                </div>
-                <button type="submit" id="signupBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm transition">
-                    Create Account & Continue
-                </button>
+                <input type="password" id="signupPassword" required minlength="6" placeholder="পাসওয়ার্ড (৬+ অক্ষর)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white outline-none">
+                <button type="submit" id="signupBtn" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm">Create Account</button>
             </form>
 
-            <div id="authError" class="hidden mt-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-300 break-words"></div>
-            <div id="authInfo" class="hidden mt-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300"></div>
+            <div id="authError" class="hidden p-3 rounded-xl bg-red-500/15 border border-red-400/30 text-xs text-red-200 break-words"></div>
+            <div id="authInfo" class="hidden p-3 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-xs text-emerald-200"></div>
         </div>
     </main>
 
     <script>
         lucide.createIcons();
-
         const tabLogin = document.getElementById('tabLogin');
         const tabSignup = document.getElementById('tabSignup');
         const loginForm = document.getElementById('loginForm');
         const signupForm = document.getElementById('signupForm');
-        const authError = document.getElementById('authError');
-        const authInfo = document.getElementById('authInfo');
-
-        function clearMessages() {
-            authError.classList.add('hidden');
-            authInfo.classList.add('hidden');
-            authError.textContent = '';
-            authInfo.textContent = '';
-        }
 
         function setMode(mode, syncUrl = true) {
             const isSignup = mode === 'signup';
-            clearMessages();
-
-            tabSignup.className = isSignup
-                ? 'py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 text-white transition'
-                : 'py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition';
-            tabLogin.className = !isSignup
-                ? 'py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 text-white transition'
-                : 'py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition';
-
+            tabSignup.className = isSignup ? 'py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white' : 'py-2 rounded-lg text-xs font-bold text-slate-400';
+            tabLogin.className = !isSignup ? 'py-2 rounded-lg text-xs font-bold bg-indigo-600 text-white' : 'py-2 rounded-lg text-xs font-bold text-slate-400';
             signupForm.classList.toggle('hidden', !isSignup);
             loginForm.classList.toggle('hidden', isSignup);
-
             if (syncUrl) {
-                const url = new URL(window.location.href);
-                url.searchParams.set('mode', isSignup ? 'signup' : 'login');
-                window.history.replaceState({}, '', url.toString());
+                const u = new URL(window.location.href);
+                u.searchParams.set('mode', isSignup ? 'signup' : 'login');
+                window.history.replaceState({}, '', u.toString());
             }
         }
-
         tabLogin.addEventListener('click', () => setMode('login', true));
         tabSignup.addEventListener('click', () => setMode('signup', true));
-
-        // Sync initial tab from ?mode=login|signup
-        const initialMode = (new URLSearchParams(window.location.search).get('mode') || 'login').toLowerCase();
-        setMode(initialMode === 'signup' ? 'signup' : 'login', false);
+        const qMode = (new URLSearchParams(window.location.search).get('mode') || 'login').toLowerCase();
+        setMode(qMode === 'signup' ? 'signup' : 'login', false);
     </script>
 
     <script type="module">
         import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import {
-            getAuth,
-            setPersistence,
-            browserLocalPersistence,
-            signInWithEmailAndPassword,
-            createUserWithEmailAndPassword,
-            GoogleAuthProvider,
-            signInWithPopup,
-            updateProfile
-        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-        import {
-            getFirestore,
-            doc,
-            getDoc,
-            setDoc,
-            collection,
-            addDoc,
-            serverTimestamp
-        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getAuth, setPersistence, browserLocalPersistence, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDbNC1ZD67zcwpLHZL3WB41dE_z8WmjbK8",
@@ -220,38 +119,24 @@
             messagingSenderId: "200454817186",
             appId: "1:200454817186:web:b28e3cbe6f72a1f4cfdefb"
         };
-
         const ADMIN_EMAIL = 'nopqrshov337@gmail.com';
         const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
-        const googleProvider = new GoogleAuthProvider();
+        const provider = new GoogleAuthProvider();
+        const persistenceReady = setPersistence(auth, browserLocalPersistence).catch(() => {});
 
-        const persistenceReady = setPersistence(auth, browserLocalPersistence).catch((err) => {
-            console.warn('Persistence warning:', err);
-        });
-
+        const authError = document.getElementById('authError');
+        const authInfo = document.getElementById('authInfo');
         function showErr(err) {
-            const code = err?.code ? ` (${err.code})` : '';
-            authError.textContent = `প্রক্রিয়া ব্যর্থ হয়েছে${code}: ${err?.message || 'অজানা সমস্যা'}`;
+            authError.textContent = `ত্রুটি${err?.code ? ` (${err.code})` : ''}: ${err?.message || 'অজানা সমস্যা'}`;
             authError.classList.remove('hidden');
         }
 
-        function saveSessionCache(user) {
-            try {
-                localStorage.setItem('emb_auth_session', JSON.stringify({
-                    uid: user.uid,
-                    email: user.email || '',
-                    updatedAt: Date.now()
-                }));
-            } catch {}
-        }
-
-        async function syncAccountDoc(user, extra = {}) {
+        async function syncAccount(user, extra = {}) {
             const ref = doc(db, 'accounts', user.uid);
             const snap = await getDoc(ref);
-            const isAdminEmail = (user.email || '').trim().toLowerCase() === ADMIN_EMAIL;
-
+            const isAdmin = (user.email || '').trim().toLowerCase() === ADMIN_EMAIL;
             if (!snap.exists()) {
                 await setDoc(ref, {
                     uid: user.uid,
@@ -260,92 +145,60 @@
                     phone: extra.phone || '',
                     paymentMethod: extra.paymentMethod || '',
                     transactionId: extra.transactionId || '',
-                    role: isAdminEmail ? 'admin' : 'client',
-                    verifyStatus: isAdminEmail ? 'verified' : 'non-verified',
+                    role: isAdmin ? 'admin' : 'client',
+                    verifyStatus: isAdmin ? 'verified' : 'non-verified',
                     createdAt: serverTimestamp(),
                     lastLoginAt: serverTimestamp()
                 });
             } else {
-                const current = snap.data() || {};
                 const updates = { lastLoginAt: serverTimestamp() };
-                if (extra.name && !current.name) updates.name = extra.name;
-                if (extra.phone && !current.phone) updates.phone = extra.phone;
-                if (extra.transactionId && !current.transactionId) updates.transactionId = extra.transactionId;
-                if (isAdminEmail) {
-                    updates.role = 'admin';
-                    updates.verifyStatus = 'verified';
-                }
+                if (isAdmin) { updates.role = 'admin'; updates.verifyStatus = 'verified'; }
                 await setDoc(ref, updates, { merge: true });
             }
+            localStorage.setItem('emb_auth_session', JSON.stringify({ uid: user.uid, email: user.email || '', updatedAt: Date.now() }));
         }
 
-        function goDashboard(user) {
-            saveSessionCache(user);
-            window.location.replace('dashboard.html');
-        }
-
-        // Email/Password Login
         loginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            clearMessages();
+            authError.classList.add('hidden');
             const btn = document.getElementById('loginBtn');
             btn.disabled = true;
-            btn.textContent = 'Signing in...';
-
             try {
                 await persistenceReady;
-                const email = document.getElementById('loginEmail').value.trim();
-                const password = document.getElementById('loginPassword').value;
-                const cred = await signInWithEmailAndPassword(auth, email, password);
-                await syncAccountDoc(cred.user);
-                goDashboard(cred.user);
-            } catch (err) {
-                showErr(err);
-                btn.disabled = false;
-                btn.textContent = 'Sign In';
-            }
+                const cred = await signInWithEmailAndPassword(auth, loginEmail.value.trim(), loginPassword.value);
+                await syncAccount(cred.user);
+                window.location.replace('dashboard.html');
+            } catch (err) { showErr(err); btn.disabled = false; }
         });
 
-        // Google Login
         googleLoginBtn.addEventListener('click', async () => {
-            clearMessages();
+            authError.classList.add('hidden');
             googleLoginBtn.disabled = true;
             try {
                 await persistenceReady;
-                const cred = await signInWithPopup(auth, googleProvider);
-                await syncAccountDoc(cred.user);
-                goDashboard(cred.user);
-            } catch (err) {
-                showErr(err);
-                googleLoginBtn.disabled = false;
-            }
+                const cred = await signInWithPopup(auth, provider);
+                await syncAccount(cred.user);
+                window.location.replace('dashboard.html');
+            } catch (err) { showErr(err); googleLoginBtn.disabled = false; }
         });
 
-        // Create Account + Save to accounts & pending order in orders
         signupForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            clearMessages();
+            authError.classList.add('hidden');
             const btn = document.getElementById('signupBtn');
             btn.disabled = true;
-            btn.textContent = 'Creating account...';
-
             try {
                 await persistenceReady;
-                const name = document.getElementById('signupName').value.trim();
-                const email = document.getElementById('signupEmail').value.trim();
-                const phone = document.getElementById('signupPhone').value.trim();
-                const paymentMethod = document.getElementById('signupPayMethod').value;
-                const transactionId = document.getElementById('signupTrxId').value.trim().toUpperCase();
-                const password = document.getElementById('signupPassword').value;
-
-                const cred = await createUserWithEmailAndPassword(auth, email, password);
+                const name = signupName.value.trim();
+                const email = signupEmail.value.trim();
+                const phone = signupPhone.value.trim();
+                const paymentMethod = signupPayMethod.value;
+                const transactionId = signupTrxId.value.trim().toUpperCase();
+                const cred = await createUserWithEmailAndPassword(auth, email, signupPassword.value);
                 await updateProfile(cred.user, { displayName: name });
-
-                await syncAccountDoc(cred.user, { name, phone, paymentMethod, transactionId });
-
-                const orderId = 'ACC-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+                await syncAccount(cred.user, { name, phone, paymentMethod, transactionId });
                 await addDoc(collection(db, 'orders'), {
-                    orderId,
+                    orderId: 'ACC-' + Math.random().toString(36).substring(2, 7).toUpperCase(),
                     orderType: 'account-registration',
                     uid: cred.user.uid,
                     applicantName: name,
@@ -354,22 +207,16 @@
                     phoneNumber: phone,
                     paymentMethod,
                     transactionId,
-                    draftNumber: `TrxID: ${transactionId}`,
                     amount: 1000,
                     status: 'pending',
                     paymentStatus: 'payment-submitted',
                     verifyStatus: 'non-verified',
                     createdAt: serverTimestamp()
                 });
-
                 authInfo.textContent = 'অ্যাকাউন্ট তৈরি হয়েছে। ড্যাশবোর্ডে নেওয়া হচ্ছে...';
                 authInfo.classList.remove('hidden');
-                setTimeout(() => goDashboard(cred.user), 600);
-            } catch (err) {
-                showErr(err);
-                btn.disabled = false;
-                btn.textContent = 'Create Account & Continue';
-            }
+                setTimeout(() => window.location.replace('dashboard.html'), 600);
+            } catch (err) { showErr(err); btn.disabled = false; }
         });
     </script>
 </body>
