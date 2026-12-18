@@ -146,7 +146,7 @@
           <button data-tab="support" class="tab-btn-mobile shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">সাপোর্ট</button>
         </div>
 
-        <!-- PROFILE -->
+        <!-- ═══════ PROFILE TAB ═══════ -->
         <section id="tab-profile" class="tab-panel space-y-4">
           <div class="glass-card rounded-2xl p-5 sm:p-6 glow-accent">
             <div class="flex flex-col sm:flex-row sm:items-center gap-4">
@@ -186,24 +186,24 @@
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div class="glass-card rounded-2xl p-4">
               <div class="flex items-center gap-2 text-slate-400 text-[11px] font-semibold"><i data-lucide="package" class="w-3.5 h-3.5 text-emerald-400"></i> মোট অর্ডার</div>
-              <p class="mt-2 text-2xl font-extrabold text-white">৩</p>
+              <p id="statTotal" class="mt-2 text-2xl font-extrabold text-white">০</p>
             </div>
             <div class="glass-card rounded-2xl p-4">
               <div class="flex items-center gap-2 text-slate-400 text-[11px] font-semibold"><i data-lucide="clock" class="w-3.5 h-3.5 text-amber-400"></i> পেন্ডিং</div>
-              <p class="mt-2 text-2xl font-extrabold text-amber-400">১</p>
+              <p id="statPending" class="mt-2 text-2xl font-extrabold text-amber-400">০</p>
             </div>
             <div class="glass-card rounded-2xl p-4">
               <div class="flex items-center gap-2 text-slate-400 text-[11px] font-semibold"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i> সম্পন্ন</div>
-              <p class="mt-2 text-2xl font-extrabold text-emerald-400">২</p>
+              <p id="statCompleted" class="mt-2 text-2xl font-extrabold text-emerald-400">০</p>
             </div>
             <div class="glass-card rounded-2xl p-4">
               <div class="flex items-center gap-2 text-slate-400 text-[11px] font-semibold"><i data-lucide="wallet" class="w-3.5 h-3.5 text-slate-400"></i> মোট খরচ</div>
-              <p class="mt-2 text-2xl font-extrabold text-white">৳১,৩৯০</p>
+              <p id="statSpent" class="mt-2 text-2xl font-extrabold text-white">৳০</p>
             </div>
           </div>
         </section>
 
-        <!-- ORDERS -->
+        <!-- ═══════ ORDERS TAB ═══════ -->
         <section id="tab-orders" class="tab-panel hidden space-y-4">
           <div class="glass-card rounded-2xl p-4 sm:p-5">
             <div class="flex items-center justify-between gap-3 mb-4">
@@ -215,56 +215,16 @@
               </button>
             </div>
 
-            <div class="space-y-3">
-              <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center gap-3">
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="font-mono text-xs font-bold text-emerald-400">#ORD-2026-001</span>
-                    <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">সম্পন্ন</span>
-                  </div>
-                  <p class="text-xs text-slate-400 mt-1">মিউটেশন আবেদন • ২ জন গ্রহীতা</p>
-                  <p class="text-[11px] text-slate-500 mt-0.5">১৮ ডিসেম্বর, ২০২৬</p>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <span class="text-sm font-bold text-white">৳৯৩০</span>
-                  <button data-action="view-order" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition">বিস্তারিত</button>
-                </div>
-              </div>
-
-              <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center gap-3">
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="font-mono text-xs font-bold text-emerald-400">#ORD-2026-002</span>
-                    <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px] font-bold">পেন্ডিং</span>
-                  </div>
-                  <p class="text-xs text-slate-400 mt-1">মিউটেশন আবেদন • ১ জন গ্রহীতা</p>
-                  <p class="text-[11px] text-slate-500 mt-0.5">১৯ ডিসেম্বর, ২০২৬</p>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <span class="text-sm font-bold text-white">৳৫০০</span>
-                  <button data-action="view-order" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition">বিস্তারিত</button>
-                </div>
-              </div>
-
-              <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center gap-3">
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="font-mono text-xs font-bold text-emerald-400">#ORD-2026-003</span>
-                    <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">সম্পন্ন</span>
-                  </div>
-                  <p class="text-xs text-slate-400 mt-1">মিউটেশন আবেদন • ৩ জন গ্রহীতা</p>
-                  <p class="text-[11px] text-slate-500 mt-0.5">২০ ডিসেম্বর, ২০২৬</p>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <span class="text-sm font-bold text-white">৳১,২০০</span>
-                  <button data-action="view-order" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition">বিস্তারিত</button>
-                </div>
+            <div id="ordersList" class="space-y-3">
+              <div class="text-center py-8">
+                <div class="spinner"></div>
+                <p class="text-xs text-slate-500 mt-3">অর্ডার লোড হচ্ছে...</p>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- SETTINGS -->
+        <!-- ═══════ SETTINGS TAB ═══════ -->
         <section id="tab-settings" class="tab-panel hidden space-y-4">
           <div class="glass-card rounded-2xl p-5 sm:p-6">
             <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2 mb-4">
@@ -300,7 +260,7 @@
           </div>
         </section>
 
-        <!-- SUPPORT -->
+        <!-- ═══════ SUPPORT TAB ═══════ -->
         <section id="tab-support" class="tab-panel hidden space-y-4">
           <div class="glass-card rounded-2xl p-5 sm:p-6">
             <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2 mb-4">
@@ -336,7 +296,7 @@
     </div>
   </div>
 
-  <!-- ═══════════ NOTICE MODAL ═══════════ -->
+  <!-- ═══════════ NOTICE MODAL (8 PM) ═══════════ -->
   <div id="noticeModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
     <div class="w-full max-w-sm rounded-2xl bg-[#111827] border border-slate-800 shadow-2xl fade-in">
       <div class="p-5 sm:p-6 text-center">
@@ -351,6 +311,24 @@
         <button id="noticeModalClose" class="mt-5 w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm transition">
           বুঝেছি
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ ORDER DETAILS MODAL ═══════════ -->
+  <div id="orderDetailsModal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl bg-[#111827] border border-slate-800 shadow-2xl fade-in">
+      <div class="p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+            <i data-lucide="receipt" class="w-5 h-5 text-emerald-400"></i>
+            অর্ডার বিস্তারিত
+          </h3>
+          <button id="orderDetailsClose" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <div id="orderDetailsBody" class="space-y-2.5"></div>
       </div>
     </div>
   </div>
@@ -372,7 +350,9 @@
       getAuth, onAuthStateChanged, signOut,
       signInWithEmailAndPassword, setPersistence, browserLocalPersistence
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getFirestore, doc, getDoc, collection, getDocs
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDbNC1ZD67zcwpLHZL3WB41dE_z8WmjbK8",
@@ -387,14 +367,31 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // Try to persist for next visits (best effort — won't fail if blocked)
     setPersistence(auth, browserLocalPersistence).catch(e => console.warn('persistence:', e));
 
     const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+    const toBn = (n) => Number(n || 0).toLocaleString('bn-BD');
+
+    function formatDate(ts) {
+      if (!ts) return '—';
+      try {
+        let d;
+        if (typeof ts.toDate === 'function') d = ts.toDate();
+        else if (typeof ts.seconds === 'number') d = new Date(ts.seconds * 1000);
+        else if (ts instanceof Date) d = ts;
+        else d = new Date(ts);
+        if (isNaN(d.getTime())) return '—';
+        return d.toLocaleDateString('bn-BD', { day: '2-digit', month: 'short', year: 'numeric' });
+      } catch { return '—'; }
+    }
 
     const bootLoader = $('bootLoader');
     const loginView = $('loginView');
     const dashboardView = $('dashboardView');
+
+    // বর্তমানে লোড হওয়া অর্ডারগুলো (details modal-এ লাগবে)
+    let currentOrders = [];
 
     // ═══════════ VIEW SWITCHER ═══════════
     function showLogin() {
@@ -410,12 +407,12 @@
       loginView.classList.add('hidden');
       loginView.classList.remove('flex');
       dashboardView.classList.remove('hidden');
-      renderProfile(user);
+      renderAuthUser(user);
       lucide.createIcons();
-      loadFirestoreProfile(user);
+      loadUserData(user);
     }
 
-    function renderProfile(user) {
+    function renderAuthUser(user) {
       const email = user.email || '—';
       const name = user.displayName || 'ব্যবহারকারী';
       $('profileEmail').textContent = email;
@@ -423,33 +420,233 @@
       $('avatarInitial').textContent = (name || email || 'U')[0].toUpperCase();
     }
 
-    async function loadFirestoreProfile(user) {
+    // ═══════════ LOAD USER DATA (profile + orders) ═══════════
+    async function loadUserData(user) {
+      let isVerified = false;
+
+      // ১. accounts/{uid} থেকে প্রোফাইল
       try {
         const snap = await getDoc(doc(db, 'accounts', user.uid));
         if (snap.exists()) {
           const data = snap.data();
           $('profileName').textContent = data.name || user.displayName || 'ব্যবহারকারী';
           $('profilePhone').textContent = data.phone || '—';
-          $('profileFee').textContent = '৳' + (data.fee || 930).toLocaleString('bn-BD');
+          $('profileFee').textContent = '৳' + toBn(data.fee || 930);
           $('profileTrx').textContent = data.trxId || '—';
 
           const badge = $('verifyBadge');
-          if (data.verifyStatus !== 'verified') {
+          if (data.verifyStatus === 'verified') {
+            isVerified = true;
+            badge.textContent = 'ভেরিফাইড মেম্বার';
+            badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] sm:text-xs font-bold';
+          } else {
             badge.textContent = 'পেন্ডিং';
             badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px] sm:text-xs font-bold';
           }
         }
       } catch (e) {
-        console.warn('Firestore profile load skipped:', e);
+        console.warn('Profile load failed:', e);
+      }
+
+      // ২. অর্ডার (শুধু ভেরিফাইড হলে)
+      if (isVerified) {
+        await loadOrders(user);
+      } else {
+        renderOrdersError(
+          'আপনার একাউন্ট এখনো ভেরিফাইড নয়।',
+          'অ্যাডমিন অনুমোদনের পর আপনার অর্ডারগুলো এখানে দেখা যাবে।'
+        );
+        updateStats([]);
       }
     }
 
+    // ═══════════ LOAD ORDERS ═══════════
+    async function loadOrders(user) {
+      const listEl = $('ordersList');
+
+      try {
+        // সব অর্ডার আনে, তারপর ক্লায়েন্ট-সাইডে email মিলাই
+        // (rules অনুযায়ী verified client সব অর্ডার পড়তে পারে)
+        const snap = await getDocs(collection(db, 'orders'));
+        const allOrders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+        const userEmail = (user.email || '').trim().toLowerCase();
+
+        const myOrders = allOrders.filter(o => {
+          const accountEmail = String(o.accountEmail || '').trim().toLowerCase();
+          const receiverEmail = String(o.receiverEmail || '').trim().toLowerCase();
+          const applicantEmail = String(o.applicantEmail || '').trim().toLowerCase();
+          return accountEmail === userEmail || receiverEmail === userEmail || applicantEmail === userEmail;
+        });
+
+        // সর্বশেষ আগে
+        myOrders.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+
+        currentOrders = myOrders;
+
+        updateStats(myOrders);
+        renderOrders(myOrders, user.email);
+      } catch (e) {
+        console.error('Orders load failed:', e);
+        if (e.code === 'permission-denied') {
+          renderOrdersError(
+            'অর্ডার লোড করা যায়নি',
+            'আপনার একাউন্ট ভেরিফাইড নয় অথবা Firestore Rules অনুমতি দিচ্ছে না।'
+          );
+        } else {
+          renderOrdersError('অর্ডার লোড করা যায়নি', e.message || 'অজানা ত্রুটি');
+        }
+        updateStats([]);
+      }
+    }
+
+    // ═══════════ STATS ═══════════
+    function updateStats(orders) {
+      const total = orders.length;
+      const pending = orders.filter(o => (o.status || 'pending') === 'pending').length;
+      const completed = orders.filter(o => o.status === 'approved').length;
+      const spent = orders
+        .filter(o => o.status !== 'rejected')
+        .reduce((sum, o) => sum + (Number(o.amount) || 0), 0);
+
+      $('statTotal').textContent = toBn(total);
+      $('statPending').textContent = toBn(pending);
+      $('statCompleted').textContent = toBn(completed);
+      $('statSpent').textContent = '৳' + toBn(spent);
+    }
+
+    // ═══════════ RENDER ORDERS ═══════════
+    function renderOrders(orders, userEmail) {
+      const listEl = $('ordersList');
+
+      if (!orders.length) {
+        listEl.innerHTML = `
+          <div class="text-center py-10">
+            <i data-lucide="inbox" class="w-10 h-10 text-slate-600 mx-auto mb-3"></i>
+            <p class="text-sm font-semibold text-slate-400">কোনো অর্ডার নেই</p>
+            <p class="text-xs text-slate-500 mt-1">এই ইমেইল (<span class="font-mono">${esc(userEmail || '')}</span>) দিয়ে এখনো কোনো অর্ডার করা হয়নি।</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      listEl.innerHTML = orders.map(o => renderOrderRow(o)).join('');
+      lucide.createIcons();
+    }
+
+    function renderOrderRow(o) {
+      const status = o.status || 'pending';
+      const statusMap = {
+        pending:  { label: 'পেন্ডিং', cls: 'bg-amber-500/15 text-amber-300' },
+        approved: { label: 'সম্পন্ন', cls: 'bg-emerald-500/15 text-emerald-300' },
+        rejected: { label: 'বাতিল', cls: 'bg-rose-500/15 text-rose-300' }
+      };
+      const s = statusMap[status] || statusMap.pending;
+
+      const typeLabel = o.orderType === 'account-registration'
+        ? 'একাউন্ট রেজিস্ট্রেশন'
+        : 'মিউটেশন আবেদন';
+
+      const recipientCount = o.applicantCount || (Array.isArray(o.applicants) ? o.applicants.length : 1);
+
+      return `
+        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center gap-3 fade-in">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-mono text-xs font-bold text-emerald-400">#${esc(o.orderId || o.id)}</span>
+              <span class="px-2 py-0.5 rounded-full ${s.cls} text-[10px] font-bold">${s.label}</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">${esc(typeLabel)} • ${toBn(recipientCount)} জন গ্রহীতা</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">${esc(formatDate(o.createdAt))}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-sm font-bold text-white">৳${toBn(o.amount || 0)}</span>
+            <button data-action="view-order" data-order-id="${esc(o.id)}"
+              class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition">
+              বিস্তারিত
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOrdersError(title, message) {
+      const listEl = $('ordersList');
+      listEl.innerHTML = `
+        <div class="text-center py-10">
+          <i data-lucide="alert-triangle" class="w-10 h-10 text-rose-500 mx-auto mb-3"></i>
+          <p class="text-sm font-semibold text-rose-400">${esc(title)}</p>
+          <p class="text-xs text-slate-500 mt-1">${esc(message)}</p>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // ═══════════ ORDER DETAILS ═══════════
+    function showOrderDetails(orderId) {
+      const order = currentOrders.find(o => o.id === orderId);
+      if (!order) return;
+
+      const body = $('orderDetailsBody');
+
+      const status = order.status || 'pending';
+      const statusLabels = { pending: 'পেন্ডিং', approved: 'সম্পন্ন', rejected: 'বাতিল' };
+      const statusLabel = statusLabels[status] || status;
+
+      const typeLabel = order.orderType === 'account-registration'
+        ? 'একাউন্ট রেজিস্ট্রেশন'
+        : 'মিউটেশন আবেদন';
+
+      const accountTypeLabel = order.accountType === 'pending'
+        ? 'পেন্ডিং অর্ডার (৳৫০০)'
+        : (order.accountType === 'new' ? 'নতুন ক্লায়েন্ট (৳৯৩০)' : '—');
+
+      const row = (label, value) => `
+        <div class="flex justify-between items-start gap-3 text-xs sm:text-sm border-b border-slate-800/60 pb-2">
+          <span class="text-slate-500 shrink-0">${esc(label)}</span>
+          <span class="text-white font-semibold text-right break-words">${esc(value || '—')}</span>
+        </div>
+      `;
+
+      body.innerHTML = `
+        ${row('অর্ডার আইডি', order.orderId || order.id)}
+        ${row('ধরন', typeLabel)}
+        ${row('স্ট্যাটাস', statusLabel)}
+        ${row('তারিখ', formatDate(order.createdAt))}
+        ${row('পরিমাণ', '৳' + toBn(order.amount || 0))}
+        ${order.accountType ? row('একাউন্ট টাইপ', accountTypeLabel) : ''}
+        ${order.transactionId ? row('TrxID', order.transactionId) : ''}
+        ${order.paymentMethod ? row('পেমেন্ট মাধ্যম', order.paymentMethod) : ''}
+        ${row('নাম', order.applicantName || '—')}
+        ${row('ইমেইল', order.accountEmail || order.receiverEmail || '—')}
+        ${order.phoneNumber ? row('মোবাইল', order.phoneNumber) : ''}
+        ${row('গ্রহীতা সংখ্যা', toBn(order.applicantCount || (Array.isArray(order.applicants) ? order.applicants.length : 1)))}
+      `;
+
+      $('orderDetailsModal').classList.remove('hidden');
+      $('orderDetailsModal').classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeOrderDetails() {
+      $('orderDetailsModal').classList.add('hidden');
+      $('orderDetailsModal').classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    $('orderDetailsClose').addEventListener('click', closeOrderDetails);
+    $('orderDetailsModal').addEventListener('click', (e) => {
+      if (e.target.id === 'orderDetailsModal') closeOrderDetails();
+    });
+
     // ═══════════ AUTH STATE LISTENER ═══════════
-    // ✅ একই পেজে লগইন + ড্যাশবোর্ড — কোনো রিডাইরেক্ট নেই, তাই সেশন হারানোর প্রশ্ন নেই
     onAuthStateChanged(auth, (user) => {
       if (user) {
         showDashboard(user);
       } else {
+        currentOrders = [];
         showLogin();
       }
     });
@@ -472,7 +669,6 @@
 
       try {
         await signInWithEmailAndPassword(auth, email, password);
-        // onAuthStateChanged সাথে সাথে ফায়ার হবে → showDashboard() চলবে → লগইন ফর্মের দিকে তাকানোর সুযোগই থাকবে না
       } catch (err) {
         console.error('Login error:', err);
         let msg = 'লগইন করতে সমস্যা হয়েছে।';
@@ -499,7 +695,6 @@
     // ═══════════ SIGN OUT ═══════════
     $('signOutBtn').addEventListener('click', async () => {
       await signOut(auth).catch(() => {});
-      // onAuthStateChanged আবার showLogin() ডাকবে — একই পেজে
     });
 
     // ═══════════ TABS ═══════════
@@ -538,11 +733,27 @@
     }
     $('noticeModalClose').addEventListener('click', closeNotice);
     noticeModal.addEventListener('click', (e) => { if (e.target.id === 'noticeModal') closeNotice(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNotice(); });
-
-    document.querySelectorAll('[data-action]').forEach(btn => {
-      btn.addEventListener('click', (e) => { e.preventDefault(); showNotice(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeNotice(); closeOrderDetails(); }
     });
+
+    // ═══════════ EVENT DELEGATION (dynamic orders + all data-action buttons) ═══════════
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+
+      e.preventDefault();
+      const action = btn.dataset.action;
+
+      if (action === 'view-order') {
+        const orderId = btn.dataset.orderId;
+        if (orderId) showOrderDetails(orderId);
+        else showNotice();
+      } else {
+        showNotice();
+      }
+    });
+
     $('notifBtn')?.addEventListener('click', showNotice);
 
     lucide.createIcons();
