@@ -1,180 +1,266 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EMB-Support | Dashboard Console</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        body {
-            font-family: 'Hind Siliguri', 'Inter', sans-serif;
-            background: #061010;
-            color: #e2e8f0;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMB-Support | Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0e1a; --surface: #111827; --surface-2: #1a2332;
+      --border: #1f2a3d; --text: #e5e7eb; --text-muted: #9ca3af;
+      --accent: #3b82f6; --accent-hover: #2563eb;
+      --success: #10b981; --warning: #f59e0b; --danger: #ef4444;
+      --radius: 12px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      background: var(--bg); color: var(--text); min-height: 100vh;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    /* Navbar */
+    .navbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 0; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+    .nav-right { display: flex; gap: 8px; align-items: center; }
+    .nav-right a { color: var(--text-muted); text-decoration: none; font-size: .88rem; padding: 8px 12px; border-radius: 8px; }
+    .nav-right a:hover { background: var(--surface-2); color: var(--text); }
+    .signout-btn {
+      background: transparent; border: 1px solid var(--border); color: var(--text);
+      padding: 8px 16px; border-radius: 8px; cursor: pointer; font: inherit; font-size: .85rem;
+    }
+    .signout-btn:hover { border-color: var(--danger); color: #fca5a5; }
+
+    /* Server Upload Banner */
+    .upload-banner {
+      background: linear-gradient(135deg, rgba(59,130,246,.15), rgba(16,185,129,.1));
+      border: 1px solid rgba(59,130,246,.3); border-radius: var(--radius);
+      padding: 28px 32px; margin: 32px 0; text-align: center;
+    }
+    .upload-banner h2 { font-size: 1.3rem; margin-bottom: 8px; }
+    .upload-banner p { color: var(--text-muted); font-size: .92rem; margin-bottom: 20px; }
+
+    .progress-bar {
+      width: 100%; max-width: 420px; height: 8px; background: var(--surface-2);
+      border-radius: 99px; margin: 0 auto; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, var(--accent), var(--success));
+      border-radius: 99px; width: 0%; transition: width .6s ease;
+      animation: progressPulse 2s infinite;
+    }
+    @keyframes progressPulse { 0%,100%{opacity:1} 50%{opacity:.7} }
+
+    .upload-status { margin-top: 12px; font-size: .85rem; color: var(--warning); }
+
+    /* Profile Card */
+    .profile-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px; margin-top: 24px;
+      display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    }
+    .avatar {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #7c3aed);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; font-weight: 700; color: #fff; flex-shrink: 0;
+    }
+    .profile-info h3 { font-size: 1.1rem; margin-bottom: 4px; }
+    .profile-info .meta { color: var(--text-muted); font-size: .85rem; }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 99px;
+      font-size: .75rem; font-weight: 600; margin-left: 8px;
+    }
+    .badge-pending { background: rgba(245,158,11,.15); color: #fcd34d; }
+    .badge-approved { background: rgba(16,185,129,.15); color: #6ee7b7; }
+
+    /* Stats grid */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 24px; }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+    }
+    .stat-card .label { color: var(--text-muted); font-size: .8rem; margin-bottom: 6px; }
+    .stat-card .value { font-size: 1.4rem; font-weight: 700; }
+
+    .hidden { display: none !important; }
+    .loading-overlay {
+      position: fixed; inset: 0; background: var(--bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 999;
+    }
+    .loader {
+      width: 40px; height: 40px; border: 3px solid var(--border);
+      border-top-color: var(--accent); border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-overlay p { margin-top: 16px; color: var(--text-muted); }
+
+    @media (max-width: 640px) {
+      .profile-card { flex-direction: column; text-align: center; }
+      .upload-banner { padding: 20px; }
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
-    <header class="border-b border-emerald-900/60 bg-[#071414]/95 sticky top-0 z-30">
-        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-lg bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
-                    <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
-                </div>
-                <div>
-                    <div class="font-bold text-white leading-none">Control Console</div>
-                    <div class="text-[10px] text-emerald-400 uppercase tracking-wider mt-0.5">accounts live sync</div>
-                </div>
-            </div>
-            <div class="flex items-center gap-2 text-xs">
-                <a href="index.html" class="px-3 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-800/60 text-emerald-200">Index</a>
-                <a href="group-chat.html" class="px-3 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-800/60 text-emerald-200">গ্রুপ চ্যাট</a>
-                <a href="support-chat.html" class="px-3 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-800/60 text-emerald-200">সাপোর্ট চ্যাট</a>
-                <a id="adminLink" href="nopqrshov.html" class="hidden px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-400/30">Admin</a>
-                <button type="button" id="logoutBtn" class="px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-200 border border-red-400/30 font-semibold">Sign Out</button>
-            </div>
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loader"></div>
+    <p>ড্যাশবোর্ড লোড হচ্ছে...</p>
+  </div>
+
+  <div class="container" id="dashboardContent" style="display:none;">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="brand"><span class="brand-dot"></span> EMB-Support</div>
+      <div class="nav-right">
+        <a href="index.html">হোম</a>
+        <a href="/chat.html">গ্রুপ চ্যাট</a>
+        <button class="signout-btn" id="signoutBtn">Sign Out</button>
+      </div>
+    </nav>
+
+    <!-- Server Upload Banner -->
+    <div class="upload-banner">
+      <h2>⚙️ ওয়েবসাইট সার্ভারে আপলোড হচ্ছে</h2>
+      <p>নতুন বিল্ড ও ডেটাবেস রুলস সিঙ্ক চলছে। আপলোড শেষ হলে ড্যাশবোর্ডের পূর্ণ অ্যাক্সেস পাওয়া যাবে। অনুগ্রহ করে অপেক্ষা করুন।</p>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="upload-status" id="uploadStatus">আপলোড হচ্ছে... <span id="progressText">0%</span></div>
+    </div>
+
+    <!-- Profile Card -->
+    <div class="profile-card">
+      <div class="avatar" id="avatar">?</div>
+      <div class="profile-info">
+        <h3 id="profileName">লোড হচ্ছে...</h3>
+        <div class="meta">
+          <span id="profileEmail">—</span>
+          <span class="badge badge-pending" id="statusBadge">PENDING</span>
         </div>
-    </header>
+      </div>
+    </div>
 
-    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8 space-y-6">
-        <!-- Server Upload Panel -->
-        <section class="rounded-2xl bg-[#0b1f1e] border border-emerald-500/30 p-6 space-y-3">
-            <div class="flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                    <span class="w-5 h-5 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin"></span>
-                    <div>
-                        <h1 class="text-lg sm:text-xl font-bold text-white">ওয়েবসাইট সার্ভারে আপলোড হচ্ছে</h1>
-                        <p id="dashStage" class="text-xs text-emerald-300">নতুন বিল্ড ও ডেটাবেস রুলস সিঙ্ক চলছে...</p>
-                    </div>
-                </div>
-                <span id="dashPct" class="font-mono text-sm font-bold text-emerald-300">85%</span>
-            </div>
-            <div class="w-full h-3 rounded-full bg-slate-950 overflow-hidden border border-emerald-900/60">
-                <div id="dashBar" class="h-full bg-gradient-to-r from-emerald-500 to-lime-400 transition-all duration-700" style="width: 85%;"></div>
-            </div>
-            <p class="text-xs text-emerald-100/80">নোট: আপলোড শেষ হলে ড্যাশবোর্ডের পূর্ণ অ্যাক্সেস পাওয়া যাবে।</p>
-        </section>
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-card">
+        <div class="label">অ্যাকাউন্ট স্ট্যাটাস</div>
+        <div class="value" id="statStatus">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">পেন্ডিং অর্ডার</div>
+        <div class="value" id="statOrders">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">মেম্বারশিপ</div>
+        <div class="value" id="statMembership">—</div>
+      </div>
+    </div>
+  </div>
 
-        <!-- Account Verification Card -->
-        <section class="rounded-2xl bg-[#0a1818] border border-emerald-900/70 p-6 space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-900/60 pb-4">
-                <div>
-                    <h2 id="dashName" class="text-xl font-bold text-white">অ্যাকাউন্ট লোড হচ্ছে...</h2>
-                    <p id="dashEmail" class="text-xs text-emerald-300/80">—</p>
-                </div>
-                <span id="verifyBadge" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30">NON-VERIFIED</span>
-            </div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getFirestore, doc, getDoc, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
-                <div class="p-4 rounded-xl bg-slate-950/70 border border-emerald-950">
-                    <div class="text-[11px] text-slate-400">মোবাইল</div>
-                    <div id="dashPhone" class="font-mono text-white font-semibold mt-1">—</div>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-950/70 border border-emerald-950">
-                    <div class="text-[11px] text-slate-400">Role</div>
-                    <div id="dashRole" class="text-emerald-300 font-semibold mt-1">client</div>
-                </div>
-                <div class="p-4 rounded-xl bg-slate-950/70 border border-emerald-950">
-                    <div class="text-[11px] text-slate-400">Verify Status</div>
-                    <div id="dashStatus" class="text-amber-300 font-semibold mt-1">non-verified</div>
-                </div>
-            </div>
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
 
-            <div id="dashNote" class="p-4 rounded-xl bg-amber-500/10 border border-amber-400/25 text-xs sm:text-sm text-amber-200">
-                আপনার অ্যাকাউন্টটি বর্তমানে <strong>non-verified</strong>। অ্যাডমিন ভেরিফাই করলে এবং সার্ভার আপলোড শেষ হলে পূর্ণ অ্যাক্সেস পাবেন।
-            </div>
-            <div id="dashError" class="hidden p-3 rounded-xl bg-red-500/15 border border-red-400/30 text-xs text-red-200"></div>
-        </section>
-    </main>
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-    <script>
-        lucide.createIcons();
-        const stages = [
-            { pct: 85, text: 'নতুন বিল্ড ও ডেটাবেস রুলস সিঙ্ক চলছে...' },
-            { pct: 91, text: 'accounts ভেরিফিকেশন পেলোড আপলোড হচ্ছে...' },
-            { pct: 96, text: 'সার্ভার পোর্টে ফাইনাল চেক চলছে...' },
-            { pct: 88, text: 'ক্যাশ রিফ্রেশ ও হেলথ ভেরিফিকেশন চলছে...' }
-        ];
-        let k = 0;
-        setInterval(() => {
-            k = (k + 1) % stages.length;
-            document.getElementById('dashBar').style.width = `${stages[k].pct}%`;
-            document.getElementById('dashPct').textContent = `${stages[k].pct}%`;
-            document.getElementById('dashStage').textContent = stages[k].text;
-        }, 2800);
-    </script>
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const dashboardContent = document.getElementById('dashboardContent');
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+    const uploadStatus = document.getElementById('uploadStatus');
 
-    <script type="module">
-        import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getAuth, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-        import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    // Auth Guard
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        // লগইন না থাকলে auth পেজে রিডাইরেক্ট
+        location.replace('auth.html');
+        return;
+      }
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyDbNC1ZD67zcwpLHZL3WB41dE_z8WmjbK8",
-            authDomain: "emutationbirth.firebaseapp.com",
-            projectId: "emutationbirth",
-            storageBucket: "emutationbirth.firebasestorage.app",
-            messagingSenderId: "200454817186",
-            appId: "1:200454817186:web:b28e3cbe6f72a1f4cfdefb"
-        };
-        const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-        setPersistence(auth, browserLocalPersistence).catch(() => {});
+      loadingOverlay.classList.add('hidden');
+      dashboardContent.style.display = 'block';
 
-        let unsub = null;
+      // প্রোফাইল লোড
+      document.getElementById('profileEmail').textContent = user.email;
+      document.getElementById('avatar').textContent = (user.displayName || user.email)[0].toUpperCase();
 
-        document.getElementById('logoutBtn').addEventListener('click', async () => {
-            const btn = document.getElementById('logoutBtn');
-            btn.disabled = true;
-            if (unsub) { unsub(); unsub = null; }
-            try {
-                localStorage.removeItem('emb_auth_session');
-                sessionStorage.clear();
-                await signOut(auth);
-            } finally {
-                window.location.replace('auth.html?mode=login');
-            }
-        });
+      try {
+        const userDoc = await getDoc(doc(db, 'users', user.uid));
+        if (userDoc.exists()) {
+          const data = userDoc.data();
+          document.getElementById('profileName').textContent = data.name || 'নামহীন ব্যবহারকারী';
+          const badge = document.getElementById('statusBadge');
+          const statStatus = document.getElementById('statStatus');
 
-        onAuthStateChanged(auth, (user) => {
-            if (unsub) { unsub(); unsub = null; }
-            if (!user) {
-                localStorage.removeItem('emb_auth_session');
-                window.location.replace('auth.html?mode=login');
-                return;
-            }
-            document.getElementById('dashEmail').textContent = user.email || '—';
-            unsub = onSnapshot(doc(db, 'accounts', user.uid), (snap) => {
-                const d = snap.exists() ? snap.data() : {};
-                const role = (d.role || 'client').toLowerCase();
-                const verified = (d.verifyStatus || 'non-verified').toLowerCase() === 'verified' || role === 'admin';
-                document.getElementById('dashName').textContent = d.name || user.displayName || 'Member Account';
-                document.getElementById('dashPhone').textContent = d.phone || '—';
-                document.getElementById('dashRole').textContent = role;
-                document.getElementById('dashStatus').textContent = verified ? 'verified' : 'non-verified';
-                document.getElementById('adminLink').classList.toggle('hidden', role !== 'admin');
-                const badge = document.getElementById('verifyBadge');
-                const note = document.getElementById('dashNote');
-                if (verified) {
-                    badge.textContent = 'VERIFIED';
-                    badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
-                    note.className = 'p-4 rounded-xl bg-emerald-500/10 border border-emerald-400/30 text-xs sm:text-sm text-emerald-200';
-                    note.innerHTML = 'আপনার অ্যাকাউন্ট <strong>verified</strong>। সার্ভার আপলোড সম্পন্ন হলে ড্যাশবোর্ডের পূর্ণ অ্যাক্সেস পাবেন।';
-                } else {
-                    badge.textContent = 'NON-VERIFIED';
-                    badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30';
-                    note.className = 'p-4 rounded-xl bg-amber-500/10 border border-amber-400/25 text-xs sm:text-sm text-amber-200';
-                    note.innerHTML = 'আপনার অ্যাকাউন্টটি বর্তমানে <strong>non-verified</strong>। অ্যাডমিন ভেরিফাই করলে এবং সার্ভার আপলোড শেষ হলে পূর্ণ অ্যাক্সেস পাবেন।';
-                }
-            }, (err) => {
-                const e = document.getElementById('dashError');
-                e.textContent = `accounts সিঙ্ক ত্রুটি (${err?.code || 'error'}): ${err?.message || ''}`;
-                e.classList.remove('hidden');
-            });
-        });
-    </script>
+          if (data.status === 'approved') {
+            badge.textContent = 'APPROVED';
+            badge.className = 'badge badge-approved';
+            statStatus.textContent = 'সক্রিয়';
+            statStatus.style.color = 'var(--success)';
+          } else {
+            badge.textContent = 'PENDING';
+            badge.className = 'badge badge-pending';
+            statStatus.textContent = 'অপেক্ষমাণ';
+            statStatus.style.color = 'var(--warning)';
+            uploadStatus.textContent = '⏳ অ্যাডমিন ভেরিফিকেশন পেন্ডিং — আপলোড শেষ হলে অ্যাক্সেস পাবেন';
+          }
+          document.getElementById('statMembership').textContent = data.fee ? '৳' + data.fee : '—';
+
+          // পেন্ডিং অর্ডার কাউন্ট (যদি orders কালেকশন থাকে)
+          try {
+            const q = query(collection(db, 'orders'), where('userId', '==', user.uid), where('status', '==', 'pending'));
+            const snap = await getDocs(q);
+            document.getElementById('statOrders').textContent = snap.size;
+          } catch { /* ignore */ }
+        }
+      } catch (e) {
+        console.warn('Profile load failed:', e);
+      }
+
+      // প্রগ্রেস বার অ্যানিমেশন (সিমুলেটেড)
+      simulateProgress();
+    });
+
+    function simulateProgress() {
+      let pct = 0;
+      const interval = setInterval(() => {
+        pct += Math.random() * 12;
+        if (pct >= 85) {
+          pct = 85;
+          clearInterval(interval);
+          progressText.textContent = '85%';
+          uploadStatus.innerHTML = '⏳ প্রায় সম্পন্ন... অনুগ্রহ করে অপেক্ষা করুন।';
+        } else {
+          progressText.textContent = Math.floor(pct) + '%';
+        }
+        progressFill.style.width = pct + '%';
+      }, 900);
+    }
+
+    // Sign Out
+    document.getElementById('signoutBtn').addEventListener('click', async () => {
+      await signOut(auth);
+      location.replace('auth.html');
+    });
+  </script>
 </body>
 </html>
