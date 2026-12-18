@@ -3,125 +3,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EMB-Support | Private Gateway</title>
+    <title>EMB-Support | Dashboard Console</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         body {
             font-family: 'Hind Siliguri', 'Inter', sans-serif;
-            background: radial-gradient(circle at top, #102033 0%, #0b0f19 52%, #070a11 100%);
+            background: #061010;
             color: #e2e8f0;
-        }
-        .glass-card {
-            background: rgba(15, 23, 42, 0.84);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(148, 163, 184, 0.14);
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+<body class="min-h-screen flex flex-col">
 
-    <header class="sticky top-0 z-40 bg-[#0b0f19]/90 backdrop-blur-md border-b border-slate-800/80">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-            <a href="index.html" class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center">
-                    <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+    <header class="border-b border-emerald-900/60 bg-[#071414]/95 sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
+                    <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <div class="text-lg font-bold text-white leading-none">EMB-Support</div>
-                    <div class="text-[10px] text-emerald-400 uppercase tracking-wider mt-0.5">Private Portal</div>
+                    <div class="font-bold text-white leading-none">Control Console</div>
+                    <div class="text-[10px] text-emerald-400 uppercase tracking-wider mt-0.5">accounts live sync</div>
                 </div>
-            </a>
-
-            <nav class="flex items-center gap-2">
-                <a href="group-chat.html" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/60">গ্রুপ চ্যাট</a>
-                <a href="support-chat.html" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/60">সাপোর্ট চ্যাট</a>
-
-                <div id="guestNavActions" class="flex items-center gap-2">
-                    <a href="auth.html?mode=login" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 border border-slate-700 hover:border-slate-500">Sign In</a>
-                    <a href="auth.html?mode=signup" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white">Sign Up</a>
-                </div>
-
-                <div id="memberNavActions" class="hidden items-center gap-2">
-                    <a href="dashboard.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white">Dashboard</a>
-                    <a id="adminNavLink" href="nopqrshov.html" class="hidden px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">Admin</a>
-                </div>
-            </nav>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+                <a href="index.html" class="px-3 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-800/60 text-emerald-200">Index</a>
+                <a href="group-chat.html" class="px-3 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-800/60 text-emerald-200">গ্রুপ চ্যাট</a>
+                <a href="support-chat.html" class="px-3 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-800/60 text-emerald-200">সাপোর্ট চ্যাট</a>
+                <a id="adminLink" href="nopqrshov.html" class="hidden px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-400/30">Admin</a>
+                <button type="button" id="logoutBtn" class="px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-200 border border-red-400/30 font-semibold">Sign Out</button>
+            </div>
         </div>
     </header>
 
-    <main class="flex-grow flex items-center justify-center px-4 sm:px-6 py-12">
-        <div class="w-full max-w-4xl glass-card rounded-3xl p-7 sm:p-10 text-center shadow-2xl">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold mb-5">
-                <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-                Restricted Access Gateway
-            </div>
-
-            <h1 class="text-3xl sm:text-5xl font-bold text-white tracking-tight mb-4">EMB-Support প্রাইভেট পোর্টাল</h1>
-            <p class="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto leading-relaxed mb-8">
-                সাইন আউট না করা পর্যন্ত আপনার সেশন ব্রাউজার ক্যাশে সংরক্ষিত থাকবে। লগইন থাকলে সরাসরি ড্যাশবোর্ডে যেতে পারবেন।
-            </p>
-
-            <!-- Guest CTAs -->
-            <div id="guestHeroActions" class="flex flex-wrap items-center justify-center gap-3.5 mb-8">
-                <a href="auth.html?mode=login" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2">
-                    <i data-lucide="log-in" class="w-4 h-4"></i>
-                    Sign In
-                </a>
-                <a href="auth.html?mode=signup" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-700 flex items-center justify-center gap-2">
-                    <i data-lucide="user-plus" class="w-4 h-4 text-emerald-400"></i>
-                    Sign Up
-                </a>
-            </div>
-
-            <!-- Logged-in Banner + Dashboard Option -->
-            <div id="memberSessionBox" class="hidden max-w-2xl mx-auto mb-8 p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex flex-col sm:flex-row items-center justify-between gap-4 text-left">
-                <div>
-                    <div class="text-xs text-emerald-300 font-semibold">আপনি বর্তমানে Logged In আছেন</div>
-                    <div id="sessionEmailText" class="text-base font-bold text-white mt-0.5">—</div>
-                    <div id="sessionMetaText" class="text-xs text-slate-300 mt-0.5">accounts • checking...</div>
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8 space-y-6">
+        <!-- Server Upload Panel -->
+        <section class="rounded-2xl bg-[#0b1f1e] border border-emerald-500/30 p-6 space-y-3">
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="w-5 h-5 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin"></span>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-bold text-white">ওয়েবসাইট সার্ভারে আপলোড হচ্ছে</h1>
+                        <p id="dashStage" class="text-xs text-emerald-300">নতুন বিল্ড ও ডেটাবেস রুলস সিঙ্ক চলছে...</p>
+                    </div>
                 </div>
-                <a href="dashboard.html" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold text-center shrink-0">
-                    Dashboard-এ যান
-                </a>
+                <span id="dashPct" class="font-mono text-sm font-bold text-emerald-300">85%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-slate-950 overflow-hidden border border-emerald-900/60">
+                <div id="dashBar" class="h-full bg-gradient-to-r from-emerald-500 to-lime-400 transition-all duration-700" style="width: 85%;"></div>
+            </div>
+            <p class="text-xs text-emerald-100/80">নোট: আপলোড শেষ হলে ড্যাশবোর্ডের পূর্ণ অ্যাক্সেস পাওয়া যাবে।</p>
+        </section>
+
+        <!-- Account Verification Card -->
+        <section class="rounded-2xl bg-[#0a1818] border border-emerald-900/70 p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-900/60 pb-4">
+                <div>
+                    <h2 id="dashName" class="text-xl font-bold text-white">অ্যাকাউন্ট লোড হচ্ছে...</h2>
+                    <p id="dashEmail" class="text-xs text-emerald-300/80">—</p>
+                </div>
+                <span id="verifyBadge" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30">NON-VERIFIED</span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left max-w-2xl mx-auto">
-                <a href="group-chat.html" class="p-4 rounded-2xl bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition flex items-center justify-between">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
-                            <i data-lucide="messages-square" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <div class="text-sm font-bold text-white">গ্রুপ চ্যাট</div>
-                            <div class="text-xs text-slate-400">সাধারণ আলোচনা ও নোটিশ</div>
-                        </div>
-                    </div>
-                    <i data-lucide="arrow-right" class="w-4 h-4 text-slate-500"></i>
-                </a>
-
-                <a href="support-chat.html" class="p-4 rounded-2xl bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition flex items-center justify-between">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center">
-                            <i data-lucide="headset" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <div class="text-sm font-bold text-white">সাপোর্ট চ্যাট</div>
-                            <div class="text-xs text-slate-400">অ্যাকাউন্ট ও ভেরিফিকেশন সহায়তা</div>
-                        </div>
-                    </div>
-                    <i data-lucide="arrow-right" class="w-4 h-4 text-slate-500"></i>
-                </a>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+                <div class="p-4 rounded-xl bg-slate-950/70 border border-emerald-950">
+                    <div class="text-[11px] text-slate-400">মোবাইল</div>
+                    <div id="dashPhone" class="font-mono text-white font-semibold mt-1">—</div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-950/70 border border-emerald-950">
+                    <div class="text-[11px] text-slate-400">Role</div>
+                    <div id="dashRole" class="text-emerald-300 font-semibold mt-1">client</div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-950/70 border border-emerald-950">
+                    <div class="text-[11px] text-slate-400">Verify Status</div>
+                    <div id="dashStatus" class="text-amber-300 font-semibold mt-1">non-verified</div>
+                </div>
             </div>
-        </div>
+
+            <div id="dashNote" class="p-4 rounded-xl bg-amber-500/10 border border-amber-400/25 text-xs sm:text-sm text-amber-200">
+                আপনার অ্যাকাউন্টটি বর্তমানে <strong>non-verified</strong>। অ্যাডমিন ভেরিফাই করলে এবং সার্ভার আপলোড শেষ হলে পূর্ণ অ্যাক্সেস পাবেন।
+            </div>
+            <div id="dashError" class="hidden p-3 rounded-xl bg-red-500/15 border border-red-400/30 text-xs text-red-200"></div>
+        </section>
     </main>
 
-    <script>lucide.createIcons();</script>
+    <script>
+        lucide.createIcons();
+        const stages = [
+            { pct: 85, text: 'নতুন বিল্ড ও ডেটাবেস রুলস সিঙ্ক চলছে...' },
+            { pct: 91, text: 'accounts ভেরিফিকেশন পেলোড আপলোড হচ্ছে...' },
+            { pct: 96, text: 'সার্ভার পোর্টে ফাইনাল চেক চলছে...' },
+            { pct: 88, text: 'ক্যাশ রিফ্রেশ ও হেলথ ভেরিফিকেশন চলছে...' }
+        ];
+        let k = 0;
+        setInterval(() => {
+            k = (k + 1) % stages.length;
+            document.getElementById('dashBar').style.width = `${stages[k].pct}%`;
+            document.getElementById('dashPct').textContent = `${stages[k].pct}%`;
+            document.getElementById('dashStage').textContent = stages[k].text;
+        }, 2800);
+    </script>
+
     <script type="module">
         import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getAuth, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getAuth, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDbNC1ZD67zcwpLHZL3WB41dE_z8WmjbK8",
@@ -131,51 +119,61 @@
             messagingSenderId: "200454817186",
             appId: "1:200454817186:web:b28e3cbe6f72a1f4cfdefb"
         };
-
         const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
-
         setPersistence(auth, browserLocalPersistence).catch(() => {});
 
-        const guestNavActions = document.getElementById('guestNavActions');
-        const memberNavActions = document.getElementById('memberNavActions');
-        const guestHeroActions = document.getElementById('guestHeroActions');
-        const memberSessionBox = document.getElementById('memberSessionBox');
-        const adminNavLink = document.getElementById('adminNavLink');
+        let unsub = null;
 
-        onAuthStateChanged(auth, async (user) => {
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+            const btn = document.getElementById('logoutBtn');
+            btn.disabled = true;
+            if (unsub) { unsub(); unsub = null; }
+            try {
+                localStorage.removeItem('emb_auth_session');
+                sessionStorage.clear();
+                await signOut(auth);
+            } finally {
+                window.location.replace('auth.html?mode=login');
+            }
+        });
+
+        onAuthStateChanged(auth, (user) => {
+            if (unsub) { unsub(); unsub = null; }
             if (!user) {
-                guestNavActions.classList.remove('hidden');
-                guestNavActions.classList.add('flex');
-                memberNavActions.classList.add('hidden');
-                memberNavActions.classList.remove('flex');
-                guestHeroActions.classList.remove('hidden');
-                memberSessionBox.classList.add('hidden');
-                adminNavLink.classList.add('hidden');
+                localStorage.removeItem('emb_auth_session');
+                window.location.replace('auth.html?mode=login');
                 return;
             }
-
-            guestNavActions.classList.add('hidden');
-            guestNavActions.classList.remove('flex');
-            memberNavActions.classList.remove('hidden');
-            memberNavActions.classList.add('flex');
-            guestHeroActions.classList.add('hidden');
-            memberSessionBox.classList.remove('hidden');
-            memberSessionBox.classList.add('flex');
-
-            document.getElementById('sessionEmailText').textContent = user.email || user.displayName || 'Authenticated Account';
-
-            try {
-                const snap = await getDoc(doc(db, 'accounts', user.uid));
-                const data = snap.exists() ? snap.data() : {};
-                const role = (data.role || 'client').toLowerCase();
-                const verifyStatus = (data.verifyStatus || 'non-verified').toLowerCase();
-                document.getElementById('sessionMetaText').textContent = `Role: ${role} • Status: ${verifyStatus}`;
-                adminNavLink.classList.toggle('hidden', role !== 'admin');
-            } catch {
-                document.getElementById('sessionMetaText').textContent = 'Account session active';
-            }
+            document.getElementById('dashEmail').textContent = user.email || '—';
+            unsub = onSnapshot(doc(db, 'accounts', user.uid), (snap) => {
+                const d = snap.exists() ? snap.data() : {};
+                const role = (d.role || 'client').toLowerCase();
+                const verified = (d.verifyStatus || 'non-verified').toLowerCase() === 'verified' || role === 'admin';
+                document.getElementById('dashName').textContent = d.name || user.displayName || 'Member Account';
+                document.getElementById('dashPhone').textContent = d.phone || '—';
+                document.getElementById('dashRole').textContent = role;
+                document.getElementById('dashStatus').textContent = verified ? 'verified' : 'non-verified';
+                document.getElementById('adminLink').classList.toggle('hidden', role !== 'admin');
+                const badge = document.getElementById('verifyBadge');
+                const note = document.getElementById('dashNote');
+                if (verified) {
+                    badge.textContent = 'VERIFIED';
+                    badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+                    note.className = 'p-4 rounded-xl bg-emerald-500/10 border border-emerald-400/30 text-xs sm:text-sm text-emerald-200';
+                    note.innerHTML = 'আপনার অ্যাকাউন্ট <strong>verified</strong>। সার্ভার আপলোড সম্পন্ন হলে ড্যাশবোর্ডের পূর্ণ অ্যাক্সেস পাবেন।';
+                } else {
+                    badge.textContent = 'NON-VERIFIED';
+                    badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30';
+                    note.className = 'p-4 rounded-xl bg-amber-500/10 border border-amber-400/25 text-xs sm:text-sm text-amber-200';
+                    note.innerHTML = 'আপনার অ্যাকাউন্টটি বর্তমানে <strong>non-verified</strong>। অ্যাডমিন ভেরিফাই করলে এবং সার্ভার আপলোড শেষ হলে পূর্ণ অ্যাক্সেস পাবেন।';
+                }
+            }, (err) => {
+                const e = document.getElementById('dashError');
+                e.textContent = `accounts সিঙ্ক ত্রুটি (${err?.code || 'error'}): ${err?.message || ''}`;
+                e.classList.remove('hidden');
+            });
         });
     </script>
 </body>
