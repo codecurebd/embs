@@ -377,6 +377,9 @@
       onSnapshot, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+    const log = (...args) => console.log('[EMB-Dash]', ...args);
+    const logErr = (...args) => console.error('[EMB-Dash]', ...args);
+
     const firebaseConfig = {
       apiKey: "AIzaSyDbNC1ZD67zcwpLHZL3WB41dE_z8WmjbK8",
       authDomain: "emutationbirth.firebaseapp.com",
@@ -386,11 +389,17 @@
       appId: "1:200454817186:web:b28e3cbe6f72a1f4cfdefb"
     };
 
-    const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-
-    setPersistence(auth, browserLocalPersistence).catch(e => console.warn('persistence:', e));
+    let app, auth, db;
+    try {
+      app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+      setPersistence(auth, browserLocalPersistence).catch(e => console.warn('persistence:', e));
+      log('Firebase init OK');
+    } catch (e) {
+      logErr('Firebase init FAILED:', e);
+      throw e;
+    }
 
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
@@ -478,21 +487,23 @@
     }
 
     function showLogin() {
+      log('showLogin');
       bootLoader.classList.add('hidden');
       loginView.classList.remove('hidden');
       loginView.classList.add('flex');
       dashboardView.classList.add('hidden');
-      lucide.createIcons();
+      try { lucide.createIcons(); } catch {}
     }
 
     function showDashboard(user) {
+      log('showDashboard for', user.email);
       bootLoader.classList.add('hidden');
       loginView.classList.add('hidden');
       loginView.classList.remove('flex');
       dashboardView.classList.remove('hidden');
       renderAuthUser(user);
-      lucide.createIcons();
-      loadUserData(user);
+      try { lucide.createIcons(); } catch {}
+      loadUserData(user).catch(err => logErr('loadUserData failed:', err));
     }
 
     function renderAuthUser(user) {
@@ -509,18 +520,25 @@
       isVerifiedUser = false;
 
       try {
+        log('fetching account doc for', user.uid);
         const snap = await getDoc(doc(db, 'accounts', user.uid));
         if (snap.exists()) {
           currentAccount = snap.data();
+          log('account doc found, verifyStatus =', currentAccount.verifyStatus);
           $('profileName').textContent = currentAccount.name || user.displayName || 'ব্যবহারকারী';
           $('profilePhone').textContent = currentAccount.phone || '—';
           $('profileFee').textContent = '৳' + toBn(currentAccount.fee || 930);
           $('profileTrx').textContent = currentAccount.trxId || '—';
+        } else {
+          log('account doc does NOT exist');
         }
-      } catch (e) { console.warn('Profile load failed:', e); }
+      } catch (e) {
+        logErr('account doc fetch failed:', e.code, e.message);
+      }
 
       const isAdminEmail = (user.email || '').toLowerCase() === 'nopqrshov337@gmail.com';
       isVerifiedUser = (currentAccount?.verifyStatus === 'verified') || isAdminEmail || currentAccount?.role === 'admin';
+      log('isVerifiedUser =', isVerifiedUser);
 
       const badge = $('verifyBadge');
       if (isVerifiedUser) {
@@ -554,8 +572,9 @@
           addedOrders: Array.isArray(data.addedOrders) ? data.addedOrders : [],
           countOverrides: (data.countOverrides && typeof data.countOverrides === 'object') ? data.countOverrides : {}
         };
+        log('queueConfig updated:', queueConfig.addedOrders.length, 'dummy orders');
         if (currentUser) applyAndRenderOrders();
-      }, (err) => console.warn('queueConfig listen failed:', err));
+      }, (err) => logErr('queueConfig listen failed:', err.code, err.message));
     }
 
     function stopOrdersListener() { if (ordersUnsub) { ordersUnsub(); ordersUnsub = null; } }
@@ -573,17 +592,19 @@
       const listEl = $('ordersList');
       if (listEl) listEl.innerHTML = `<div class="text-center py-8"><div class="spinner"></div><p class="text-xs text-slate-500 mt-3">অর্ডার লোড হচ্ছে...</p></div>`;
 
+      log('starting orders listener');
       ordersUnsub = onSnapshot(collection(db, 'orders'), (snap) => {
+        log('orders snapshot received:', snap.size, 'docs');
         allOrdersCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         applyAndRenderOrders();
       }, async (err) => {
-        console.warn('orders listener failed:', err);
+        logErr('orders listener error:', err.code, err.message);
         try {
           const snap = await getDocs(collection(db, 'orders'));
           allOrdersCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
           applyAndRenderOrders();
         } catch (e2) {
-          console.error('orders fallback failed:', e2);
+          logErr('orders fallback also failed:', e2.code, e2.message);
           renderOrdersError('অর্ডার লোড করা যায়নি', e2.code === 'permission-denied' ? 'ভেরিফিকেশন প্রয়োজন' : (e2.message || 'ত্রুটি'));
           updateStats([]);
           lockQueue();
@@ -592,29 +613,34 @@
     }
 
     function applyAndRenderOrders() {
-      const sortDesc = (a, b) => {
-        const ta = a.createdAtMs || (a.createdAt?.seconds ? a.createdAt.seconds * 1000 : 0);
-        const tb = b.createdAtMs || (b.createdAt?.seconds ? b.createdAt.seconds * 1000 : 0);
-        return tb - ta;
-      };
+      try {
+        const sortDesc = (a, b) => {
+          const ta = a.createdAtMs || (a.createdAt?.seconds ? a.createdAt.seconds * 1000 : 0);
+          const tb = b.createdAtMs || (b.createdAt?.seconds ? b.createdAt.seconds * 1000 : 0);
+          return tb - ta;
+        };
 
-      const realProcessed = allOrdersCache.map(o => ({ ...o, _statusNorm: normalizeStatus(o.status) }));
+        const realProcessed = allOrdersCache.map(o => ({ ...o, _statusNorm: normalizeStatus(o.status) }));
 
-      const dummy = (queueConfig.addedOrders || []).map((o, idx) => ({
-        ...o,
-        id: 'dummy-' + (o.orderId || idx),
-        _dummy: true,
-        _statusNorm: normalizeStatus(o.status)
-      }));
+        const dummy = (queueConfig.addedOrders || []).map((o, idx) => ({
+          ...o,
+          id: 'dummy-' + (o.orderId || idx),
+          _dummy: true,
+          _statusNorm: normalizeStatus(o.status)
+        }));
 
-      const mine = realProcessed.filter(o => isMineOrder(o)).sort(sortDesc);
-      currentMyOrders = mine;
+        const mine = realProcessed.filter(o => isMineOrder(o)).sort(sortDesc);
+        currentMyOrders = mine;
 
-      const queueAll = [...realProcessed, ...dummy].sort(sortDesc);
+        const queueAll = [...realProcessed, ...dummy].sort(sortDesc);
 
-      updateStats(mine);
-      renderOrders(mine, currentUser?.email || '');
-      renderQueue(queueAll);
+        updateStats(mine);
+        renderOrders(mine, currentUser?.email || '');
+        renderQueue(queueAll);
+      } catch (err) {
+        logErr('applyAndRenderOrders error:', err);
+        renderOrdersError('রেন্ডার সমস্যা', err.message || 'অজানা ত্রুটি');
+      }
     }
 
     function isMineOrder(o) {
@@ -624,21 +650,24 @@
     }
 
     function updateStats(orders) {
-      const total = orders.length;
-      const pending = orders.filter(o => o._statusNorm === 'pending').length;
-      const completed = orders.filter(o => o._statusNorm === 'completed').length;
-      const spent = orders
-        .filter(o => o._statusNorm !== 'rejected')
-        .reduce((sum, o) => sum + (Number(o.amount) || 0), 0);
+      try {
+        const total = orders.length;
+        const pending = orders.filter(o => o._statusNorm === 'pending').length;
+        const completed = orders.filter(o => o._statusNorm === 'completed').length;
+        const spent = orders
+          .filter(o => o._statusNorm !== 'rejected')
+          .reduce((sum, o) => sum + (Number(o.amount) || 0), 0);
 
-      $('statTotal').textContent = toBn(total);
-      $('statPending').textContent = toBn(pending);
-      $('statCompleted').textContent = toBn(completed);
-      $('statSpent').textContent = '৳' + toBn(spent);
+        $('statTotal').textContent = toBn(total);
+        $('statPending').textContent = toBn(pending);
+        $('statCompleted').textContent = toBn(completed);
+        $('statSpent').textContent = '৳' + toBn(spent);
+      } catch (e) { logErr('updateStats:', e); }
     }
 
     function renderOrders(orders, userEmail) {
       const listEl = $('ordersList');
+      if (!listEl) return;
       if (!orders.length) {
         listEl.innerHTML = `
           <div class="text-center py-10">
@@ -646,11 +675,11 @@
             <p class="text-sm font-semibold text-slate-400">কোনো অর্ডার নেই</p>
             <p class="text-xs text-slate-500 mt-1">এই ইমেইল (<span class="font-mono">${esc(userEmail)}</span>) দিয়ে এখনো কোনো অর্ডার করা হয়নি।</p>
           </div>`;
-        lucide.createIcons();
+        try { lucide.createIcons(); } catch {}
         return;
       }
       listEl.innerHTML = orders.map(o => renderOrderRow(o)).join('');
-      lucide.createIcons();
+      try { lucide.createIcons(); } catch {}
     }
 
     function renderOrderRow(o) {
@@ -680,13 +709,14 @@
 
     function renderOrdersError(title, message) {
       const listEl = $('ordersList');
+      if (!listEl) return;
       listEl.innerHTML = `
         <div class="text-center py-10">
           <i data-lucide="alert-triangle" class="w-10 h-10 text-rose-500 mx-auto mb-3"></i>
           <p class="text-sm font-semibold text-rose-400">${esc(title)}</p>
           <p class="text-xs text-slate-500 mt-1">${esc(message)}</p>
         </div>`;
-      lucide.createIcons();
+      try { lucide.createIcons(); } catch {}
     }
 
     function lockQueue() {
@@ -700,24 +730,27 @@
     }
 
     function renderQueue(queueAll) {
-      const pending = queueAll.filter(o => o._statusNorm === 'pending');
-      const processing = queueAll.filter(o => o._statusNorm === 'processing');
-      const completed = queueAll.filter(o => o._statusNorm === 'completed');
+      try {
+        const pending = queueAll.filter(o => o._statusNorm === 'pending');
+        const processing = queueAll.filter(o => o._statusNorm === 'processing');
+        const completed = queueAll.filter(o => o._statusNorm === 'completed');
 
-      const ov = queueConfig.countOverrides || {};
-      const pick = (key, actual) => (typeof ov[key] === 'number' && !isNaN(ov[key])) ? ov[key] : actual;
+        const ov = queueConfig.countOverrides || {};
+        const pick = (key, actual) => (typeof ov[key] === 'number' && !isNaN(ov[key])) ? ov[key] : actual;
 
-      $('queuePendingCount').textContent = toBn(pick('pending', pending.length));
-      $('queueProcessingCount').textContent = toBn(pick('processing', processing.length));
-      $('queueCompletedCount').textContent = toBn(pick('completed', completed.length));
+        $('queuePendingCount').textContent = toBn(pick('pending', pending.length));
+        $('queueProcessingCount').textContent = toBn(pick('processing', processing.length));
+        $('queueCompletedCount').textContent = toBn(pick('completed', completed.length));
 
-      renderQueueList('queuePendingList', pending, 'পেন্ডিং অর্ডার নেই');
-      renderQueueList('queueProcessingList', processing, 'প্রসেসিং অর্ডার নেই');
-      renderQueueList('queueCompletedList', completed, 'সম্পন্ন অর্ডার নেই');
+        renderQueueList('queuePendingList', pending, 'পেন্ডিং অর্ডার নেই');
+        renderQueueList('queueProcessingList', processing, 'প্রসেসিং অর্ডার নেই');
+        renderQueueList('queueCompletedList', completed, 'সম্পন্ন অর্ডার নেই');
+      } catch (e) { logErr('renderQueue:', e); }
     }
 
     function renderQueueList(elId, orders, emptyMsg) {
       const el = $(elId);
+      if (!el) return;
       if (!orders.length) {
         el.innerHTML = `<p class="text-xs text-slate-500 py-2">${esc(emptyMsg)}</p>`;
         return;
@@ -770,7 +803,7 @@
       $('orderDetailsModal').classList.remove('hidden');
       $('orderDetailsModal').classList.add('flex');
       document.body.style.overflow = 'hidden';
-      lucide.createIcons();
+      try { lucide.createIcons(); } catch {}
     }
 
     function closeOrderDetails() {
@@ -808,7 +841,7 @@
             userEmail: user.email || '', email: user.email || ''
           }).catch(() => {});
         }
-      } catch (e) { console.warn('ensureSupportChatDoc failed:', e); }
+      } catch (e) { logErr('ensureSupportChatDoc:', e); }
     }
 
     function msgTime(m) {
@@ -868,7 +901,7 @@
         msgs.sort((a, b) => msgTime(a) - msgTime(b));
         renderSupportMessages(msgs);
       }, (err) => {
-        console.warn('support chat failed:', err);
+        logErr('support chat error:', err.code, err.message);
         box.innerHTML = `<p class="text-center text-xs text-rose-400 py-6">চ্যাট লোড করা যায়নি</p>`;
       });
     }
@@ -876,20 +909,18 @@
     function renderSupportMessages(msgs) {
       const box = $('supportMessages');
       if (!msgs.length) {
-        box.innerHTML = emptyChatHtml('এখনো কোনো মেসেজ নেই </ — নিচেdiv লিখে প্রথম মেসেজ পাঠান');
-        lucide>
-
-.createIcons();
+        box.innerHTML = emptyChatHtml('এখনো কোনো মেসেজ নেই — নিচে লিখে প্রথম মেসেজ পাঠান');
+        try { lucide.createIcons(); } catch {}
         return;
       }
       box.innerHTML = msgs.map(m => {
-        const fromAdmin      = m.isAdmin === true || m.sender === 'admin' || m.from === 'admin' || m.role === 'admin <';
+        const fromAdmin = m.isAdmin === true || m.sender === 'admin' || m.from === 'admin' || m.role === 'admin';
         const text = m.text ?? m.message ?? '';
         if (fromAdmin) return leftBubble('অ্যাডমিন', text, m, true);
         return rightBubble('আপনি', text, m);
       }).join('');
       scrollBottom(box);
-      lucide.createIcons();
+      try { lucide.createIcons(); } catch {}
     }
 
     async function sendSupportMessage() {
@@ -921,7 +952,7 @@
           updatedAt: serverTimestamp()
         }, { merge: true });
       } catch (e) {
-        console.error('support send failed:', e);
+        logErr('support send failed:', e);
         showToast('মেসেজ পাঠানো যায়নি', 'error');
       }
     }
@@ -947,7 +978,7 @@
         </div>`;
       }
       enableGroupInput(false);
-      lucide.createIcons();
+      try { lucide.createIcons(); } catch {}
     }
 
     function startGroupChatListener(user) {
@@ -961,7 +992,7 @@
         msgs.sort((a, b) => msgTime(a) - msgTime(b));
         renderGroupMessages(msgs, user);
       }, (err) => {
-        console.warn('group chat failed:', err);
+        logErr('group chat error:', err.code, err.message);
         box.innerHTML = `<p class="text-center text-xs text-rose-400 py-6">গ্রুপ চ্যাট লোড করা যায়নি (ভেরিফিকেশন প্রয়োজন)</p>`;
       });
     }
@@ -970,7 +1001,7 @@
       const box = $('groupMessages');
       if (!msgs.length) {
         box.innerHTML = emptyChatHtml('গ্রুপ চ্যাটে এখনো কোনো মেসেজ নেই — প্রথম মেসেজ দিন');
-        lucide.createIcons();
+        try { lucide.createIcons(); } catch {}
         return;
       }
       const uid = user.uid;
@@ -984,7 +1015,7 @@
         return leftBubble(name, text, m, false);
       }).join('');
       scrollBottom(box);
-      lucide.createIcons();
+      try { lucide.createIcons(); } catch {}
     }
 
     async function sendGroupMessage() {
@@ -1012,7 +1043,7 @@
           createdAtMs: Date.now()
         });
       } catch (e) {
-        console.error('group send failed:', e);
+        logErr('group send failed:', e);
         showToast('মেসেজ পাঠানো যায়নি', 'error');
       }
     }
@@ -1031,7 +1062,7 @@
         gBtn.className = 'flex-1 px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition bg-emerald-600 text-white';
         sBtn.className = 'flex-1 px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition bg-slate-800 text-slate-300 border border-slate-700';
       }
-      lucide.createIcons();
+      try { lucide.createIcons(); } catch {}
     }
 
     $('chatSubSupport').addEventListener('click', () => switchChatSub('support'));
@@ -1042,7 +1073,9 @@
     $('groupSendBtn').addEventListener('click', sendGroupMessage);
     $('groupInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); sendGroupMessage(); } });
 
+    log('registering onAuthStateChanged');
     onAuthStateChanged(auth, (user) => {
+      log('auth state:', user ? (user.email + ' / ' + user.uid) : 'null');
       if (user) {
         showDashboard(user);
       } else {
@@ -1075,9 +1108,11 @@
       btnText.innerHTML = '<span class="spinner"></span> সাইন ইন হচ্ছে...';
 
       try {
+        log('login attempt:', email);
         await signInWithEmailAndPassword(auth, email, password);
+        log('login success');
       } catch (err) {
-        console.error('Login error:', err);
+        logErr('Login error:', err.code, err.message);
         let msg = 'লগইন করতে সমস্যা হয়েছে।';
         if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') msg = 'ইমেইল বা পাসওয়ার্ড সঠিক নয়।';
         else if (err.code === 'auth/invalid-email') msg = 'ইমেইল সঠিক ফরম্যাটে দিন।';
@@ -1110,7 +1145,7 @@
         btn.classList.toggle('text-white', isActive);
         btn.classList.toggle('text-slate-400', !isActive);
       });
-      lucide.createIcons();
+      try { lucide.createIcons(); } catch {}
     }
 
     tabButtons.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
@@ -1149,7 +1184,25 @@
 
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeOrderDetails(); });
 
-    lucide.createIcons();
+    try { lucide.createIcons(); } catch {}
+    log('module setup complete');
+  </script>
+
+  <!-- ✅ Fallback: module fail করলে ১০ সেকেন্ড পর এরর দেখাবে -->
+  <script>
+    setTimeout(function () {
+      var loader = document.getElementById('bootLoader');
+      if (loader && !loader.classList.contains('hidden')) {
+        console.warn('[EMB-Dash] Fallback triggered: module did not initialize in time');
+        loader.innerHTML =
+          '<div class="w-14 h-14 rounded-2xl bg-rose-500/15 grid place-items-center mb-4">' +
+            '<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>' +
+          '</div>' +
+          '<p class="text-sm font-bold text-rose-300 mb-1">লোড করতে সমস্যা হয়েছে</p>' +
+          '<p class="text-[11px] text-slate-400 text-center px-6 mb-4">ব্রাউজার কনসোল (F12) চেক করুন — লাল এরর থাকলে সেটি আমাকে জানান।</p>' +
+          '<button onclick="location.reload()" style="padding:10px 22px;border-radius:10px;background:#059669;color:#fff;border:none;font-weight:700;font-size:13px;cursor:pointer">রিফ্রেশ করুন</button>';
+      }
+    }, 10000);
   </script>
 </body>
 </html>
