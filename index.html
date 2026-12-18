@@ -184,60 +184,7 @@
         </div>
       </div>
     </section>
-<!-- Custom Responsive Buttons CSS -->
-<style>
-  .custom-btn-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin: 20px auto;
-    padding: 0 15px;
-  }
 
-  .custom-outline-btn {
-    display: inline-block;
-    color: #ffffff;
-    background-color: transparent;
-    border: 2px solid #ffffff;
-    padding: 10px 24px;
-    font-size: 16px;
-    font-weight: 500;
-    text-decoration: none;
-    border-radius: 6px;
-    text-align: center;
-    transition: all 0.3s ease;
-    cursor: pointer;
-    box-sizing: border-box;
-  }
-
-  .custom-outline-btn:hover {
-    background-color: #ffffff;
-    color: #000000;
-  }
-
-  /* মোবাইল ডিভাইসের জন্য রেসপন্সিভ স্টাইল */
-  @media (max-width: 600px) {
-    .custom-btn-container {
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .custom-outline-btn {
-      width: 100%;
-      max-width: 300px;
-      padding: 12px 20px;
-      font-size: 15px;
-    }
-  }
-</style>
-
-<!-- Buttons HTML -->
-<div class="custom-btn-container">
-  <a href="https://emb-support.vercel.app/support-chat.html" class="custom-outline-btn">Support Chat</a>
-  <a href="https://emb-support.vercel.app/group-chat.html" class="custom-outline-btn">Group Chat</a>
-</div>
 
     <!-- ═══ MEMBER: DASHBOARD CARD ═══ -->
     <section id="dashboardCard" class="hidden max-w-2xl mx-auto mb-8 sm:mb-12 fade-in">
@@ -273,6 +220,103 @@
         </div>
       </div>
     </section>
+<!-- Advanced Compact Responsive Buttons CSS -->
+<style>
+  .custom-btn-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 12px auto;
+    padding: 0 10px;
+  }
+
+  .custom-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    box-sizing: border-box;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  }
+
+  .custom-pill-btn svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+    transition: transform 0.25s ease;
+  }
+
+  .custom-pill-btn:hover {
+    background: #ffffff;
+    color: #111111;
+    border-color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.25);
+  }
+
+  .custom-pill-btn:hover svg {
+    transform: scale(1.1);
+  }
+
+  .custom-pill-btn:active {
+    transform: translateY(0);
+  }
+
+  /* মোবাইল ডিভাইসের জন্য রেসপন্সিভ */
+  @media (max-width: 480px) {
+    .custom-btn-container {
+      gap: 8px;
+      margin: 10px auto;
+    }
+
+    .custom-pill-btn {
+      font-size: 12px;
+      padding: 6px 12px;
+    }
+
+    .custom-pill-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+  }
+</style>
+
+<!-- Buttons HTML with Inline SVG Icons -->
+<div class="custom-btn-container">
+  <a href="https://emb-support.vercel.app/support-chat.html" class="custom-pill-btn">
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+    Public Support Chat
+  </a>
+  
+  <a href="https://emb-support.vercel.app/group-chat.html" class="custom-pill-btn">
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+      <circle cx="9" cy="7" r="4"></circle>
+      <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+    </svg>
+    Public Group Chat
+  </a>
+</div>
 
     <!-- ═══ GUEST: REGISTRATION SECTION ═══ -->
     <section id="registrationSection" class="reveal mb-10 sm:mb-14">
