@@ -20,7 +20,6 @@
 </head>
 <body class="min-h-screen">
 
-  <!-- BOOT LOADING -->
   <div id="bootLoader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0b0f19]">
     <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 grid place-items-center shadow-lg shadow-emerald-900/40 mb-4">
       <i data-lucide="shield-check" class="w-7 h-7 text-white"></i>
@@ -29,7 +28,6 @@
     <p class="text-xs sm:text-sm text-slate-400">লোড হচ্ছে...</p>
   </div>
 
-  <!-- LOGIN VIEW -->
   <div id="loginView" class="hidden min-h-screen items-center justify-center p-4">
     <div class="w-full max-w-md">
       <div class="text-center mb-6">
@@ -86,9 +84,7 @@
     </div>
   </div>
 
-  <!-- DASHBOARD VIEW -->
   <div id="dashboardView" class="hidden">
-
     <header class="sticky top-0 z-40 bg-[#0b0f19]/95 backdrop-blur-md border-b border-slate-800/80">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -113,7 +109,6 @@
     </header>
 
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-8 flex gap-5">
-
       <aside class="hidden lg:block w-56 shrink-0">
         <nav class="glass-card rounded-2xl p-3 sticky top-24 space-y-1">
           <button data-tab="profile" class="tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
@@ -136,7 +131,6 @@
       </aside>
 
       <main class="flex-1 min-w-0">
-
         <div class="lg:hidden flex gap-2 mb-4 overflow-x-auto pb-1">
           <button data-tab="profile" class="tab-btn-mobile shrink-0 px-3 py-2 rounded-xl text-xs font-bold transition">প্রোফাইল</button>
           <button data-tab="orders" class="tab-btn-mobile shrink-0 px-3 py-2 rounded-xl text-xs font-bold transition">অর্ডার</button>
@@ -145,7 +139,6 @@
           <button data-tab="settings" class="tab-btn-mobile shrink-0 px-3 py-2 rounded-xl text-xs font-bold transition">সেটিংস</button>
         </div>
 
-        <!-- PROFILE TAB -->
         <section id="tab-profile" class="tab-panel space-y-4">
           <div class="glass-card rounded-2xl p-5 sm:p-6 glow-accent">
             <div class="flex flex-col sm:flex-row sm:items-center gap-4">
@@ -202,7 +195,6 @@
           </div>
         </section>
 
-        <!-- MY ORDERS TAB -->
         <section id="tab-orders" class="tab-panel hidden space-y-4">
           <div class="glass-card rounded-2xl p-4 sm:p-5">
             <div class="flex items-center justify-between gap-3 mb-4">
@@ -219,7 +211,6 @@
           </div>
         </section>
 
-        <!-- ORDER STATUS / QUEUE TAB -->
         <section id="tab-queue" class="tab-panel hidden space-y-4">
           <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
             <div class="glass-card rounded-2xl p-3 sm:p-4 text-center">
@@ -260,7 +251,6 @@
           </div>
         </section>
 
-        <!-- CHAT TAB -->
         <section id="tab-chat" class="tab-panel hidden space-y-3">
           <div class="flex gap-2">
             <button type="button" id="chatSubSupport" class="flex-1 px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition bg-emerald-600 text-white">
@@ -271,7 +261,6 @@
             </button>
           </div>
 
-          <!-- Support chat -->
           <div id="chatSupportWrap" class="glass-card rounded-2xl overflow-hidden flex flex-col" style="height: 58vh;">
             <div class="px-4 py-2.5 border-b border-slate-800 flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -289,7 +278,6 @@
             </div>
           </div>
 
-          <!-- Group chat -->
           <div id="chatGroupWrap" class="glass-card rounded-2xl overflow-hidden flex flex-col hidden" style="height: 58vh;">
             <div class="px-4 py-2.5 border-b border-slate-800 flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-sky-400"></span>
@@ -310,7 +298,6 @@
           <p class="text-[10px] text-slate-500 text-center">সাপোর্ট চ্যাট সরাসরি অ্যাডমিন প্যানেলের সাথে যুক্ত। গ্রুপ চ্যাট শুধু ভেরিফাইড সদস্যদের জন্য প্রাইভেট।</p>
         </section>
 
-        <!-- SETTINGS TAB -->
         <section id="tab-settings" class="tab-panel hidden space-y-4">
           <div class="glass-card rounded-2xl p-5 sm:p-6">
             <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2 mb-4">
@@ -345,12 +332,10 @@
             </div>
           </div>
         </section>
-
       </main>
     </div>
   </div>
 
-  <!-- ORDER DETAILS MODAL -->
   <div id="orderDetailsModal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
     <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl bg-[#111827] border border-slate-800 shadow-2xl fade-in">
       <div class="p-5 sm:p-6">
@@ -368,7 +353,6 @@
     </div>
   </div>
 
-  <!-- TOAST -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[95] hidden max-w-[92vw] rounded-xl px-4 py-3 text-xs font-bold shadow-2xl transition-opacity duration-300"></div>
 
   <script>
@@ -426,6 +410,21 @@
       } catch { return '—'; }
     }
 
+    function formatDateTime(ts) {
+      if (!ts) return '—';
+      try {
+        let d;
+        if (typeof ts === 'number') d = new Date(ts);
+        else if (typeof ts.toDate === 'function') d = ts.toDate();
+        else if (typeof ts.seconds === 'number') d = new Date(ts.seconds * 1000);
+        else if (ts instanceof Date) d = ts;
+        else d = new Date(ts);
+        if (isNaN(d.getTime())) return '—';
+        return d.toLocaleDateString('bn-BD', { day: '2-digit', month: 'short' }) + ', ' +
+               d.toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' });
+      } catch { return '—'; }
+    }
+
     function normalizeStatus(s) {
       const v = String(s || '').toLowerCase().trim();
       if (['approved','completed','complete','done','success'].includes(v)) return 'completed';
@@ -452,14 +451,16 @@
 
     let currentUser = null;
     let currentAccount = null;
+    let isVerifiedUser = false;
     let allOrdersCache = [];
     let currentMyOrders = [];
+    let queueConfig = { addedOrders: [], countOverrides: {} };
 
     let ordersUnsub = null;
     let supportUnsub = null;
     let groupUnsub = null;
+    let queueConfigUnsub = null;
 
-    // ═══════════ TOAST ═══════════
     let toastTimer = null;
     function showToast(msg, type = 'info') {
       const el = $('toast');
@@ -476,7 +477,6 @@
       toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
     }
 
-    // ═══════════ VIEW SWITCHER ═══════════
     function showLogin() {
       bootLoader.classList.add('hidden');
       loginView.classList.remove('hidden');
@@ -503,10 +503,10 @@
       $('avatarInitial').textContent = (name || email || 'U')[0].toUpperCase();
     }
 
-    // ═══════════ LOAD USER DATA ═══════════
     async function loadUserData(user) {
       currentUser = user;
       currentAccount = null;
+      isVerifiedUser = false;
 
       try {
         const snap = await getDoc(doc(db, 'accounts', user.uid));
@@ -516,27 +516,29 @@
           $('profilePhone').textContent = currentAccount.phone || '—';
           $('profileFee').textContent = '৳' + toBn(currentAccount.fee || 930);
           $('profileTrx').textContent = currentAccount.trxId || '—';
-
-          const badge = $('verifyBadge');
-          if (currentAccount.verifyStatus === 'verified') {
-            badge.textContent = 'ভেরিফাইড মেম্বার';
-            badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] sm:text-xs font-bold';
-          } else {
-            badge.textContent = 'পেন্ডিং';
-            badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px] sm:text-xs font-bold';
-          }
         }
-      } catch (e) {
-        console.warn('Profile load failed:', e);
+      } catch (e) { console.warn('Profile load failed:', e); }
+
+      const isAdminEmail = (user.email || '').toLowerCase() === 'nopqrshov337@gmail.com';
+      isVerifiedUser = (currentAccount?.verifyStatus === 'verified') || isAdminEmail || currentAccount?.role === 'admin';
+
+      const badge = $('verifyBadge');
+      if (isVerifiedUser) {
+        badge.textContent = 'ভেরিফাইড মেম্বার';
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] sm:text-xs font-bold';
+      } else {
+        badge.textContent = 'পেন্ডিং';
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px] sm:text-xs font-bold';
       }
 
       const name = currentAccount?.name || user.displayName || 'ব্যবহারকারী';
       ensureSupportChatDoc(user, name);
 
+      startQueueConfigListener();
       startOrdersListener();
       startSupportChatListener(user);
 
-      if (currentAccount?.verifyStatus === 'verified') {
+      if (isVerifiedUser) {
         startGroupChatListener(user);
         enableGroupInput(true);
       } else {
@@ -544,16 +546,24 @@
       }
     }
 
-    // ═══════════ ORDERS LISTENER ═══════════
-    function stopOrdersListener() {
-      if (ordersUnsub) { ordersUnsub(); ordersUnsub = null; }
+    function startQueueConfigListener() {
+      if (queueConfigUnsub) return;
+      queueConfigUnsub = onSnapshot(doc(db, 'settings', 'orderQueue'), (snap) => {
+        const data = snap.exists() ? snap.data() : {};
+        queueConfig = {
+          addedOrders: Array.isArray(data.addedOrders) ? data.addedOrders : [],
+          countOverrides: (data.countOverrides && typeof data.countOverrides === 'object') ? data.countOverrides : {}
+        };
+        if (currentUser) applyAndRenderOrders();
+      }, (err) => console.warn('queueConfig listen failed:', err));
     }
+
+    function stopOrdersListener() { if (ordersUnsub) { ordersUnsub(); ordersUnsub = null; } }
 
     function startOrdersListener() {
       stopOrdersListener();
 
-      const verified = currentAccount?.verifyStatus === 'verified';
-      if (!verified) {
+      if (!isVerifiedUser) {
         renderOrdersError('ভেরিফিকেশন পেন্ডিং', 'অ্যাডমিন অনুমোদনের পর আপনার অর্ডার ও অর্ডার স্ট্যাটাস দেখা যাবে।');
         updateStats([]);
         lockQueue();
@@ -581,35 +591,26 @@
       });
     }
 
-    // ═══════════ APPLY OVERRIDES + RENDER ═══════════
     function applyAndRenderOrders() {
-      const ov = currentAccount?.orderView || {};
-      const hidden = new Set((ov.hiddenOrderIds || []).map(String));
-      const overrides = ov.statusOverrides || {};
-
-      const added = (ov.addedOrders || []).map(o => ({
-        ...o,
-        id: 'added-' + (o.orderId || Math.random().toString(36).slice(2)),
-        _added: true,
-        _statusNorm: normalizeStatus(o.status)
-      }));
-
-      const realProcessed = allOrdersCache
-        .filter(o => !hidden.has(o.id))
-        .map(o => ({ ...o, _statusNorm: normalizeStatus(overrides[o.id] || o.status) }));
-
-      const combined = [...realProcessed, ...added];
-
       const sortDesc = (a, b) => {
         const ta = a.createdAtMs || (a.createdAt?.seconds ? a.createdAt.seconds * 1000 : 0);
         const tb = b.createdAtMs || (b.createdAt?.seconds ? b.createdAt.seconds * 1000 : 0);
         return tb - ta;
       };
 
-      const mine = combined.filter(o => o._added ? true : isMineOrder(o)).sort(sortDesc);
-      const queueAll = combined.slice().sort(sortDesc);
+      const realProcessed = allOrdersCache.map(o => ({ ...o, _statusNorm: normalizeStatus(o.status) }));
 
+      const dummy = (queueConfig.addedOrders || []).map((o, idx) => ({
+        ...o,
+        id: 'dummy-' + (o.orderId || idx),
+        _dummy: true,
+        _statusNorm: normalizeStatus(o.status)
+      }));
+
+      const mine = realProcessed.filter(o => isMineOrder(o)).sort(sortDesc);
       currentMyOrders = mine;
+
+      const queueAll = [...realProcessed, ...dummy].sort(sortDesc);
 
       updateStats(mine);
       renderOrders(mine, currentUser?.email || '');
@@ -636,7 +637,6 @@
       $('statSpent').textContent = '৳' + toBn(spent);
     }
 
-    // ═══════════ RENDER MY ORDERS ═══════════
     function renderOrders(orders, userEmail) {
       const listEl = $('ordersList');
       if (!orders.length) {
@@ -655,7 +655,7 @@
 
     function renderOrderRow(o) {
       const meta = STATUS_META[o._statusNorm] || STATUS_META.pending;
-      const typeLabel = TYPE_LABELS[o.orderType] || (o._added ? 'কাস্টম অর্ডার' : 'মিউটেশন আবেদন');
+      const typeLabel = TYPE_LABELS[o.orderType] || 'মিউটেশন আবেদন';
       const recipientCount = o.applicantCount || (Array.isArray(o.applicants) ? o.applicants.length : 1);
 
       return `
@@ -664,7 +664,6 @@
             <div class="flex items-center gap-2 flex-wrap">
               <span class="font-mono text-xs font-bold text-emerald-400">#${esc(o.orderId || o.id)}</span>
               <span class="px-2 py-0.5 rounded-full ${meta.cls} text-[10px] font-bold">${meta.label}</span>
-              ${o._added ? '<span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 text-[9px] font-bold">কাস্টম</span>' : ''}
             </div>
             <p class="text-xs text-slate-400 mt-1">${esc(typeLabel)} • ${toBn(recipientCount)} জন গ্রহীতা</p>
             <p class="text-[11px] text-slate-500 mt-0.5">${esc(formatDate(o.createdAtMs || o.createdAt))}</p>
@@ -690,7 +689,6 @@
       lucide.createIcons();
     }
 
-    // ═══════════ RENDER QUEUE ═══════════
     function lockQueue() {
       ['queuePendingList', 'queueProcessingList', 'queueCompletedList'].forEach(id => {
         const el = $(id);
@@ -706,9 +704,12 @@
       const processing = queueAll.filter(o => o._statusNorm === 'processing');
       const completed = queueAll.filter(o => o._statusNorm === 'completed');
 
-      $('queuePendingCount').textContent = toBn(pending.length);
-      $('queueProcessingCount').textContent = toBn(processing.length);
-      $('queueCompletedCount').textContent = toBn(completed.length);
+      const ov = queueConfig.countOverrides || {};
+      const pick = (key, actual) => (typeof ov[key] === 'number' && !isNaN(ov[key])) ? ov[key] : actual;
+
+      $('queuePendingCount').textContent = toBn(pick('pending', pending.length));
+      $('queueProcessingCount').textContent = toBn(pick('processing', processing.length));
+      $('queueCompletedCount').textContent = toBn(pick('completed', completed.length));
 
       renderQueueList('queuePendingList', pending, 'পেন্ডিং অর্ডার নেই');
       renderQueueList('queueProcessingList', processing, 'প্রসেসিং অর্ডার নেই');
@@ -729,19 +730,18 @@
               <span class="font-mono text-[11px] sm:text-xs font-bold text-emerald-400 truncate">#${esc(o.orderId || o.id)}</span>
               ${mine ? '<span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 text-[9px] font-bold shrink-0">নিজের</span>' : ''}
             </div>
-            <span class="text-[10px] text-slate-500 shrink-0">${esc(formatDate(o.createdAtMs || o.createdAt))}</span>
+            <span class="text-[10px] text-slate-500 shrink-0">${esc(formatDateTime(o.createdAtMs || o.createdAt))}</span>
           </div>`;
       }).join('');
     }
 
-    // ═══════════ ORDER DETAILS MODAL ═══════════
     function showOrderDetails(orderId) {
       const order = currentMyOrders.find(o => o.id === orderId) ||
                     allOrdersCache.find(o => o.id === orderId);
       if (!order) return;
 
       const meta = STATUS_META[order._statusNorm || normalizeStatus(order.status)] || STATUS_META.pending;
-      const typeLabel = TYPE_LABELS[order.orderType] || (order._added ? 'কাস্টম অর্ডার' : 'মিউটেশন আবেদন');
+      const typeLabel = TYPE_LABELS[order.orderType] || 'মিউটেশন আবেদন';
       const accountTypeLabel = order.accountType === 'pending'
         ? 'পেন্ডিং অর্ডার (৳৫০০)'
         : (order.accountType === 'new' ? 'নতুন ক্লায়েন্ট (৳৯৩০)' : null);
@@ -784,7 +784,6 @@
       if (e.target.id === 'orderDetailsModal') closeOrderDetails();
     });
 
-    // ═══════════ SUPPORT CHAT ═══════════
     function stopSupportChatListener() {
       if (supportUnsub) { supportUnsub(); supportUnsub = null; }
     }
@@ -825,9 +824,7 @@
       catch { return ''; }
     }
 
-    function scrollBottom(box) {
-      try { box.scrollTop = box.scrollHeight; } catch {}
-    }
+    function scrollBottom(box) { try { box.scrollTop = box.scrollHeight; } catch {} }
 
     function chatLoadingHtml() {
       return `<div class="text-center py-8"><div class="spinner"></div><p class="text-[11px] text-slate-500 mt-2">মেসেজ লোড হচ্ছে...</p></div>`;
@@ -879,12 +876,14 @@
     function renderSupportMessages(msgs) {
       const box = $('supportMessages');
       if (!msgs.length) {
-        box.innerHTML = emptyChatHtml('এখনো কোনো মেসেজ নেই — নিচে লিখে প্রথম মেসেজ পাঠান');
-        lucide.createIcons();
+        box.innerHTML = emptyChatHtml('এখনো কোনো মেসেজ নেই </ — নিচেdiv লিখে প্রথম মেসেজ পাঠান');
+        lucide>
+
+.createIcons();
         return;
       }
       box.innerHTML = msgs.map(m => {
-        const fromAdmin = m.isAdmin === true || m.sender === 'admin' || m.from === 'admin' || m.role === 'admin';
+        const fromAdmin      = m.isAdmin === true || m.sender === 'admin' || m.from === 'admin' || m.role === 'admin <';
         const text = m.text ?? m.message ?? '';
         if (fromAdmin) return leftBubble('অ্যাডমিন', text, m, true);
         return rightBubble('আপনি', text, m);
@@ -927,7 +926,6 @@
       }
     }
 
-    // ═══════════ GROUP CHAT ═══════════
     function stopGroupChatListener() {
       if (groupUnsub) { groupUnsub(); groupUnsub = null; }
     }
@@ -996,7 +994,7 @@
       const user = currentUser;
       if (!user) return;
 
-      if (currentAccount?.verifyStatus !== 'verified') {
+      if (!isVerifiedUser) {
         showToast('গ্রুপ চ্যাটে শুধু ভেরিফাইড সদস্যরা মেসেজ পাঠাতে পারবেন', 'warn');
         return;
       }
@@ -1019,7 +1017,6 @@
       }
     }
 
-    // ═══════════ CHAT SUB TABS ═══════════
     let chatSub = 'support';
     function switchChatSub(sub) {
       chatSub = sub;
@@ -1045,7 +1042,6 @@
     $('groupSendBtn').addEventListener('click', sendGroupMessage);
     $('groupInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); sendGroupMessage(); } });
 
-    // ═══════════ AUTH STATE LISTENER ═══════════
     onAuthStateChanged(auth, (user) => {
       if (user) {
         showDashboard(user);
@@ -1053,15 +1049,17 @@
         stopOrdersListener();
         stopSupportChatListener();
         stopGroupChatListener();
+        if (queueConfigUnsub) { queueConfigUnsub(); queueConfigUnsub = null; }
         currentUser = null;
         currentAccount = null;
+        isVerifiedUser = false;
         allOrdersCache = [];
         currentMyOrders = [];
+        queueConfig = { addedOrders: [], countOverrides: {} };
         showLogin();
       }
     });
 
-    // ═══════════ LOGIN FORM ═══════════
     $('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = $('loginBtn');
@@ -1094,12 +1092,10 @@
       }
     });
 
-    // ═══════════ SIGN OUT ═══════════
     $('signOutBtn').addEventListener('click', async () => {
       await signOut(auth).catch(() => {});
     });
 
-    // ═══════════ TABS ═══════════
     const tabButtons = document.querySelectorAll('.tab-btn, .tab-btn-mobile');
     const tabPanels = document.querySelectorAll('.tab-panel');
 
@@ -1120,7 +1116,6 @@
     tabButtons.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
     switchTab('profile');
 
-    // ═══════════ GLOBAL CLICK DELEGATION ═══════════
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-action]');
       if (!btn) return;
