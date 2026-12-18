@@ -124,6 +124,60 @@
   </header>
 
   <main class="flex-grow max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10 w-full">
+<!-- Custom Responsive Buttons CSS -->
+<style>
+  .custom-btn-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px auto;
+    padding: 0 15px;
+  }
+
+  .custom-outline-btn {
+    display: inline-block;
+    color: #ffffff;
+    background-color: transparent;
+    border: 2px solid #ffffff;
+    padding: 10px 24px;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 6px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-sizing: border-box;
+  }
+
+  .custom-outline-btn:hover {
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  /* মোবাইল ডিভাইসের জন্য রেসপন্সিভ স্টাইল */
+  @media (max-width: 600px) {
+    .custom-btn-container {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .custom-outline-btn {
+      width: 100%;
+      max-width: 300px;
+      padding: 12px 20px;
+      font-size: 15px;
+    }
+  }
+</style>
+
+<!-- Buttons HTML -->
+<div class="custom-btn-container">
+  <a href="https://emb-support.vercel.app/support-chat.html" class="custom-outline-btn">Support Chat</a>
+  <a href="https://emb-support.vercel.app/group-chat.html" class="custom-outline-btn">Group Chat</a>
+</div>
 
     <!-- ═══ HERO ═══ -->
     <section class="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
