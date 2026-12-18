@@ -14,254 +14,268 @@
     .fade-in { animation: fadeIn .25s ease; }
     @keyframes fadeIn { from { opacity:0; transform: translateY(4px); } to { opacity:1; transform: translateY(0); } }
     input, select { color-scheme: dark; }
-    .spinner { display:inline-block; width:16px; height:16px; border:2px solid rgba(255,255,255,.3); border-top-color:#fff; border-radius:50%; animation:spin .7s linear infinite; vertical-align:middle; }
+    .spinner { display:inline-block; width:18px; height:18px; border:2px solid rgba(16,185,129,.2); border-top-color:#10b981; border-radius:50%; animation:spin .7s linear infinite; vertical-align:middle; }
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
 </head>
 <body class="min-h-screen">
 
-  <header class="sticky top-0 z-40 bg-[#0b0f19]/95 backdrop-blur-md border-b border-slate-800/80">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 grid place-items-center shadow-lg shadow-emerald-900/40 shrink-0">
-          <i data-lucide="shield-check" class="w-5 h-5 text-white"></i>
-        </div>
-        <div class="min-w-0">
-          <p class="text-sm sm:text-base font-bold text-white leading-none truncate">EMB-Support</p>
-          <p class="text-[10px] text-emerald-400 font-semibold tracking-wider uppercase mt-0.5">Dashboard</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="notifBtn" class="relative p-2 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-emerald-400 transition" title="নোটিফিকেশন">
-          <i data-lucide="bell" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-          <span class="absolute top-1 right-1 w-2 h-2 bg-rose-500 rounded-full"></span>
-        </button>
-        <button id="signOutBtn" class="px-2.5 sm:px-3 py-2 rounded-lg text-[11px] sm:text-xs font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/60 transition flex items-center gap-1.5">
-          <i data-lucide="log-out" class="w-3.5 h-3.5 text-red-400"></i>
-          <span class="hidden sm:inline">সাইন আউট</span>
-        </button>
-      </div>
+  <!-- ═══════════ INITIAL AUTH LOADING OVERLAY ═══════════ -->
+  <div id="authLoading" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0b0f19]">
+    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 grid place-items-center shadow-lg shadow-emerald-900/40 mb-4">
+      <i data-lucide="shield-check" class="w-7 h-7 text-white"></i>
     </div>
-  </header>
-
-  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-8 flex gap-5">
-
-    <aside class="hidden lg:block w-56 shrink-0">
-      <nav class="glass-card rounded-2xl p-3 sticky top-24 space-y-1">
-        <button data-tab="profile" class="tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
-          <i data-lucide="user" class="w-4 h-4"></i> প্রোফাইল
-        </button>
-        <button data-tab="orders" class="tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
-          <i data-lucide="package" class="w-4 h-4"></i> আমার অর্ডার
-        </button>
-        <button data-tab="settings" class="tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
-          <i data-lucide="settings" class="w-4 h-4"></i> সেটিংস
-        </button>
-        <div class="border-t border-slate-800 my-2"></div>
-        <button data-tab="support" class="tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
-          <i data-lucide="headphones" class="w-4 h-4"></i> সাপোর্ট
-        </button>
-      </nav>
-    </aside>
-
-    <main class="flex-1 min-w-0">
-
-      <div class="lg:hidden flex gap-2 mb-4 overflow-x-auto pb-1">
-        <button data-tab="profile" class="tab-btn-mobile shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">প্রোফাইল</button>
-        <button data-tab="orders" class="tab-btn-mobile shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">অর্ডার</button>
-        <button data-tab="settings" class="tab-btn-mobile shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">সেটিংস</button>
-        <button data-tab="support" class="tab-btn-mobile shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">সাপোর্ট</button>
-      </div>
-
-      <!-- PROFILE TAB -->
-      <section id="tab-profile" class="tab-panel space-y-4">
-        <div class="glass-card rounded-2xl p-5 sm:p-6 glow-accent">
-          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 grid place-items-center text-2xl sm:text-3xl font-extrabold text-white shrink-0">
-              <span id="avatarInitial">U</span>
-            </div>
-            <div class="min-w-0 flex-1">
-              <h2 id="profileName" class="text-lg sm:text-xl font-bold text-white truncate">লোড হচ্ছে...</h2>
-              <p id="profileEmail" class="text-xs sm:text-sm text-slate-400 truncate">—</p>
-              <div class="flex flex-wrap items-center gap-2 mt-2">
-                <span id="verifyBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] sm:text-xs font-bold">ভেরিফাইড মেম্বার</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 text-[10px] sm:text-xs font-medium">Client</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-5">
-            <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-3">
-              <p class="text-[10px] text-slate-500 font-semibold uppercase">মোবাইল</p>
-              <p id="profilePhone" class="text-xs sm:text-sm font-bold text-white mt-1 truncate">—</p>
-            </div>
-            <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-3">
-              <p class="text-[10px] text-slate-500 font-semibold uppercase">মেম্বারশিপ ফি</p>
-              <p id="profileFee" class="text-xs sm:text-sm font-bold text-emerald-400 mt-1">৳৯৩০</p>
-            </div>
-            <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-3 col-span-2 sm:col-span-1">
-              <p class="text-[10px] text-slate-500 font-semibold uppercase">TrxID</p>
-              <p id="profileTrx" class="text-xs sm:text-sm font-bold text-white mt-1 truncate font-mono">—</p>
-            </div>
-          </div>
-
-          <button data-action="edit-profile" class="mt-4 w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm border border-slate-700 transition flex items-center justify-center gap-2">
-            <i data-lucide="pencil" class="w-4 h-4 text-emerald-400"></i> প্রোফাইল এডিট করুন
-          </button>
-        </div>
-
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div class="glass-card rounded-2xl p-4">
-            <div class="flex items-center gap-2 text-slate-400 text-[11px] font-semibold"><i data-lucide="package" class="w-3.5 h-3.5 text-emerald-400"></i> মোট অর্ডার</div>
-            <p class="mt-2 text-2xl font-extrabold text-white">৩</p>
-          </div>
-          <div class="glass-card rounded-2xl p-4">
-            <div class="flex items-center gap-2 text-slate-400 text-[11px] font-semibold"><i data-lucide="clock" class="w-3.5 h-3.5 text-amber-400"></i> পেন্ডিং</div>
-            <p class="mt-2 text-2xl font-extrabold text-amber-400">১</p>
-          </div>
-          <div class="glass-card rounded-2xl p-4">
-            <div class="flex items-center gap-2 text-slate-400 text-[11px] font-semibold"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i> সম্পন্ন</div>
-            <p class="mt-2 text-2xl font-extrabold text-emerald-400">২</p>
-          </div>
-          <div class="glass-card rounded-2xl p-4">
-            <div class="flex items-center gap-2 text-slate-400 text-[11px] font-semibold"><i data-lucide="wallet" class="w-3.5 h-3.5 text-slate-400"></i> মোট খরচ</div>
-            <p class="mt-2 text-2xl font-extrabold text-white">৳১,৩৯০</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ORDERS TAB -->
-      <section id="tab-orders" class="tab-panel hidden space-y-4">
-        <div class="glass-card rounded-2xl p-4 sm:p-5">
-          <div class="flex items-center justify-between gap-3 mb-4">
-            <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
-              <i data-lucide="package" class="w-4 h-4 text-emerald-400"></i> আমার অর্ডার
-            </h3>
-            <button data-action="new-order" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] sm:text-xs transition flex items-center gap-1.5">
-              <i data-lucide="plus" class="w-3.5 h-3.5"></i> নতুন অর্ডার
-            </button>
-          </div>
-
-          <div class="space-y-3">
-            <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center gap-3">
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="font-mono text-xs font-bold text-emerald-400">#ORD-2026-001</span>
-                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">সম্পন্ন</span>
-                </div>
-                <p class="text-xs text-slate-400 mt-1">মিউটেশন আবেদন • ২ জন গ্রহীতা</p>
-                <p class="text-[11px] text-slate-500 mt-0.5">১৮ ডিসেম্বর, ২০২৬</p>
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <span class="text-sm font-bold text-white">৳৯৩০</span>
-                <button data-action="view-order" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition">বিস্তারিত</button>
-              </div>
-            </div>
-
-            <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center gap-3">
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="font-mono text-xs font-bold text-emerald-400">#ORD-2026-002</span>
-                  <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px] font-bold">পেন্ডিং</span>
-                </div>
-                <p class="text-xs text-slate-400 mt-1">মিউটেশন আবেদন • ১ জন গ্রহীতা</p>
-                <p class="text-[11px] text-slate-500 mt-0.5">১৯ ডিসেম্বর, ২০২৬</p>
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <span class="text-sm font-bold text-white">৳৫০০</span>
-                <button data-action="view-order" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition">বিস্তারিত</button>
-              </div>
-            </div>
-
-            <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center gap-3">
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="font-mono text-xs font-bold text-emerald-400">#ORD-2026-003</span>
-                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">সম্পন্ন</span>
-                </div>
-                <p class="text-xs text-slate-400 mt-1">মিউটেশন আবেদন • ৩ জন গ্রহীতা</p>
-                <p class="text-[11px] text-slate-500 mt-0.5">২০ ডিসেম্বর, ২০২৬</p>
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <span class="text-sm font-bold text-white">৳১,২০০</span>
-                <button data-action="view-order" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition">বিস্তারিত</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SETTINGS TAB -->
-      <section id="tab-settings" class="tab-panel hidden space-y-4">
-        <div class="glass-card rounded-2xl p-5 sm:p-6">
-          <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2 mb-4">
-            <i data-lucide="settings" class="w-4 h-4 text-emerald-400"></i> সেটিংস
-          </h3>
-          <div class="space-y-3">
-            <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-3">
-              <div>
-                <p class="text-xs sm:text-sm font-bold text-white">নোটিফিকেশন</p>
-                <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">অর্ডার আপডেট ও নোটিশ</p>
-              </div>
-              <button data-action="toggle-notification" class="relative w-11 h-6 rounded-full bg-emerald-600 transition">
-                <span class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white transition-transform translate-x-5"></span>
-              </button>
-            </div>
-            <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-3">
-              <div>
-                <p class="text-xs sm:text-sm font-bold text-white">ইমেইল আপডেট</p>
-                <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">অর্ডার সম্পন্ন হলে ইমেইল</p>
-              </div>
-              <button data-action="toggle-email" class="relative w-11 h-6 rounded-full bg-emerald-600 transition">
-                <span class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white transition-transform translate-x-5"></span>
-              </button>
-            </div>
-            <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-3">
-              <div>
-                <p class="text-xs sm:text-sm font-bold text-white">পাসওয়ার্ড পরিবর্তন</p>
-                <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">লগইন পাসওয়ার্ড আপডেট</p>
-              </div>
-              <button data-action="change-password" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition">পরিবর্তন</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SUPPORT TAB -->
-      <section id="tab-support" class="tab-panel hidden space-y-4">
-        <div class="glass-card rounded-2xl p-5 sm:p-6">
-          <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2 mb-4">
-            <i data-lucide="headphones" class="w-4 h-4 text-emerald-400"></i> সাপোর্ট
-          </h3>
-          <div class="space-y-3">
-            <a href="support-chat.html" class="flex items-center justify-between gap-3 rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-3 hover:border-emerald-500/40 transition">
-              <div class="flex items-center gap-2.5">
-                <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
-                <span class="text-xs sm:text-sm font-semibold text-white">লাইভ সাপোর্ট চ্যাট</span>
-              </div>
-              <i data-lucide="arrow-right" class="w-4 h-4 text-slate-500"></i>
-            </a>
-            <a href="group-chat.html" class="flex items-center justify-between gap-3 rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-3 hover:border-emerald-500/40 transition">
-              <div class="flex items-center gap-2.5">
-                <i data-lucide="users" class="w-4 h-4 text-emerald-400"></i>
-                <span class="text-xs sm:text-sm font-semibold text-white">গ্রুপ চ্যাট</span>
-              </div>
-              <i data-lucide="arrow-right" class="w-4 h-4 text-slate-500"></i>
-            </a>
-            <button data-action="call-support" class="w-full flex items-center justify-between gap-3 rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-3 hover:border-emerald-500/40 transition">
-              <div class="flex items-center gap-2.5">
-                <i data-lucide="phone" class="w-4 h-4 text-emerald-400"></i>
-                <span class="text-xs sm:text-sm font-semibold text-white">কল করুন</span>
-              </div>
-              <i data-lucide="arrow-right" class="w-4 h-4 text-slate-500"></i>
-            </button>
-          </div>
-        </div>
-      </section>
-    </main>
+    <div class="spinner mb-3"></div>
+    <p class="text-xs sm:text-sm text-slate-400">আপনার সেশন যাচাই করা হচ্ছে...</p>
   </div>
 
-  <!-- NOTICE MODAL -->
+  <!-- ═══════════ APP WRAPPER ═══════════ -->
+  <div id="appWrapper" class="hidden">
+
+    <header class="sticky top-0 z-40 bg-[#0b0f19]/95 backdrop-blur-md border-b border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 grid place-items-center shadow-lg shadow-emerald-900/40 shrink-0">
+            <i data-lucide="shield-check" class="w-5 h-5 text-white"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="text-sm sm:text-base font-bold text-white leading-none truncate">EMB-Support</p>
+            <p class="text-[10px] text-emerald-400 font-semibold tracking-wider uppercase mt-0.5">Dashboard</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="notifBtn" class="relative p-2 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-emerald-400 transition" title="নোটিফিকেশন">
+            <i data-lucide="bell" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+            <span class="absolute top-1 right-1 w-2 h-2 bg-rose-500 rounded-full"></span>
+          </button>
+          <button id="signOutBtn" class="px-2.5 sm:px-3 py-2 rounded-lg text-[11px] sm:text-xs font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/60 transition flex items-center gap-1.5">
+            <i data-lucide="log-out" class="w-3.5 h-3.5 text-red-400"></i>
+            <span class="hidden sm:inline">সাইন আউট</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-8 flex gap-5">
+
+      <aside class="hidden lg:block w-56 shrink-0">
+        <nav class="glass-card rounded-2xl p-3 sticky top-24 space-y-1">
+          <button data-tab="profile" class="tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
+            <i data-lucide="user" class="w-4 h-4"></i> প্রোফাইল
+          </button>
+          <button data-tab="orders" class="tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
+            <i data-lucide="package" class="w-4 h-4"></i> আমার অর্ডার
+          </button>
+          <button data-tab="settings" class="tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
+            <i data-lucide="settings" class="w-4 h-4"></i> সেটিংস
+          </button>
+          <div class="border-t border-slate-800 my-2"></div>
+          <button data-tab="support" class="tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
+            <i data-lucide="headphones" class="w-4 h-4"></i> সাপোর্ট
+          </button>
+        </nav>
+      </aside>
+
+      <main class="flex-1 min-w-0">
+
+        <div class="lg:hidden flex gap-2 mb-4 overflow-x-auto pb-1">
+          <button data-tab="profile" class="tab-btn-mobile shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">প্রোফাইল</button>
+          <button data-tab="orders" class="tab-btn-mobile shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">অর্ডার</button>
+          <button data-tab="settings" class="tab-btn-mobile shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">সেটিংস</button>
+          <button data-tab="support" class="tab-btn-mobile shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">সাপোর্ট</button>
+        </div>
+
+        <!-- ═══════ PROFILE TAB ═══════ -->
+        <section id="tab-profile" class="tab-panel space-y-4">
+          <div class="glass-card rounded-2xl p-5 sm:p-6 glow-accent">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 grid place-items-center text-2xl sm:text-3xl font-extrabold text-white shrink-0">
+                <span id="avatarInitial">U</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h2 id="profileName" class="text-lg sm:text-xl font-bold text-white truncate">লোড হচ্ছে...</h2>
+                <p id="profileEmail" class="text-xs sm:text-sm text-slate-400 truncate">—</p>
+                <div class="flex flex-wrap items-center gap-2 mt-2">
+                  <span id="verifyBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] sm:text-xs font-bold">ভেরিফাইড মেম্বার</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 text-[10px] sm:text-xs font-medium">Client</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-5">
+              <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-3">
+                <p class="text-[10px] text-slate-500 font-semibold uppercase">মোবাইল</p>
+                <p id="profilePhone" class="text-xs sm:text-sm font-bold text-white mt-1 truncate">—</p>
+              </div>
+              <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-3">
+                <p class="text-[10px] text-slate-500 font-semibold uppercase">মেম্বারশিপ ফি</p>
+                <p id="profileFee" class="text-xs sm:text-sm font-bold text-emerald-400 mt-1">৳৯৩০</p>
+              </div>
+              <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-3 col-span-2 sm:col-span-1">
+                <p class="text-[10px] text-slate-500 font-semibold uppercase">TrxID</p>
+                <p id="profileTrx" class="text-xs sm:text-sm font-bold text-white mt-1 truncate font-mono">—</p>
+              </div>
+            </div>
+
+            <button data-action="edit-profile" class="mt-4 w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm border border-slate-700 transition flex items-center justify-center gap-2">
+              <i data-lucide="pencil" class="w-4 h-4 text-emerald-400"></i> প্রোফাইল এডিট করুন
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="glass-card rounded-2xl p-4">
+              <div class="flex items-center gap-2 text-slate-400 text-[11px] font-semibold"><i data-lucide="package" class="w-3.5 h-3.5 text-emerald-400"></i> মোট অর্ডার</div>
+              <p class="mt-2 text-2xl font-extrabold text-white">৩</p>
+            </div>
+            <div class="glass-card rounded-2xl p-4">
+              <div class="flex items-center gap-2 text-slate-400 text-[11px] font-semibold"><i data-lucide="clock" class="w-3.5 h-3.5 text-amber-400"></i> পেন্ডিং</div>
+              <p class="mt-2 text-2xl font-extrabold text-amber-400">১</p>
+            </div>
+            <div class="glass-card rounded-2xl p-4">
+              <div class="flex items-center gap-2 text-slate-400 text-[11px] font-semibold"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i> সম্পন্ন</div>
+              <p class="mt-2 text-2xl font-extrabold text-emerald-400">২</p>
+            </div>
+            <div class="glass-card rounded-2xl p-4">
+              <div class="flex items-center gap-2 text-slate-400 text-[11px] font-semibold"><i data-lucide="wallet" class="w-3.5 h-3.5 text-slate-400"></i> মোট খরচ</div>
+              <p class="mt-2 text-2xl font-extrabold text-white">৳১,৩৯০</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════ ORDERS TAB ═══════ -->
+        <section id="tab-orders" class="tab-panel hidden space-y-4">
+          <div class="glass-card rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                <i data-lucide="package" class="w-4 h-4 text-emerald-400"></i> আমার অর্ডার
+              </h3>
+              <button data-action="new-order" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] sm:text-xs transition flex items-center gap-1.5">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> নতুন অর্ডার
+              </button>
+            </div>
+
+            <div class="space-y-3">
+              <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-mono text-xs font-bold text-emerald-400">#ORD-2026-001</span>
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">সম্পন্ন</span>
+                  </div>
+                  <p class="text-xs text-slate-400 mt-1">মিউটেশন আবেদন • ২ জন গ্রহীতা</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">১৮ ডিসেম্বর, ২০২৬</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-white">৳৯৩০</span>
+                  <button data-action="view-order" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition">বিস্তারিত</button>
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-mono text-xs font-bold text-emerald-400">#ORD-2026-002</span>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px] font-bold">পেন্ডিং</span>
+                  </div>
+                  <p class="text-xs text-slate-400 mt-1">মিউটেশন আবেদন • ১ জন গ্রহীতা</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">১৯ ডিসেম্বর, ২০২৬</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-white">৳৫০০</span>
+                  <button data-action="view-order" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition">বিস্তারিত</button>
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-mono text-xs font-bold text-emerald-400">#ORD-2026-003</span>
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">সম্পন্ন</span>
+                  </div>
+                  <p class="text-xs text-slate-400 mt-1">মিউটেশন আবেদন • ৩ জন গ্রহীতা</p>
+                  <p class="text-[11px] text-slate-500 mt-0.5">২০ ডিসেম্বর, ২০২৬</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-sm font-bold text-white">৳১,২০০</span>
+                  <button data-action="view-order" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition">বিস্তারিত</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════ SETTINGS TAB ═══════ -->
+        <section id="tab-settings" class="tab-panel hidden space-y-4">
+          <div class="glass-card rounded-2xl p-5 sm:p-6">
+            <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2 mb-4">
+              <i data-lucide="settings" class="w-4 h-4 text-emerald-400"></i> সেটিংস
+            </h3>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-3">
+                <div>
+                  <p class="text-xs sm:text-sm font-bold text-white">নোটিফিকেশন</p>
+                  <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">অর্ডার আপডেট ও নোটিশ</p>
+                </div>
+                <button data-action="toggle-notification" class="relative w-11 h-6 rounded-full bg-emerald-600 transition">
+                  <span class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white transition-transform translate-x-5"></span>
+                </button>
+              </div>
+              <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-3">
+                <div>
+                  <p class="text-xs sm:text-sm font-bold text-white">ইমেইল আপডেট</p>
+                  <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">অর্ডার সম্পন্ন হলে ইমেইল</p>
+                </div>
+                <button data-action="toggle-email" class="relative w-11 h-6 rounded-full bg-emerald-600 transition">
+                  <span class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white transition-transform translate-x-5"></span>
+                </button>
+              </div>
+              <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-3">
+                <div>
+                  <p class="text-xs sm:text-sm font-bold text-white">পাসওয়ার্ড পরিবর্তন</p>
+                  <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">লগইন পাসওয়ার্ড আপডেট</p>
+                </div>
+                <button data-action="change-password" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition">পরিবর্তন</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════ SUPPORT TAB ═══════ -->
+        <section id="tab-support" class="tab-panel hidden space-y-4">
+          <div class="glass-card rounded-2xl p-5 sm:p-6">
+            <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2 mb-4">
+              <i data-lucide="headphones" class="w-4 h-4 text-emerald-400"></i> সাপোর্ট
+            </h3>
+            <div class="space-y-3">
+              <a href="support-chat.html" class="flex items-center justify-between gap-3 rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-3 hover:border-emerald-500/40 transition">
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
+                  <span class="text-xs sm:text-sm font-semibold text-white">লাইভ সাপোর্ট চ্যাট</span>
+                </div>
+                <i data-lucide="arrow-right" class="w-4 h-4 text-slate-500"></i>
+              </a>
+              <a href="group-chat.html" class="flex items-center justify-between gap-3 rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-3 hover:border-emerald-500/40 transition">
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="users" class="w-4 h-4 text-emerald-400"></i>
+                  <span class="text-xs sm:text-sm font-semibold text-white">গ্রুপ চ্যাট</span>
+                </div>
+                <i data-lucide="arrow-right" class="w-4 h-4 text-slate-500"></i>
+              </a>
+              <button data-action="call-support" class="w-full flex items-center justify-between gap-3 rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-3 hover:border-emerald-500/40 transition">
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="phone" class="w-4 h-4 text-emerald-400"></i>
+                  <span class="text-xs sm:text-sm font-semibold text-white">কল করুন</span>
+                </div>
+                <i data-lucide="arrow-right" class="w-4 h-4 text-slate-500"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ═══════════ NOTICE MODAL ═══════════ -->
   <div id="noticeModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
     <div class="w-full max-w-sm rounded-2xl bg-[#111827] border border-slate-800 shadow-2xl fade-in">
       <div class="p-5 sm:p-6 text-center">
@@ -280,6 +294,7 @@
     </div>
   </div>
 
+  <!-- ═══════════ SCRIPTS ═══════════ -->
   <script type="module">
     import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -300,40 +315,91 @@
 
     const $ = (id) => document.getElementById(id);
 
-    // ═══════════ AUTH GUARD + PROFILE LOAD ═══════════
-    onAuthStateChanged(auth, async (user) => {
-      if (!user) {
-        location.replace('auth.html');
-        return;
-      }
+    const authLoading = $('authLoading');
+    const appWrapper = $('appWrapper');
 
-      // ✅ Auth থেকে সাথে সাথে দেখাই
+    let redirected = false;
+    let redirectTimer = null;
+    let isSigningOut = false;
+
+    function showApp() {
+      authLoading.classList.add('hidden');
+      appWrapper.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function goToLogin() {
+      if (redirected) return;
+      redirected = true;
+      clearTimeout(redirectTimer);
+      location.replace('auth.html');
+    }
+
+    function scheduleRedirectToLogin() {
+      if (redirectTimer || redirected || isSigningOut) return;
+      // Firebase প্রথমে null দিতে পারে — IndexedDB থেকে সেশন আসার জন্য অপেক্ষা
+      redirectTimer = setTimeout(() => {
+        if (!auth.currentUser && !isSigningOut) {
+          goToLogin();
+        }
+      }, 2500);
+    }
+
+    function renderAuthUser(user) {
       const email = user.email || '—';
       const displayName = user.displayName || 'ব্যবহারকারী';
 
       $('profileEmail').textContent = email;
       $('profileName').textContent = displayName;
       $('avatarInitial').textContent = (displayName || email || 'U')[0].toUpperCase();
+    }
 
-      // ✅ Firestore প্রোফাইল লোড (ব্যর্থ হলেও ড্যাশবোর্ড কাজ করবে)
+    async function loadFirestoreProfile(user) {
       try {
-        await user.getIdToken(true); // টোকেন ফোর্স রিফ্রেশ
         const accSnap = await getDoc(doc(db, 'accounts', user.uid));
         if (accSnap.exists()) {
           const data = accSnap.data();
-          $('profileName').textContent = data.name || displayName;
+          $('profileName').textContent = data.name || user.displayName || 'ব্যবহারকারী';
           $('profilePhone').textContent = data.phone || '—';
           $('profileFee').textContent = '৳' + (data.fee || 930).toLocaleString('bn-BD');
           $('profileTrx').textContent = data.trxId || '—';
 
+          const badge = $('verifyBadge');
           if (data.verifyStatus !== 'verified') {
-            $('verifyBadge').textContent = 'পেন্ডিং';
-            $('verifyBadge').className = 'px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px] sm:text-xs font-bold';
+            badge.textContent = 'পেন্ডিং';
+            badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px] sm:text-xs font-bold';
           }
         }
       } catch (e) {
         console.warn('Firestore profile load failed (using Auth info only):', e);
-        // ব্যর্থ হলেও ড্যাশবোর্ড কাজ করবে
+      }
+    }
+
+    function handleUser(user) {
+      clearTimeout(redirectTimer);
+      redirectTimer = null;
+      renderAuthUser(user);
+      showApp();
+      loadFirestoreProfile(user);
+    }
+
+    // ১. Auth ইনিশিয়ালাইজেশন শেষ হওয়ার জন্য অপেক্ষা
+    auth.authStateReady().then(() => {
+      if (auth.currentUser) {
+        handleUser(auth.currentUser);
+      } else {
+        scheduleRedirectToLogin();
+      }
+    }).catch(() => {
+      scheduleRedirectToLogin();
+    });
+
+    // ২. রিয়েল-টাইম লিসেনার — null এলে সাথে সাথে রিডাইরেক্ট নয়
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        handleUser(user);
+      } else if (!isSigningOut) {
+        scheduleRedirectToLogin();
       }
     });
 
@@ -371,11 +437,11 @@
       noticeModal.classList.remove('flex');
       document.body.style.overflow = '';
     }
+
     $('noticeModalClose').addEventListener('click', closeNotice);
     noticeModal.addEventListener('click', (e) => { if (e.target.id === 'noticeModal') closeNotice(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNotice(); });
 
-    // সব অ্যাকশন বাটনে একই মোডাল
     document.querySelectorAll('[data-action]').forEach(btn => {
       btn.addEventListener('click', (e) => { e.preventDefault(); showNotice(); });
     });
@@ -383,7 +449,13 @@
 
     // ═══════════ SIGN OUT ═══════════
     $('signOutBtn').addEventListener('click', async () => {
-      await signOut(auth).catch(() => {});
+      isSigningOut = true;
+      clearTimeout(redirectTimer);
+      try {
+        await signOut(auth);
+      } catch (e) {
+        console.warn(e);
+      }
       location.replace('auth.html');
     });
 
