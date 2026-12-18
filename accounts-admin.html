@@ -21,8 +21,8 @@
 <body class="min-h-screen">
 
   <!-- ═══════════ ADMIN AUTH GATE ═══════════ -->
-  <div id="authGate" class="fixed inset-0 z-[70] flex items-center justify-center bg-[#0b0f19] p-4">
-    <div class="w-full max-w-sm">
+  <div id="authGate" class="fixed inset-0 z-[70] flex items-center justify-center bg-[#0b0f19] p-4 overflow-y-auto">
+    <div class="w-full max-w-sm py-6">
       <div class="text-center mb-5">
         <div class="inline-flex items-center gap-2.5">
           <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 grid place-items-center shadow-lg shadow-emerald-900/40">
@@ -40,7 +40,26 @@
           <i data-lucide="lock" class="w-4 h-4 text-emerald-400"></i>
           অ্যাডমিন লগইন
         </h2>
-        <p class="text-[11px] sm:text-xs text-slate-400 mt-1 mb-4">শুধুমাত্র অনুমোদিত অ্যাডমিন ইমেইল দিয়ে প্রবেশ করা যাবে।</p>
+        <p class="text-[11px] sm:text-xs text-slate-400 mt-1 mb-4">Google অথবা Email/Password — যেকোনো একটি দিয়ে প্রবেশ করুন।</p>
+
+        <!-- Google Sign-In -->
+        <button type="button" id="googleLoginBtn"
+          class="w-full py-3 mb-4 rounded-xl bg-white hover:bg-slate-100 text-slate-800 font-bold text-sm shadow-lg transition flex items-center justify-center gap-2.5 disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.99]">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303C33.654 32.657 29.208 36 24 36c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
+            <path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
+            <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
+            <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
+          </svg>
+          <span id="googleLoginBtnText">Google দিয়ে সাইন ইন করুন</span>
+        </button>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-3 mb-4">
+          <div class="h-px flex-1 bg-slate-800"></div>
+          <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">অথবা ইমেইল দিয়ে</span>
+          <div class="h-px flex-1 bg-slate-800"></div>
+        </div>
 
         <form id="adminLoginForm" class="space-y-3.5">
           <div>
@@ -68,7 +87,7 @@
 
         <p class="text-[10px] text-slate-500 mt-4 text-center leading-relaxed">
           এই পেজে শুধু <strong class="text-slate-300 font-mono">nopqrshov337@gmail.com</strong> প্রবেশ করতে পারবে।<br>
-          অন্য কোনো অ্যাকাউন্ট দিয়ে লগইন করলে স্বয়ংক্রিয়ভাবে সাইন আউট হয়ে যাবে।
+          অন্য কোনো Google/Email অ্যাকাউন্ট দিয়ে লগইন করলে স্বয়ংক্রিয়ভাবে সাইন আউট হয়ে যাবে।
         </p>
       </div>
 
@@ -81,7 +100,7 @@
   </div>
 
   <!-- ═══════════ APP ═══════════ -->
- Wrap" class="hidden min-h-screen flex flex-col">
+  <div id="appWrap" class="hidden min-h-screen flex flex-col">
 
     <header class="sticky top-0 z-40 bg-[#0b0f19]/95 backdrop-blur-md border-b border-slate-800/80">
       <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
@@ -282,7 +301,7 @@
           <button type="button" id="accSendResetBtn"
             class="w-full px-3 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 font-bold text-xs transition flex items-center justify-center gap-2">
             <i data-lucide="mail" class="w-4 h-4"></i>
-            পাসওয়ার্ড রিসেট ইমেইল পাঠান (${'${email}'})
+            <span id="accResetEmailBtnText">পাসওয়ার্ড রিসেট ইমেইল পাঠান</span>
           </button>
         </div>
 
@@ -306,11 +325,11 @@
     import {
       getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword,
       signOut, onAuthStateChanged, updateProfile, updatePassword, deleteUser,
-      sendPasswordResetEmail
+      sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getFirestore, collection, doc, setDoc, updateDoc, deleteDoc,
-      onSnapshot, query, where, getDocs, getDoc, serverTimestamp
+      onSnapshot, query, where, getDocs, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     // ═══════════ CONFIG ═══════════
@@ -322,15 +341,19 @@
       messagingSenderId: "200454817186",
       appId: "1:200454817186:web:b28e3cbe6f72a1f4cfdefb"
     };
-    const ADMIN_EMAIL = 'nopqrshov337@gmail.com'';
+    const ADMIN_EMAIL = 'nopqrshov337@gmail.com';
 
     // ═══════════ FIREBASE INIT ═══════════
-    const app = getApps().length ? get ?Apps()[0] : initializeApp(firebaseConfig);
+    const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
-    // সেকেন ts্ডারি অ্যাপ: নতুন ইউজার তৈরি/পাসওয়ার্ড বদলালেও অ্য.toাডমিন সেশন লগআউট হবে না
+
+    // সেকেন্ডারি অ্যাপ: নতুন ইউজার তৈরি/পাসওয়ার্ড বদলালেও অ্যাডমিন সেশন লগআউট হবে না
     const creatorApp = getApps().find(a => a.name === 'AccountCreator') || initializeApp(firebaseConfig, 'AccountCreator');
     const creatorAuth = getAuth(creatorApp);
+
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
 
     // ═══════════ HELPERS ═══════════
     const $ = (id) => document.getElementById(id);
@@ -339,7 +362,7 @@
 
     function fmtDate(ts) {
       try {
-        const d = ts && typeof ts.toDate === 'functionDate() : (ts ? new Date(ts) : null);
+        const d = ts && typeof ts.toDate === 'function' ? ts.toDate() : (ts ? new Date(ts) : null);
         if (!d || isNaN(d)) return '—';
         return d.toLocaleDateString('bn-BD', { day: '2-digit', month: 'short', year: 'numeric' });
       } catch { return '—'; }
@@ -384,6 +407,7 @@
     let accountsUnsub = null;
     let requestsUnsub = null;
     const revealedPw = new Set();
+    let resetEmailTarget = null;
 
     // ═══════════ GATE / APP ═══════════
     function showGate() {
@@ -418,7 +442,36 @@
       }
     });
 
-    // ═══════════ LOGIN ═══════════
+    // ═══════════ GOOGLE LOGIN ═══════════
+    $('googleLoginBtn').addEventListener('click', async () => {
+      const btn = $('googleLoginBtn');
+      const txt = $('googleLoginBtnText');
+      const original = txt.textContent;
+      gateError('');
+      btn.disabled = true;
+      txt.innerHTML = '<span class="spinner" style="border-color: rgba(0,0,0,.15); border-top-color:#0f172a;"></span> Google লগইন হচ্ছে...';
+
+      try {
+        await signInWithPopup(auth, googleProvider);
+        // onAuthStateChanged বাকি চেক ও রিডাইরেক্ট সামলাবে
+      } catch (err) {
+        let msg = 'Google লগইন ব্যর্থ হয়েছে।';
+        if (err.code === 'auth/popup-closed-by-user') msg = 'গুগল লগইন উইন্ডো বন্ধ করা হয়েছে। আবার চেষ্টা করুন।';
+        else if (err.code === 'auth/cancelled-popup-request') msg = 'লগইন অনুরোধ বাতিল হয়েছে।';
+        else if (err.code === 'auth/popup-blocked') msg = 'ব্রাউজার পপআপ ব্লক করেছে। পপআপ অনুমতি দিয়ে আবার চেষ্টা করুন।';
+        else if (err.code === 'auth/unauthorized-domain') msg = 'এই ডোমেইন Firebase Auth-এ অনুমোদিত নয়। Firebase Console → Authentication → Settings → Authorized domains-এ emb-support.vercel.app যোগ করুন।';
+        else if (err.code === 'auth/operation-not-allowed') msg = 'Google প্রোভাইডার চালু নেই। Firebase Console → Authentication → Sign-in method → Google → Enable করুন।';
+        else if (err.code === 'auth/network-request-failed') msg = 'নেটওয়ার্ক সমস্যা। ইন্টারনেট চেক করুন।';
+        else if (err.code === 'auth/account-exists-with-different-credential') msg = 'এই ইমেইলে আগে থেকেই Email/Password অ্যাকাউন্ট আছে। আগে Email/Password দিয়ে লগইন করুন।';
+        else if (err.message) msg = err.message;
+        gateError(msg);
+      } finally {
+        btn.disabled = false;
+        txt.textContent = original;
+      }
+    });
+
+    // ═══════════ EMAIL LOGIN ═══════════
     $('adminLoginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = $('gateBtn'), txt = $('gateBtnText');
@@ -651,6 +704,7 @@
       $('accPassword').type = 'password';
       $('accSubmitBtn').disabled = false;
       $('accCurrentPwBox').classList.add('hidden');
+      resetEmailTarget = null;
 
       if (mode === 'edit') {
         $('accModalKicker').textContent = 'Edit account';
@@ -674,6 +728,7 @@
         $('accCurrentPwBox').classList.remove('hidden');
         $('accStoredPw').textContent = data.adminPassword ? data.adminPassword : 'সেট নেই';
         $('accCurrentPassword').value = data.adminPassword || '';
+        resetEmailTarget = data.email || null;
       } else {
         $('accModalKicker').textContent = 'Create account';
         $('accModalTitle').textContent = 'নতুন একাউন্ট';
@@ -706,6 +761,7 @@
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       document.body.style.overflow = '';
+      resetEmailTarget = null;
     }
 
     $('accModalClose').addEventListener('click', closeModal);
@@ -784,16 +840,21 @@
       }
     }
 
-    // Modal-এর ভেতরের রিসেট বাটন
-    let resetEmailTarget = null;
     $('accSendResetBtn')?.addEventListener('click', async () => {
       const email = resetEmailTarget || $('accEmail').value.trim().toLowerCase();
       if (!email) return;
+      const btn = $('accSendResetBtn');
+      const original = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> পাঠানো হচ্ছে...';
       try {
         await sendPasswordResetEmail(creatorAuth, email);
         toast('রিসেট ইমেইল পাঠানো হয়েছে 📧', 'success');
       } catch (err) {
         toast('ব্যর্থ: ' + (err.message || err.code), 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = original;
       }
     });
 
@@ -859,7 +920,6 @@
             cred = await createUserWithEmailAndPassword(creatorAuth, email, newPassword);
             createdUser = cred.user;
           } catch (createErr) {
-            // ইমেইল আগে থেকেই Auth-এ থাকলে → পাসওয়ার্ড মিলিয়ে লিংক করার চেষ্টা
             if (createErr.code === 'auth/email-already-in-use') {
               try {
                 const existingCred = await signInWithEmailAndPassword(creatorAuth, email, newPassword);
@@ -961,7 +1021,6 @@
 
         let pwMsg = '';
 
-        // পাসওয়ার্ড পরিবর্তন বা সিঙ্ক
         if (newPassword || (currentPasswordInput && currentPasswordInput !== (acc.adminPassword || ''))) {
           if (newPassword && newPassword.length < 6) throw new Error('নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।');
 
@@ -981,7 +1040,6 @@
               });
               pwMsg = 'নতুন পাসওয়ার্ড সেট হয়েছে ✅';
             } else {
-              // শুধু বর্তমান পাসওয়ার্ড যাচাই ও Firestore-এ সিঙ্ক
               await signOut(creatorAuth).catch(() => {});
               await updateDoc(doc(db, 'accounts', uid), {
                 adminPassword: tryCurrent,
