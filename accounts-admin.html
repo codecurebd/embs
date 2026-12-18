@@ -404,7 +404,7 @@
             <div class="grid grid-cols-2 gap-2.5">
               <div>
                 <label class="block text-[10px] font-bold text-slate-400 mb-1">অর্ডার আইডি (খালি = অটো)</label>
-                <input id="dqId" type="text" placeholder="ORD-XXXXXX" class="w-full px-3 py-2 rounded-lg bg-slate-950/90 border border-slate-700 text-xs text-white outline-none uppercase font-mono">
+                <input id="dqId" type="text" placeholder="EMB-XXXXXX" class="w-full px-3 py-2 rounded-lg bg-slate-950/90 border border-slate-700 text-xs text-white outline-none uppercase font-mono">
               </div>
               <div>
                 <label class="block text-[10px] font-bold text-slate-400 mb-1">ধরন</label>
@@ -1190,7 +1190,7 @@
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
       let id;
       do {
-        id = 'ORD-';
+        id = 'EMB-';
         for (let i = 0; i < 6; i++) id += chars[Math.floor(Math.random() * chars.length)];
       } while (existingSet.has(id));
       return id;
