@@ -1,160 +1,254 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EMB-Support | Private Access Portal</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        body {
-            font-family: 'Hind Siliguri', 'Inter', sans-serif;
-            background: #090d16;
-            color: #e2e8f0;
-        }
-        .portal-banner {
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(19, 36, 56, 0.92) 100%);
-            border: 1px solid rgba(56, 189, 248, 0.22);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMB-Support | Private Access Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0e1a;
+      --surface: #111827;
+      --surface-2: #1a2332;
+      --border: #1f2a3d;
+      --text: #e5e7eb;
+      --text-muted: #9ca3af;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Navbar */
+    .navbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 0; border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; background: rgba(10,14,26,.85);
+      backdrop-filter: blur(12px); z-index: 100;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+    .nav-links { display: flex; gap: 8px; align-items: center; }
+    .nav-links a, .nav-links button {
+      color: var(--text-muted); text-decoration: none; background: none;
+      border: none; font: inherit; font-size: .9rem; padding: 8px 14px;
+      border-radius: 8px; cursor: pointer; transition: .2s;
+    }
+    .nav-links a:hover, .nav-links button:hover { color: var(--text); background: var(--surface-2); }
+    .btn-primary {
+      background: var(--accent); color: #fff; font-weight: 600;
+      padding: 10px 20px; border-radius: 8px; border: none;
+      cursor: pointer; font-size: .9rem; transition: .2s;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline {
+      background: transparent; color: var(--text); border: 1px solid var(--border);
+      padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: .9rem;
+    }
+    .btn-outline:hover { border-color: var(--accent); }
+
+    /* Hero */
+    .hero { padding: 72px 0 48px; text-align: center; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; letter-spacing: -.02em; }
+    .hero p { color: var(--text-muted); max-width: 620px; margin: 16px auto 0; font-size: 1.05rem; }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
+
+    /* Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin: 48px 0; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px 24px; transition: .2s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card-icon { font-size: 1.6rem; margin-bottom: 12px; }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .card p { color: var(--text-muted); font-size: .9rem; }
+
+    /* Loading overlay */
+    .loading-screen {
+      position: fixed; inset: 0; background: var(--bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 999; transition: opacity .4s;
+    }
+    .loader {
+      width: 40px; height: 40px; border: 3px solid var(--border);
+      border-top-color: var(--accent); border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-screen p { margin-top: 16px; color: var(--text-muted); font-size: .9rem; }
+
+    .hidden { display: none !important; }
+    @media (max-width: 640px) {
+      .nav-links { gap: 4px; }
+      .nav-links a, .nav-links button { padding: 6px 10px; font-size: .82rem; }
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
-    <!-- Upload Strip -->
-    <div class="bg-sky-500/10 border-b border-sky-400/20 px-4 py-2 text-center text-xs text-sky-200 flex items-center justify-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
-        <span>নতুন ভার্সন সার্ভারে আপলোড হচ্ছে — লগইন ও চ্যাট গেটওয়ে সক্রিয়।</span>
-    </div>
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loader"></div>
+    <p>অ্যাকাউন্ট স্ট্যাটাস চেক করা হচ্ছে...</p>
+  </div>
 
-    <!-- Header -->
-    <header class="border-b border-slate-800/90 bg-[#090d16]/95 sticky top-0 z-30">
-        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-            <a href="index.html" class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-lg bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300">
-                    <i data-lucide="globe" class="w-5 h-5"></i>
-                </div>
-                <div>
-                    <div class="font-bold text-white leading-none">EMB-Support</div>
-                    <div class="text-[10px] text-sky-300 uppercase tracking-wider mt-0.5">Entry Portal</div>
-                </div>
-            </a>
-
-            <nav class="flex items-center gap-2">
-                <a href="group-chat.html" class="px-3 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200">গ্রুপ চ্যাট</a>
-                <a href="support-chat.html" class="px-3 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200">সাপোর্ট চ্যাট</a>
-                <div id="guestNav" class="flex items-center gap-2">
-                    <a href="auth.html?mode=login" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-400/40 text-sky-200 hover:bg-sky-500/10">Sign In</a>
-                    <a href="auth.html?mode=signup" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950">Sign Up</a>
-                </div>
-                <div id="memberNav" class="hidden items-center gap-2">
-                    <a href="dashboard.html" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950">Dashboard</a>
-                    <a id="adminNav" href="nopqrshov.html" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30">Admin</a>
-                </div>
-            </nav>
+  <!-- Navbar -->
+  <header class="container">
+    <nav class="navbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        EMB-Support
+      </div>
+      <div class="nav-links" id="navLinks">
+        <!-- Guest view -->
+        <div id="guestNav">
+          <a href="#features">সার্ভিস</a>
+          <a href="/chat.html">গ্রুপ চ্যাট</a>
+          <a href="/support.html">সাপোর্ট চ্যাট</a>
+          <button onclick="location.href='auth.html'">Sign In</button>
+          <button class="btn-primary" onclick="location.href='auth.html#signup'">Sign Up</button>
         </div>
-    </header>
+        <!-- Member view -->
+        <div id="memberNav" class="hidden">
+          <a href="dashboard.html">ড্যাশবোর্ড</a>
+          <a href="/chat.html">গ্রুপ চ্যাট</a>
+          <a href="/support.html">সাপোর্ট চ্যাট</a>
+          <button onclick="signOut()">Sign Out</button>
+        </div>
+      </div>
+    </nav>
+  </header>
 
-    <!-- Main -->
-    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-12 space-y-8">
-        <section class="portal-banner rounded-3xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-7 space-y-4">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 text-xs font-semibold border border-sky-400/25">
-                    <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i>
-                    Server Build Deployment in Progress
-                </span>
-                <h1 class="text-3xl sm:text-5xl font-bold text-white leading-tight">
-                    EMB-Support প্রাইভেট অ্যাক্সেস গেটওয়ে
-                </h1>
-                <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                    সার্ভারে নতুন ভার্সন আপলোড চলছে। সাইন আউট না করা পর্যন্ত আপনার সেশন ব্রাউজারে সংরক্ষিত থাকবে; লগইন থাকলে সরাসরি ড্যাশবোর্ডে যেতে পারবেন।
-                </p>
+  <!-- Hero -->
+  <main class="container">
+    <section class="hero">
+      <h1 id="heroTitle">প্রাইভেট অ্যাক্সেস প্ল্যাটফর্ম</h1>
+      <p id="heroSubtitle">
+        নিরাপদ, ভেরিফাইড মেম্বারশিপ-ভিত্তিক সার্ভিস। অ্যাকাউন্ট অ্যাক্টিভেশন ফি মাত্র ১,০০০ টাকা।
+      </p>
+      <div class="hero-actions" id="heroActions">
+        <!-- Guest actions -->
+        <button class="btn-primary" onclick="location.href='auth.html#signup'">একাউন্ট খুলুন</button>
+        <button class="btn-outline" onclick="location.href='auth.html'">সাইন ইন করুন</button>
+      </div>
+    </section>
 
-                <div id="guestCtas" class="flex flex-wrap gap-3 pt-2">
-                    <a href="auth.html?mode=login" class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm">Sign In</a>
-                    <a href="auth.html?mode=signup" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm border border-slate-700">Sign Up / আবেদন</a>
-                </div>
+    <!-- Features (Member only) -->
+    <section id="features" class="grid hidden">
+      <div class="card">
+        <div class="card-icon">🔐</div>
+        <h3>প্রাইভেট মেম্বারশিপ</h3>
+        <p>শুধুমাত্র অ্যাডমিন-ভেরিফাইড সদস্যরাই পূর্ণ অ্যাক্সেস পাবেন।</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>লাইভ অর্ডার ড্যাশবোর্ড</h3>
+        <p>পেন্ডিং অর্ডারের নম্বর সরাসরি ড্যাশবোর্ডে দেখুন।</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💬</div>
+        <h3>প্রাইভেট গ্রুপ চ্যাট</h3>
+        <p>পুরনো চ্যাট হিস্ট্রি অক্ষুণ্ণ রেখে শুধুমাত্র সদস্যদের জন্য।</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⏱️</div>
+        <h3>২৪/৭ অর্ডার</h3>
+        <p>সপ্তাহে ৭ দিন, ২৪ ঘণ্টাই অর্ডার সাবমিট করুন।</p>
+      </div>
+    </section>
+  </main>
 
-                <div id="memberBanner" class="hidden p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <div id="sessionEmail" class="text-sm font-bold text-white">—</div>
-                        <div id="sessionStatus" class="text-xs text-emerald-300">accounts • checking...</div>
-                    </div>
-                    <a href="dashboard.html" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold text-center">Open Dashboard</a>
-                </div>
-            </div>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-            <div class="lg:col-span-5 bg-slate-950/70 border border-slate-800 rounded-2xl p-5 space-y-4">
-                <div class="flex items-center justify-between text-xs">
-                    <span class="text-slate-300 font-semibold flex items-center gap-2">
-                        <span class="w-3.5 h-3.5 border-2 border-sky-400 border-t-transparent rounded-full animate-spin"></span>
-                        সার্ভারে আপলোড হচ্ছে
-                    </span>
-                    <span id="idxPct" class="font-mono text-sky-300 font-bold">79%</span>
-                </div>
-                <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden">
-                    <div id="idxBar" class="h-full bg-sky-400 transition-all duration-700" style="width: 79%;"></div>
-                </div>
-                <div class="grid grid-cols-2 gap-3 pt-1">
-                    <a href="group-chat.html" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-white">গ্রুপ চ্যাট →</a>
-                    <a href="support-chat.html" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-white">সাপোর্ট চ্যাট →</a>
-                </div>
-            </div>
-        </section>
-    </main>
+    // ⚠️ আপনার Firebase কনফিগ এখানে বসান
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
 
-    <script>
-        lucide.createIcons();
-        const idxStages = [79, 86, 92, 83];
-        let i = 0;
-        setInterval(() => {
-            i = (i + 1) % idxStages.length;
-            document.getElementById('idxBar').style.width = `${idxStages[i]}%`;
-            document.getElementById('idxPct').textContent = `${idxStages[i]}%`;
-        }, 2800);
-    </script>
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-    <script type="module">
-        import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getAuth, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    // UI রেফারেন্স
+    const loadingScreen = document.getElementById('loadingScreen');
+    const guestNav = document.getElementById('guestNav');
+    const memberNav = document.getElementById('memberNav');
+    const features = document.getElementById('features');
+    const heroActions = document.getElementById('heroActions');
+    const heroTitle = document.getElementById('heroTitle');
+    const heroSubtitle = document.getElementById('heroSubtitle');
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyDbNC1ZD67zcwpLHZL3WB41dE_z8WmjbK8",
-            authDomain: "emutationbirth.firebaseapp.com",
-            projectId: "emutationbirth",
-            storageBucket: "emutationbirth.firebasestorage.app",
-            messagingSenderId: "200454817186",
-            appId: "1:200454817186:web:b28e3cbe6f72a1f4cfdefb"
-        };
+    onAuthStateChanged(auth, async (user) => {
+      loadingScreen.classList.add('hidden');
 
-        const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-        setPersistence(auth, browserLocalPersistence).catch(() => {});
+      if (user) {
+        // Member Mode
+        guestNav.classList.add('hidden');
+        memberNav.classList.remove('hidden');
+        features.classList.remove('hidden');
+        heroTitle.textContent = 'স্বাগতম, ' + (user.displayName || user.email.split('@')[0]);
+        heroSubtitle.textContent = 'আপনার প্রাইভেট ড্যাশবোর্ডে প্রবেশ করুন।';
+        heroActions.innerHTML = `
+          <button class="btn-primary" onclick="location.href='dashboard.html'">ড্যাশবোর্ডে যান</button>
+        `;
 
-        onAuthStateChanged(auth, async (user) => {
-            const isLoggedIn = Boolean(user);
-            document.getElementById('guestNav').classList.toggle('hidden', isLoggedIn);
-            document.getElementById('memberNav').classList.toggle('hidden', !isLoggedIn);
-            document.getElementById('memberNav').classList.toggle('flex', isLoggedIn);
-            document.getElementById('guestCtas').classList.toggle('hidden', isLoggedIn);
-            document.getElementById('memberBanner').classList.toggle('hidden', !isLoggedIn);
-            document.getElementById('memberBanner').classList.toggle('flex', isLoggedIn);
-
-            if (!user) return;
-            document.getElementById('sessionEmail').textContent = user.email || 'Authenticated User';
-            try {
-                const snap = await getDoc(doc(db, 'accounts', user.uid));
-                const d = snap.exists() ? snap.data() : {};
-                const role = (d.role || 'client').toLowerCase();
-                const status = (d.verifyStatus || 'non-verified').toLowerCase();
-                document.getElementById('sessionStatus').textContent = `Role: ${role} • Status: ${status}`;
-                document.getElementById('adminNav').classList.toggle('hidden', role !== 'admin');
-            } catch {
-                document.getElementById('sessionStatus').textContent = 'Session active';
+        // চেক করুন অ্যাডমিন ভেরিফিকেশন স্ট্যাটাস
+        try {
+          const userDoc = await getDoc(doc(db, 'users', user.uid));
+          if (userDoc.exists()) {
+            const data = userDoc.data();
+            if (data.status !== 'approved') {
+              heroSubtitle.textContent = 'আপনার অ্যাকাউন্ট এখনো অ্যাডমিন ভেরিফিকেশনের অপেক্ষায় আছে।';
+              heroActions.innerHTML = `
+                <button class="btn-outline" disabled>ভেরিফিকেশন পেন্ডিং</button>
+              `;
             }
-        });
-    </script>
+          }
+        } catch (e) {
+          console.warn('User status check failed:', e);
+        }
+      } else {
+        // Guest Mode
+        guestNav.classList.remove('hidden');
+        memberNav.classList.add('hidden');
+        features.classList.add('hidden');
+        heroTitle.textContent = 'প্রাইভেট অ্যাক্সেস প্ল্যাটফর্ম';
+        heroSubtitle.textContent = 'নিরাপদ, ভেরিফাইড মেম্বারশিপ-ভিত্তিক সার্ভিস। অ্যাকাউন্ট অ্যাক্টিভেশন ফি মাত্র ১,০০০ টাকা।';
+        heroActions.innerHTML = `
+          <button class="btn-primary" onclick="location.href='auth.html#signup'">একাউন্ট খুলুন</button>
+          <button class="btn-outline" onclick="location.href='auth.html'">সাইন ইন করুন</button>
+        `;
+      }
+    });
+
+    // গ্লোবাল সাইন আউট
+    window.signOut = async () => {
+      await signOut(auth);
+      location.reload();
+    };
+  </script>
 </body>
 </html>
