@@ -14,23 +14,84 @@
     .fade-in { animation: fadeIn .25s ease; }
     @keyframes fadeIn { from { opacity:0; transform: translateY(4px); } to { opacity:1; transform: translateY(0); } }
     input, select { color-scheme: dark; }
-    .spinner { display:inline-block; width:18px; height:18px; border:2px solid rgba(16,185,129,.2); border-top-color:#10b981; border-radius:50%; animation:spin .7s linear infinite; vertical-align:middle; }
+    .spinner { display:inline-block; width:16px; height:16px; border:2px solid rgba(255,255,255,.3); border-top-color:#fff; border-radius:50%; animation:spin .7s linear infinite; vertical-align:middle; }
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
 </head>
 <body class="min-h-screen">
 
-  <!-- ═══════════ INITIAL AUTH LOADING OVERLAY ═══════════ -->
-  <div id="authLoading" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0b0f19]">
+  <!-- ═══════════ BOOT LOADING ═══════════ -->
+  <div id="bootLoader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0b0f19]">
     <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 grid place-items-center shadow-lg shadow-emerald-900/40 mb-4">
       <i data-lucide="shield-check" class="w-7 h-7 text-white"></i>
     </div>
     <div class="spinner mb-3"></div>
-    <p class="text-xs sm:text-sm text-slate-400">আপনার সেশন যাচাই করা হচ্ছে...</p>
+    <p class="text-xs sm:text-sm text-slate-400">লোড হচ্ছে...</p>
   </div>
 
-  <!-- ═══════════ APP WRAPPER ═══════════ -->
-  <div id="appWrapper" class="hidden">
+  <!-- ═══════════ LOGIN VIEW ═══════════ -->
+  <div id="loginView" class="hidden min-h-screen items-center justify-center p-4">
+    <div class="w-full max-w-md">
+
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center gap-2.5 mb-2">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-900/40">
+            <i data-lucide="shield-check" class="w-5 h-5 sm:w-6 sm:h-6 text-white"></i>
+          </div>
+          <div class="text-left">
+            <h1 class="text-lg sm:text-xl font-bold text-white leading-none">EMB-Support</h1>
+            <p class="text-[10px] sm:text-xs text-emerald-400 font-medium tracking-wider uppercase mt-0.5">Private Portal</p>
+          </div>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-400 mt-3">আপনার একাউন্টে সাইন ইন করুন</p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 sm:p-7 glow-accent">
+        <form id="loginForm" class="space-y-4">
+          <div>
+            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">ইমেইল</label>
+            <input type="email" id="loginEmail" required placeholder="example@gmail.com" autocomplete="username"
+              class="w-full px-3.5 py-3 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+          </div>
+
+          <div>
+            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">পাসওয়ার্ড</label>
+            <div class="relative">
+              <input type="password" id="loginPassword" required placeholder="••••••••" autocomplete="current-password"
+                class="w-full px-3.5 py-3 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition pr-10">
+              <button type="button" onclick="togglePassword()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-emerald-400 transition">
+                <i data-lucide="eye" id="eyeIcon" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="loginBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-900/40 transition flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            <span id="loginBtnText">সাইন ইন করুন</span>
+          </button>
+        </form>
+
+        <div id="loginError" class="hidden mt-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-300 leading-relaxed break-words"></div>
+
+        <div class="mt-5 pt-5 border-t border-slate-800 text-center">
+          <p class="text-xs sm:text-sm text-slate-400">
+            একাউন্ট নেই?
+            <a href="index.html#registrationForm" class="text-emerald-400 hover:text-emerald-300 font-semibold ml-1">আবেদন করুন</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="text-center mt-5">
+        <a href="index.html" class="text-xs text-slate-500 hover:text-emerald-400 transition inline-flex items-center gap-1.5">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> হোমে ফিরে যান
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════ DASHBOARD VIEW ═══════════ -->
+  <div id="dashboardView" class="hidden">
 
     <header class="sticky top-0 z-40 bg-[#0b0f19]/95 backdrop-blur-md border-b border-slate-800/80">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
@@ -85,7 +146,7 @@
           <button data-tab="support" class="tab-btn-mobile shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">সাপোর্ট</button>
         </div>
 
-        <!-- ═══════ PROFILE TAB ═══════ -->
+        <!-- PROFILE -->
         <section id="tab-profile" class="tab-panel space-y-4">
           <div class="glass-card rounded-2xl p-5 sm:p-6 glow-accent">
             <div class="flex flex-col sm:flex-row sm:items-center gap-4">
@@ -93,7 +154,7 @@
                 <span id="avatarInitial">U</span>
               </div>
               <div class="min-w-0 flex-1">
-                <h2 id="profileName" class="text-lg sm:text-xl font-bold text-white truncate">লোড হচ্ছে...</h2>
+                <h2 id="profileName" class="text-lg sm:text-xl font-bold text-white truncate">—</h2>
                 <p id="profileEmail" class="text-xs sm:text-sm text-slate-400 truncate">—</p>
                 <div class="flex flex-wrap items-center gap-2 mt-2">
                   <span id="verifyBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] sm:text-xs font-bold">ভেরিফাইড মেম্বার</span>
@@ -142,7 +203,7 @@
           </div>
         </section>
 
-        <!-- ═══════ ORDERS TAB ═══════ -->
+        <!-- ORDERS -->
         <section id="tab-orders" class="tab-panel hidden space-y-4">
           <div class="glass-card rounded-2xl p-4 sm:p-5">
             <div class="flex items-center justify-between gap-3 mb-4">
@@ -203,7 +264,7 @@
           </div>
         </section>
 
-        <!-- ═══════ SETTINGS TAB ═══════ -->
+        <!-- SETTINGS -->
         <section id="tab-settings" class="tab-panel hidden space-y-4">
           <div class="glass-card rounded-2xl p-5 sm:p-6">
             <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2 mb-4">
@@ -239,7 +300,7 @@
           </div>
         </section>
 
-        <!-- ═══════ SUPPORT TAB ═══════ -->
+        <!-- SUPPORT -->
         <section id="tab-support" class="tab-panel hidden space-y-4">
           <div class="glass-card rounded-2xl p-5 sm:p-6">
             <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2 mb-4">
@@ -294,10 +355,23 @@
     </div>
   </div>
 
-  <!-- ═══════════ SCRIPTS ═══════════ -->
+  <script>
+    lucide.createIcons();
+    function togglePassword() {
+      const input = document.getElementById('loginPassword');
+      const icon = document.getElementById('eyeIcon');
+      if (input.type === 'password') { input.type = 'text'; icon.setAttribute('data-lucide', 'eye-off'); }
+      else { input.type = 'password'; icon.setAttribute('data-lucide', 'eye'); }
+      lucide.createIcons();
+    }
+  </script>
+
   <script type="module">
     import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getAuth, onAuthStateChanged, signOut,
+      signInWithEmailAndPassword, setPersistence, browserLocalPersistence
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -313,52 +387,47 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
+    // Try to persist for next visits (best effort — won't fail if blocked)
+    setPersistence(auth, browserLocalPersistence).catch(e => console.warn('persistence:', e));
+
     const $ = (id) => document.getElementById(id);
 
-    const authLoading = $('authLoading');
-    const appWrapper = $('appWrapper');
+    const bootLoader = $('bootLoader');
+    const loginView = $('loginView');
+    const dashboardView = $('dashboardView');
 
-    let redirected = false;
-    let redirectTimer = null;
-    let isSigningOut = false;
-
-    function showApp() {
-      authLoading.classList.add('hidden');
-      appWrapper.classList.remove('hidden');
+    // ═══════════ VIEW SWITCHER ═══════════
+    function showLogin() {
+      bootLoader.classList.add('hidden');
+      loginView.classList.remove('hidden');
+      loginView.classList.add('flex');
+      dashboardView.classList.add('hidden');
       lucide.createIcons();
     }
 
-    function goToLogin() {
-      if (redirected) return;
-      redirected = true;
-      clearTimeout(redirectTimer);
-      location.replace('auth.html');
+    function showDashboard(user) {
+      bootLoader.classList.add('hidden');
+      loginView.classList.add('hidden');
+      loginView.classList.remove('flex');
+      dashboardView.classList.remove('hidden');
+      renderProfile(user);
+      lucide.createIcons();
+      loadFirestoreProfile(user);
     }
 
-    function scheduleRedirectToLogin() {
-      if (redirectTimer || redirected || isSigningOut) return;
-      // Firebase প্রথমে null দিতে পারে — IndexedDB থেকে সেশন আসার জন্য অপেক্ষা
-      redirectTimer = setTimeout(() => {
-        if (!auth.currentUser && !isSigningOut) {
-          goToLogin();
-        }
-      }, 2500);
-    }
-
-    function renderAuthUser(user) {
+    function renderProfile(user) {
       const email = user.email || '—';
-      const displayName = user.displayName || 'ব্যবহারকারী';
-
+      const name = user.displayName || 'ব্যবহারকারী';
       $('profileEmail').textContent = email;
-      $('profileName').textContent = displayName;
-      $('avatarInitial').textContent = (displayName || email || 'U')[0].toUpperCase();
+      $('profileName').textContent = name;
+      $('avatarInitial').textContent = (name || email || 'U')[0].toUpperCase();
     }
 
     async function loadFirestoreProfile(user) {
       try {
-        const accSnap = await getDoc(doc(db, 'accounts', user.uid));
-        if (accSnap.exists()) {
-          const data = accSnap.data();
+        const snap = await getDoc(doc(db, 'accounts', user.uid));
+        if (snap.exists()) {
+          const data = snap.data();
           $('profileName').textContent = data.name || user.displayName || 'ব্যবহারকারী';
           $('profilePhone').textContent = data.phone || '—';
           $('profileFee').textContent = '৳' + (data.fee || 930).toLocaleString('bn-BD');
@@ -371,39 +440,69 @@
           }
         }
       } catch (e) {
-        console.warn('Firestore profile load failed (using Auth info only):', e);
+        console.warn('Firestore profile load skipped:', e);
       }
     }
 
-    function handleUser(user) {
-      clearTimeout(redirectTimer);
-      redirectTimer = null;
-      renderAuthUser(user);
-      showApp();
-      loadFirestoreProfile(user);
-    }
-
-    // ১. Auth ইনিশিয়ালাইজেশন শেষ হওয়ার জন্য অপেক্ষা
-    auth.authStateReady().then(() => {
-      if (auth.currentUser) {
-        handleUser(auth.currentUser);
-      } else {
-        scheduleRedirectToLogin();
-      }
-    }).catch(() => {
-      scheduleRedirectToLogin();
-    });
-
-    // ২. রিয়েল-টাইম লিসেনার — null এলে সাথে সাথে রিডাইরেক্ট নয়
+    // ═══════════ AUTH STATE LISTENER ═══════════
+    // ✅ একই পেজে লগইন + ড্যাশবোর্ড — কোনো রিডাইরেক্ট নেই, তাই সেশন হারানোর প্রশ্ন নেই
     onAuthStateChanged(auth, (user) => {
       if (user) {
-        handleUser(user);
-      } else if (!isSigningOut) {
-        scheduleRedirectToLogin();
+        showDashboard(user);
+      } else {
+        showLogin();
       }
     });
 
-    // ═══════════ TAB SWITCHING ═══════════
+    // ═══════════ LOGIN FORM ═══════════
+    $('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const btn = $('loginBtn');
+      const btnText = $('loginBtnText');
+      const errBox = $('loginError');
+      errBox.classList.add('hidden');
+      errBox.textContent = '';
+
+      const email = $('loginEmail').value.trim();
+      const password = $('loginPassword').value;
+
+      btn.disabled = true;
+      btnText.innerHTML = '<span class="spinner"></span> সাইন ইন হচ্ছে...';
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        // onAuthStateChanged সাথে সাথে ফায়ার হবে → showDashboard() চলবে → লগইন ফর্মের দিকে তাকানোর সুযোগই থাকবে না
+      } catch (err) {
+        console.error('Login error:', err);
+        let msg = 'লগইন করতে সমস্যা হয়েছে।';
+        if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') {
+          msg = 'ইমেইল বা পাসওয়ার্ড সঠিক নয়।';
+        } else if (err.code === 'auth/invalid-email') {
+          msg = 'ইমেইল সঠিক ফরম্যাটে দিন।';
+        } else if (err.code === 'auth/too-many-requests') {
+          msg = 'অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।';
+        } else if (err.code === 'auth/network-request-failed') {
+          msg = 'নেটওয়ার্ক সমস্যা। ইন্টারনেট চেক করুন।';
+        } else if (err.code === 'auth/operation-not-allowed') {
+          msg = 'Email/Password প্রোভাইডার চালু নেই।';
+        } else {
+          msg = err.message || msg;
+        }
+        errBox.textContent = msg;
+        errBox.classList.remove('hidden');
+        btn.disabled = false;
+        btnText.textContent = 'সাইন ইন করুন';
+      }
+    });
+
+    // ═══════════ SIGN OUT ═══════════
+    $('signOutBtn').addEventListener('click', async () => {
+      await signOut(auth).catch(() => {});
+      // onAuthStateChanged আবার showLogin() ডাকবে — একই পেজে
+    });
+
+    // ═══════════ TABS ═══════════
     const tabButtons = document.querySelectorAll('.tab-btn, .tab-btn-mobile');
     const tabPanels = document.querySelectorAll('.tab-panel');
 
@@ -437,7 +536,6 @@
       noticeModal.classList.remove('flex');
       document.body.style.overflow = '';
     }
-
     $('noticeModalClose').addEventListener('click', closeNotice);
     noticeModal.addEventListener('click', (e) => { if (e.target.id === 'noticeModal') closeNotice(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNotice(); });
@@ -446,18 +544,6 @@
       btn.addEventListener('click', (e) => { e.preventDefault(); showNotice(); });
     });
     $('notifBtn')?.addEventListener('click', showNotice);
-
-    // ═══════════ SIGN OUT ═══════════
-    $('signOutBtn').addEventListener('click', async () => {
-      isSigningOut = true;
-      clearTimeout(redirectTimer);
-      try {
-        await signOut(auth);
-      } catch (e) {
-        console.warn(e);
-      }
-      location.replace('auth.html');
-    });
 
     lucide.createIcons();
   </script>
