@@ -1,189 +1,416 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EMB-Support | ড্যাশবোর্ড</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        body { font-family: 'Hind Siliguri', 'Inter', sans-serif; background-color: #0b0f19; color: #e2e8f0; }
-        .glass-card { background: rgba(17, 24, 39, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
-        .upload-progress-fill {
-            background: linear-gradient(90deg, #10b981, #14b8a6, #06b6d4);
-            background-size: 200% 100%;
-            animation: shimmer 1.5s ease-in-out infinite;
-            transition: width 0.4s ease;
-        }
-        @keyframes shimmer { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-        .spinner { width: 20px; height: 20px; border: 2px solid rgba(16,185,129,0.2); border-top-color: #10b981; border-radius: 50%; animation: spin 0.8s linear infinite; }
-        @keyframes spin { to { transform: rotate(360deg); } }
-        .pulse-dot { animation: pulse 2s infinite; }
-        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
-        .floating-animation { animation: float 3s ease-in-out infinite; }
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMB-Support | ড্যাশবোর্ড</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Hind Siliguri', 'Inter', sans-serif; background-color: #0b0f19; color: #e2e8f0; }
+    .glass-card { background: rgba(17,24,39,.85); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.08); }
+    .glow-accent { box-shadow: 0 0 40px -10px rgba(16,185,129,.25); }
+    .fade-in { animation: fadeIn .25s ease; }
+    @keyframes fadeIn { from { opacity:0; transform: translateY(4px); } to { opacity:1; transform: translateY(0); } }
+    input, select { color-scheme: dark; }
+    .spinner { display:inline-block; width:16px; height:16px; border:2px solid rgba(255,255,255,.3); border-top-color:#fff; border-radius:50%; animation:spin .7s linear infinite; vertical-align:middle; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-4">
+<body class="min-h-screen">
 
-    <div class="w-full max-w-lg">
-
-        <!-- Logo -->
-        <div class="text-center mb-8">
-            <a href="index.html" class="inline-flex items-center gap-2.5 mb-3">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-900/40 floating-animation">
-                    <i data-lucide="shield-check" class="w-6 h-6 sm:w-7 sm:h-7 text-white"></i>
-                </div>
-            </a>
-            <h1 class="text-xl sm:text-2xl font-bold text-white">EMB-Support ড্যাশবোর্ড</h1>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">প্রাইভেট মেম্বারশিপ পোর্টাল</p>
+  <!-- ═══════════ TOP NAVBAR ═══════════ -->
+  <header class="sticky top-0 z-40 bg-[#0b0f19]/95 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 grid place-items-center shadow-lg shadow-emerald-900/40 shrink-0">
+          <i data-lucide="shield-check" class="w-5 h-5 text-white"></i>
         </div>
-
-        <!-- Loading Card -->
-        <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl shadow-emerald-950/30">
-
-            <div class="flex flex-col items-center text-center">
-                <!-- Animated Icon -->
-                <div class="relative mb-5">
-                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
-                        <i data-lucide="server" class="w-8 h-8 sm:w-10 sm:h-10 text-emerald-400"></i>
-                    </div>
-                    <div class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 pulse-dot"></div>
-                </div>
-
-                <h2 class="text-lg sm:text-xl font-bold text-white mb-2" id="statusTitle">
-                    সার্ভারে ফাইল আপলোড হচ্ছে...
-                </h2>
-                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-6 max-w-sm" id="statusSubtitle">
-                    আপনার ড্যাশবোর্ড প্রস্তুত হচ্ছে। সার্ভার আপগ্রেড ও ডেটা সিঙ্ক সম্পন্ন হলে সব ফিচার চালু হয়ে যাবে।
-                </p>
-
-                <!-- Progress Bar -->
-                <div class="w-full mb-4">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs text-slate-400">আপলোড প্রগ্রেস</span>
-                        <span class="text-xs sm:text-sm font-bold text-emerald-400 font-mono" id="uploadPercent">0%</span>
-                    </div>
-                    <div class="w-full h-2.5 bg-slate-800/80 rounded-full overflow-hidden">
-                        <div id="uploadBar" class="upload-progress-fill h-full rounded-full" style="width: 0%;"></div>
-                    </div>
-                </div>
-
-                <!-- Status -->
-                <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-400 mt-2">
-                    <div class="spinner"></div>
-                    <span id="uploadStatus">আপলোড চলছে...</span>
-                </div>
-            </div>
-
-            <!-- Info Notice -->
-            <div class="mt-6 pt-5 border-t border-slate-800">
-                <div class="flex items-start gap-2.5 text-xs text-slate-500">
-                    <i data-lucide="info" class="w-4 h-4 text-emerald-400 mt-0.5 shrink-0"></i>
-                    <p class="leading-relaxed">
-                        ওয়েবসাইটের লাইভ আপডেট চলছে। আপলোড সম্পন্ন হলে স্বয়ংক্রিয়ভাবে সব ফিচার সক্রিয় হবে। অনুগ্রহ করে অপেক্ষা করুন।
-                    </p>
-                </div>
-            </div>
-
+        <div class="min-w-0">
+          <p class="text-sm sm:text-base font-bold text-white leading-none truncate">EMB-Support</p>
+          <p class="text-[10px] text-emerald-400 font-semibold tracking-wider uppercase mt-0.5">Dashboard</p>
         </div>
-
-        <!-- Footer Links -->
-        <div class="flex items-center justify-center gap-4 mt-6 text-xs text-slate-500">
-            <a href="index.html" class="hover:text-emerald-400 transition inline-flex items-center gap-1">
-                <i data-lucide="home" class="w-3.5 h-3.5"></i>
-                হোম
-            </a>
-            <span class="text-slate-700">•</span>
-            <a href="support-chat.html" class="hover:text-emerald-400 transition inline-flex items-center gap-1">
-                <i data-lucide="headphones" class="w-3.5 h-3.5"></i>
-                সাপোর্ট
-            </a>
-            <span class="text-slate-700">•</span>
-            <button onclick="signOut()" class="hover:text-red-400 transition inline-flex items-center gap-1">
-                <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-                সাইন আউট
-            </button>
-        </div>
-
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="notifBtn" class="relative p-2 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-emerald-400 transition" title="নোটিফিকেশন">
+          <i data-lucide="bell" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          <span class="absolute top-1 right-1 w-2 h-2 bg-rose-500 rounded-full"></span>
+        </button>
+        <button id="signOutBtn" class="px-2.5 sm:px-3 py-2 rounded-lg text-[11px] sm:text-xs font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/60 transition flex items-center gap-1.5">
+          <i data-lucide="log-out" class="w-3.5 h-3.5 text-red-400"></i>
+          <span class="hidden sm:inline">সাইন আউট</span>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <script>
-        lucide.createIcons();
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-8 flex gap-5">
 
-        // ─── Upload Progress Simulation ───
-        let uploadPercent = 0;
-        const uploadBar = document.getElementById('uploadBar');
-        const uploadPercentEl = document.getElementById('uploadPercent');
-        const uploadStatus = document.getElementById('uploadStatus');
-        const statusTitle = document.getElementById('statusTitle');
-        const statusSubtitle = document.getElementById('statusSubtitle');
+    <!-- ═══════════ SIDEBAR (desktop) ═══════════ -->
+    <aside class="hidden lg:block w-56 shrink-0">
+      <nav class="glass-card rounded-2xl p-3 sticky top-24 space-y-1">
+        <button data-tab="profile" class="tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
+          <i data-lucide="user" class="w-4 h-4"></i> প্রোফাইল
+        </button>
+        <button data-tab="orders" class="tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
+          <i data-l classucide="package" class="w-4 h-4"></i> আমার অর্ডার
+        </button>
+        <button data-tab="settings" class="tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
+          <i data-lucide="settings"="w-4 h-4"></i> সেটিংস
+        </button>
+        <div class="border-t border-slate-800 my-2"></div>
+        <button data-tab="support" class="tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
+          <i data-lucide="headphones" class="w-4 h-4"></i> সাপোর্ট
+        </button>
+      </nav>
+    </aside>
 
-        const statusMessages = [
-            'ফাইল সিঙ্ক হচ্ছে...',
-            'ডেটাবেস আপডেট হচ্ছে...',
-            'ক্যাশে ক্লিয়ার হচ্ছে...',
-            'ফাইনাল ভ্যালিডেশন চলছে...',
-            'প্রায় সম্পন্ন...'
-        ];
+    <!-- ═══════════ MAIN CONTENT ═══════════ -->
+    <main class="flex-1 min-w-0">
 
-        let isComplete = false;
+      <!-- Mobile tab bar -->
+      <div class="lg:hidden flex gap-2 mb-4 overflow-x-auto pb-1">
+        <button data-tab="profile" class="tab-btn-mobile shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">প্রোফাইল</button>
+        <button data-tab="orders" class="tab-btn-mobile shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">অর্ডার</button>
+        <button data-tab="settings" class="tab-btn-mobile shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">সেটিংস</button>
+        <button data-tab="support" class="tab-btn-mobile shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition">সাপোর্ট</button>
+      </div>
 
-        function simulateUpload() {
-            const interval = setInterval(() => {
-                if (isComplete) { clearInterval(interval); return; }
+      <!-- ─── PROFILE TAB ─── -->
+      <section id="tab-profile" class="tab-panel space-y-4">
+        <div class="glass-card rounded-2xl p-5 sm:p-6 glow-accent">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 grid place-items-center text-2xl sm:text-3xl font-extrabold text-white shrink-0">
+              <span id="avatarInitial">U</span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <h2 id="profileName" class="text-lg sm:text-xl font-bold text-white truncate">লোড হচ্ছে...</h2>
+              <p id="profileEmail" class="text-xs sm:text-sm text-slate-400 truncate">—</p>
+              <div class="flex flex-wrap items-center gap-2 mt-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] sm:text-xs font-bold">ভেরিফাইড মেম্বার</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 text-[10px] sm:text-xs font-medium">Client</span>
+              </div>
+            </div>
+          </div>
 
-                uploadPercent += Math.random() * 4 + 1;
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-5">
+            <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-3">
+              <p class="text-[10px] text-slate-500 font-semibold uppercase">মোবাইল</p>
+              <p id="profilePhone" class="text-xs sm:text-sm font-bold text-white mt-1 truncate">—</p>
+            </div>
+            <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-3">
+              <p class="text-[10px] text-slate-500 font-semibold uppercase">মেম্বারশিপ ফি</p>
+              <p id="profileFee" class="text-xs sm:text-sm font-bold text-emerald-400 mt-1">৳৯৩০</p>
+            </div>
+            <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-3 col-span-2 sm:col-span-1">
+              <p class="text-[10px] text-slate-500 font-semibold uppercase">TrxID</p>
+              <p id="profileTrx" class="text-xs sm:text-sm font-bold text-white mt-1 truncate font-mono">—</p>
+            </div>
+          </div>
 
-                if (uploadPercent >= 100) {
-                    uploadPercent = 100;
-                    uploadBar.style.width = '100%';
-                    uploadPercentEl.textContent = '100%';
-                    uploadStatus.textContent = 'আপলোড সম্পন্ন — সিস্টেম সক্রিয়';
-                    statusTitle.textContent = '✅ আপলোড সম্পন্ন';
-                    statusSubtitle.textContent = 'সার্ভার আপগ্রেড সফলভাবে সম্পন্ন হয়েছে। আপনার ড্যাশবোর্ড প্রস্তুত।';
-                    isComplete = true;
-                    clearInterval(interval);
-                    return;
-                }
+          <button data-action="edit-profile" class="mt-4 w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm border border-slate-700 transition flex items-center justify-center gap-2">
+            <i data-lucide="pencil" class="w-4 h-4 text-emerald-400"></i> প্রোফাইল এডিট করুন
+          </button>
+        </div>
 
-                const pct = Math.floor(uploadPercent);
-                uploadBar.style.width = pct + '%';
-                uploadPercentEl.textContent = pct + '%';
+        <!-- Stats -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="glass-card rounded-2xl p-4">
+            <div class="flex items-center gap-2 text-slate-400 text-[11px] font-semibold"><i data-lucide="package" class="w-3.5 h-3.5 text-emerald-400"></i> মোট অর্ডার</div>
+            <p class="mt-2 text-2xl font-extrabold text-white">৩</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <div class="flex items-center gap-2 text-slate-400 text-[11px] font-semibold"><i data-lucide="clock" class="w-3.5 h-3.5 text-amber-400"></i> পেন্ডিং</div>
+            <p class="mt-2 text-2xl font-extrabold text-amber-400">১</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <div class="flex items-center gap-2 text-slate-400 text-[11px] font-semibold"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i> সম্পন্ন</div>
+            <p class="mt-2 text-2xl font-extrabold text-emerald-400">২</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <div class="flex items-center gap-2 text-slate-400 text-[11px] font-semibold"><i data-lucide="wallet" class="w-3.5 h-3.5 text-slate-400"></i> মোট খরচ</div>
+            <p class="mt-2 text-2xl font-extrabold text-white">৳১,৩৯০</p>
+          </div>
+        </div>
+      </section>
 
-                const msgIdx = Math.floor((pct / 100) * statusMessages.length);
-                if (statusMessages[msgIdx]) {
-                    uploadStatus.textContent = statusMessages[msgIdx];
-                }
-            }, 900);
+      <!-- ─── ORDERS TAB ─── -->
+      <section id="tab-orders" class="tab-panel hidden space-y-4">
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="package" class="w-4 h-4 text-emerald-400"></i> আমার অর্ডার
+            </h3>
+            <button data-action="new-order" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] sm:text-xs transition flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i> নতুন অর্ডার
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Demo Order 1 -->
+            <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-mono text-xs font-bold text-emerald-400">#ORD-2026-001</span>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">সম্পন্ন</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">মিউটেশন আবেদন • ২ জন গ্রহীতা</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">১৮ ডিসেম্বর, ২০২৬</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-sm font-bold text-white">৳৯৩০</span>
+                <button data-action="view-order" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition">বিস্তারিত</button>
+              </div>
+            </div>
+
+            <!-- Demo Order 2 -->
+            <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-mono text-xs font-bold text-emerald-400">#ORD-2026-002</span>
+                  <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px] font-bold">পেন্ডিং</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">মিউটেশন আবেদন • ১ জন গ্রহীতা</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">১৯ ডিসেম্বর, ২০২৬</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-sm font-bold text-white">৳৫০০</span>
+                <button data-action="view-order" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition">বিস্তারিত</button>
+              </div>
+            </div>
+
+            <!-- Demo Order 3 -->
+            <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-mono text-xs font-bold text-emerald-400">#ORD-2026-003</span>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">সম্পন্ন</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">মিউটেশন আবেদন • ৩ জন গ্রহীতা</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">২০ ডিসেম্বর, ২০২৬</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-sm font-bold text-white">৳১,২০০</span>
+                <button data-action="view-order" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition">বিস্তারিত</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── SETTINGS TAB ─── -->
+      <section id="tab-settings" class="tab-panel hidden space-y-4">
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2 mb-4">
+            <i data-lucide="settings" class="w-4 h-4 text-emerald-400"></i> সেটিংস
+          </h3>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-3">
+              <div>
+                <p class="text-xs sm:text-sm font-bold text-white">নোটিফিকেশন</p>
+                <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">অর্ডার আপডেট ও নোটিশ</p>
+              </div>
+              <button data-action="toggle-notification" class="relative w-11 h-6 rounded-full bg-emerald-600 transition">
+                <span class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white transition-transform translate-x-5"></span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-3">
+              <div>
+                <p class="text-xs sm:text-sm font-bold text-white">ইমেইল আপডেট</p>
+                <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">অর্ডার সম্পন্ন হলে ইমেইল</p>
+              </div>
+              <button data-action="toggle-email" class="relative w-11 h-6 rounded-full bg-emerald-600 transition">
+                <span class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white transition-transform translate-x-5"></span>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-3">
+              <div>
+                <p class="text-xs sm:text-sm font-bold text-white">পাসওয়ার্ড পরিবর্তন</p>
+                <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">লগইন পাসওয়ার্ড আপডেট</p>
+              </div>
+              <button data-action="change-password" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition">পরিবর্তন</button>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-slate-800">
+            <p class="text-[11px] text-slate-500 leading-relaxed">
+              <strong class="text-slate-300">নোট:</strong> সেটিংস পরিবর্তনগুলো ডেমো — প্রকৃত সিস্টেম চালু হলে কার্যকর হবে।
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── SUPPORT TAB ─── -->
+      <section id="tab-support" class="tab-panel hidden space-y-4">
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2 mb-4">
+            <i data-lucide="headphones" class="w-4 h-4 text-emerald-400"></i> সাপোর্ট
+          </h3>
+          <div class="space-y-3">
+            <a href="support-chat.html" class="flex items-center justify-between gap-3 rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-3 hover:border-emerald-500/40 transition">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
+                <span class="text-xs sm:text-sm font-semibold text-white">লাইভ সাপোর্ট চ্যাট</span>
+              </div>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-slate-500"></i>
+            </a>
+            <a href="group-chat.html" class="flex items-center justify-between gap-3 rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-3 hover:border-emerald-500/40 transition">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="users" class="w-4 h-4 text-emerald-400"></i>
+                <span class="text-xs sm:text-sm font-semibold text-white">গ্রুপ চ্যাট</span>
+              </div>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-slate-500"></i>
+            </a>
+            <button data-action="call-support" class="w-full flex items-center justify-between gap-3 rounded-xl bg-slate-900/70 border border-slate-800 px-4 py-3 hover:border-emerald-500/40 transition">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="phone" class="w-4 h-4 text-emerald-400"></i>
+                <span class="text-xs sm:text-sm font-semibold text-white">কল করুন</span>
+              </div>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-slate-500"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ═══════════ NOTICE MODAL ═══════════ -->
+  <div id="noticeModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl bg-[#111827] border border-slate-800 shadow-2xl fade-in">
+      <div class="p-5 sm:p-6 text-center">
+        <div class="mx-auto w-14 h-14 rounded-2xl bg-amber-500/15 grid place-items-center mb-4">
+          <i data-lucide="clock" class="w-7 h-7 text-amber-400"></i>
+        </div>
+        <h3 class="text-base sm:text-lg font-extrabold text-white">ফিচার সাময়িকভাবে বন্ধ</h3>
+        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mt-2">
+          আজ রাত <strong class="text-amber-300">৮:০০ টা</strong> থেকে অর্ডার গ্রহণ করা হবে।<br>
+          আপাতত সব ফিচার বন্ধ আছে — <strong class="text-emerald-300">৮টার পর থেকে</strong> ব্যবহার করতে পারবেন।
+        </p>
+        <button id="noticeModalClose" class="mt-5 w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm transition">
+          বুঝেছি
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ TOAST ═══════════ -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] hidden max-w-[92vw] rounded-xl px-4 py-3 text-xs font-bold shadow-2xl transition-opacity duration-300"></div>
+
+  <script type="module">
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDbNC1ZD67zcwpLHZL3WB41dE_z8WmjbK8",
+      authDomain: "emutationbirth.firebaseapp.com",
+      projectId: "emutationbirth",
+      storageBucket: "emutationbirth.firebasestorage.app",
+      messagingSenderId: "200454817186",
+      appId: "1:200454817186:web:b28e3cbe6f72a1f4cfdefb"
+    };
+
+    const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+
+    // ═══════════ AUTH GUARD ═══════════
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        location.replace('auth.html');
+        return;
+      }
+
+      // প্রোফাইল লোড
+      $('avatarInitial').textContent = (user.displayName || user.email || 'U')[0].toUpperCase();
+      $('profileEmail').textContent = user.email || '—';
+
+      try {
+        const accSnap = await getDoc(doc(db, 'accounts', user.uid));
+        if (accSnap.exists()) {
+          const data = accSnap.data();
+          $('profileName').textContent = data.name || 'নামহীন ব্যবহারকারী';
+          $('profilePhone').textContent = data.phone || '—';
+          $('profileFee').textContent = '৳' + (data.fee || 930).toLocaleString('bn-BD');
+          $('profileTrx').textContent = data.trxId || '—';
+        } else {
+          $('profileName').textContent = user.displayName || 'ব্যবহারকারী';
         }
-        simulateUpload();
+      } catch (e) {
+        console.warn('Profile load failed:', e);
+        $('profileName').textContent = user.displayName || 'ব্যবহারকারী';
+      }
+    });
 
-        // ─── Sign Out ───
-        window.signOut = async function() {
-            try {
-                const { getAuth, signOut: firebaseSignOut } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
-                const { initializeApp, getApps } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+    // ═══════════ TAB SWITCHING ═══════════
+    const tabButtons = document.querySelectorAll('.tab-btn, .tab-btn-mobile');
+    const tabPanels = document.querySelectorAll('.tab-panel');
 
-                const firebaseConfig = {
-                    apiKey: "AIzaSyDbNC1ZD67zcwpLHZL3WB41dE_z8WmjbK8",
-                    authDomain: "emutationbirth.firebaseapp.com",
-                    projectId: "emutationbirth",
-                    storageBucket: "emutationbirth.firebasestorage.app",
-                    messagingSenderId: "200454817186",
-                    appId: "1:200454817186:web:b28e3cbe6f72a1f4cfdefb"
-                };
+    function switchTab(tabName) {
+      tabPanels.forEach(p => p.classList.add('hidden'));
+      const target = $('tab-' + tabName);
+      if (target) target.classList.remove('hidden');
 
-                const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-                const auth = getAuth(app);
-                await firebaseSignOut(auth);
-                location.replace('auth.html');
-            } catch (e) {
-                console.warn(e);
-                location.replace('auth.html');
-            }
-        };
-    </script>
+      tabButtons.forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.classList.toggle('bg-emerald-600', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('text-slate-400', !isActive);
+        btn.classList.toggle('hover:bg-slate-800', !isActive);
+      });
+      lucide.createIcons();
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Default tab
+    switchTab('profile');
+
+    // ═══════════ NOTICE MODAL ═══════════
+    const noticeModal = $('noticeModal');
+    function showNotice() {
+      noticeModal.classList.remove('hidden');
+      noticeModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+    function closeNotice() {
+      noticeModal.classList.add('hidden');
+      noticeModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    $('noticeModalClose').addEventListener('click', closeNotice);
+    noticeModal.addEventListener('click', (e) => { if (e.target.id === 'noticeModal') closeNotice(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNotice(); });
+
+    // ═══════════ ALL ACTION BUTTONS → NOTICE ═══════════
+    document.querySelectorAll('[data-action]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        showNotice();
+      });
+    });
+
+    // Notification bell
+    $('notifBtn')?.addEventListener('click', showNotice);
+
+    // ═══════════ SIGN OUT ═══════════
+    $('signOutBtn').addEventListener('click', async () => {
+      await signOut(auth).catch(() => {});
+      location.replace('auth.html');
+    });
+
+    lucide.createIcons();
+  </script>
 </body>
 </html>
