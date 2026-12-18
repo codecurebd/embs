@@ -209,6 +209,13 @@
       <button data-nav="chats" class="nav-btn text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800"><svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.9 9.9 0 0 1-4-.8L3 21l1.2-3.6A7.9 7.9 0 0 1 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8Z"/></svg><span class="flex-1">সাপোর্ট চ্যাট</span><span id="chatsBadge" class="hidden rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700 dark:bg-rose-900/60 dark:text-rose-200">0</span></button>
       <button data-nav="group-chat" class="nav-btn text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800"><svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg><span class="flex-1">গ্রুপ চ্যাট</span><span id="gcBadge" class="hidden rounded-full bg-purple-100 px-2 py-0.5 text-[10px] font-bold text-purple-700 dark:bg-purple-900/60 dark:text-purple-200">0</span></button>
       <button data-nav="visitors" class="nav-btn text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800"><svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"/></svg><span class="flex-1">ভিজিটর</span><span id="visitorsBadge" class="hidden rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">0</span></button>
+      <button id="navAccountsBtn" class="nav-btn text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800">
+  <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"/>
+  </svg>
+  <span class="flex-1">একাউন্ট</span>
+  <span id="accountsBadge" class="hidden rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">0</span>
+</button>
       <button data-nav="settings" class="nav-btn text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800"><svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><span class="flex-1">সেটিংস</span></button>
     </nav>
     <div class="space-y-2 border-t border-slate-100 p-3 dark:border-slate-800">
@@ -308,7 +315,63 @@
       </div>
       <div id="ordersList" class="mt-4 space-y-3 sm:space-y-4"></div>
     </main>
+    <!-- ═══ ACCOUNTS PAGE ═══ -->
+<main id="page-accounts" class="page hidden w-full max-w-full overflow-x-hidden p-3 pb-32 sm:p-6 sm:pb-6">
 
+  <!-- পরিসংখ্যান -->
+  <div class="grid w-full grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3">
+    <div class="stat-card">
+      <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">মোট একাউন্ট</p>
+      <p id="accStatTotal" class="mt-1.5 text-2xl font-extrabold text-slate-900 dark:text-white sm:text-3xl">০</p>
+    </div>
+    <div class="stat-card">
+      <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">ভেরিফাইড</p>
+      <p id="accStatVerified" class="mt-1.5 text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 sm:text-3xl">০</p>
+    </div>
+    <div class="stat-card col-span-2 lg:col-span-1">
+      <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">পেন্ডিং আবেদন</p>
+      <p id="accStatPending" class="mt-1.5 text-2xl font-extrabold text-amber-600 dark:text-amber-400 sm:text-3xl">০</p>
+    </div>
+  </div>
+
+  <!-- ওয়েবসাইট থেকে আসা নতুন আবেদন -->
+  <div id="accRequestsWrap" class="mt-4 hidden">
+    <div class="card overflow-hidden">
+      <div class="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-3 dark:border-slate-800">
+        <div class="flex items-center gap-2">
+          <span class="grid h-8 w-8 place-items-center rounded-lg bg-amber-50 text-amber-600 dark:bg-amber-950/50 dark:text-amber-300">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+          </span>
+          <div>
+            <p class="text-sm font-extrabold text-slate-900 dark:text-white">নতুন একাউন্ট আবেদন</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">ওয়েবসাইটের ফর্ম থেকে জমা পড়া পেন্ডিং রিকোয়েস্ট</p>
+          </div>
+        </div>
+        <span id="accRequestsCount" class="badge bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">0</span>
+      </div>
+      <div id="accRequestsList" class="divide-y divide-slate-100 dark:divide-slate-800"></div>
+    </div>
+  </div>
+
+  <!-- সার্চ + নতুন বাটন -->
+  <div class="card mt-4 p-3 sm:p-4">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div class="relative flex-1">
+        <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.3-4.3M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z"/></svg>
+        <input id="accSearch" type="search" class="input pl-9" placeholder="নাম, ইমেইল, ফোন বা TrxID দিয়ে খুঁজুন..." />
+      </div>
+      <button id="accAddBtn" type="button" class="btn-primary shrink-0">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        নতুন একাউন্ট
+      </button>
+    </div>
+  </div>
+
+  <!-- একাউন্ট লিস্ট -->
+  <div id="accList" class="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-2 2xl:grid-cols-3">
+    <div class="card col-span-full p-8 text-center text-sm text-slate-500 dark:text-slate-400">লোড হচ্ছে...</div>
+  </div>
+</main>
     <!-- ═══ CHATS ═══ -->
     <main id="page-chats" class="page hidden">
       <div id="chatContainer" class="chat-container flex h-[calc(100dvh-3.5rem)] md:h-[calc(100dvh-4rem)] md:p-6 md:bg-slate-50 dark:md:bg-slate-950">
