@@ -81,7 +81,7 @@
   </div>
 
   <!-- ═══════════ APP ═══════════ -->
-  <div id="appWrap" class="hidden min-h-screen flex flex-col">
+ Wrap" class="hidden min-h-screen flex flex-col">
 
     <header class="sticky top-0 z-40 bg-[#0b0f19]/95 backdrop-blur-md border-b border-slate-800/80">
       <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
@@ -110,10 +110,9 @@
 
     <main class="flex-grow max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
 
-      <!-- Info banner -->
       <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/20 px-4 py-3 text-[11px] sm:text-xs text-emerald-200 leading-relaxed mb-5 flex items-start gap-2.5">
         <i data-lucide="info" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-        <p>এখানে তৈরি করা অ্যাকাউন্ট <strong>Firebase Authentication</strong>-এ লগইন তৈরি করে এবং Firestore-এ <code class="text-emerald-300">accounts/{uid}</code> ডকুমেন্ট <code class="text-emerald-300">verifyStatus: verified</code> হিসেবে সেভ করে। ফলে ক্লায়েন্ট সাথে সাথেই <strong>auth.html</strong> থেকে আপনার দেওয়া ইমেইল/পাসওয়ার্ড দিয়ে লগইন করতে পারবে।</p>
+        <p>এখানে তৈরি করা অ্যাকাউন্ট <strong>Firebase Authentication</strong>-এ লগইন তৈরি করে এবং Firestore-এ <code class="text-emerald-300">accounts/{uid}</code> ডকুমেন্ট <code class="text-emerald-300">verifyStatus: verified</code> হিসেবে সেভ করে। পাসওয়ার্ড দেখতে/বদলাতে/রিসেট করতে কার্ডের অপশনগুলো ব্যবহার করুন।</p>
       </div>
 
       <!-- Stats -->
@@ -232,11 +231,28 @@
           </div>
         </div>
 
+        <!-- Edit mode: Current password box -->
+        <div id="accCurrentPwBox" class="hidden rounded-xl bg-slate-900/70 border border-slate-800 p-3 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-amber-300 flex items-center gap-1.5">
+              <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+              বর্তমান পাসওয়ার্ড (Firestore)
+            </span>
+            <span id="accStoredPw" class="font-mono text-xs text-white select-all">—</span>
+          </div>
+          <div>
+            <label for="accCurrentPassword" class="mb-1 block text-[11px] font-bold text-slate-300">Firebase বর্তমান পাসওয়ার্ড (পাসওয়ার্ড বদলাতে লাগবে)</label>
+            <input id="accCurrentPassword" type="text" autocomplete="off" placeholder="জানা থাকলে দিন"
+              class="w-full px-3 py-2 rounded-lg bg-slate-950/90 border border-slate-700 focus:border-emerald-500 text-xs sm:text-sm text-white outline-none font-mono">
+            <p class="mt-1 text-[10px] text-slate-500">উপরে Firestore-এর পাসওয়ার্ড দেখা যাচ্ছে; সেটি না মিললে এখানে আসল পাসওয়ার্ড দিন।</p>
+          </div>
+        </div>
+
         <div>
           <label for="accPassword" id="accPasswordLabel" class="mb-1 block text-xs font-bold text-slate-300">পাসওয়ার্ড *</label>
           <div class="relative">
             <input id="accPassword" type="password" autocomplete="new-password" placeholder="কমপক্ষে ৬ অক্ষর"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-xs sm:text-sm text-white outline-none transition pr-11">
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-xs sm:text-sm text-white outline-none transition pr-11 font-mono">
             <button type="button" id="accPasswordToggle" class="absolute inset-y-0 right-0 grid w-11 place-items-center text-slate-400 hover:text-emerald-400 transition">
               <i data-lucide="eye" class="w-4 h-4"></i>
             </button>
@@ -262,6 +278,14 @@
 
         <div id="accFormError" class="hidden rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs font-semibold text-rose-300 leading-relaxed"></div>
 
+        <div id="accResetEmailWrap" class="hidden">
+          <button type="button" id="accSendResetBtn"
+            class="w-full px-3 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 font-bold text-xs transition flex items-center justify-center gap-2">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            পাসওয়ার্ড রিসেট ইমেইল পাঠান (${'${email}'})
+          </button>
+        </div>
+
         <div class="flex gap-2 pt-1">
           <button type="submit" id="accSubmitBtn" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-900/40 transition disabled:opacity-60 disabled:cursor-not-allowed">
             একাউন্ট তৈরি করুন
@@ -281,11 +305,12 @@
     import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword,
-      signOut, onAuthStateChanged, updateProfile, updatePassword, deleteUser
+      signOut, onAuthStateChanged, updateProfile, updatePassword, deleteUser,
+      sendPasswordResetEmail
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getFirestore, collection, doc, setDoc, updateDoc, deleteDoc,
-      onSnapshot, query, where, getDocs, serverTimestamp
+      onSnapshot, query, where, getDocs, getDoc, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     // ═══════════ CONFIG ═══════════
@@ -297,13 +322,13 @@
       messagingSenderId: "200454817186",
       appId: "1:200454817186:web:b28e3cbe6f72a1f4cfdefb"
     };
-    const ADMIN_EMAIL = 'nopqrshov337@gmail.com';
+    const ADMIN_EMAIL = 'nopqrshov337@gmail.com'';
 
     // ═══════════ FIREBASE INIT ═══════════
-    const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+    const app = getApps().length ? get ?Apps()[0] : initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
-    // সেকেন্ডারি অ্যাপ: নতুন ইউজার তৈরি করলেও অ্যাডমিন সেশন লগআউট হবে না
+    // সেকেন ts্ডারি অ্যাপ: নতুন ইউজার তৈরি/পাসওয়ার্ড বদলালেও অ্য.toাডমিন সেশন লগআউট হবে না
     const creatorApp = getApps().find(a => a.name === 'AccountCreator') || initializeApp(firebaseConfig, 'AccountCreator');
     const creatorAuth = getAuth(creatorApp);
 
@@ -314,7 +339,7 @@
 
     function fmtDate(ts) {
       try {
-        const d = ts && typeof ts.toDate === 'function' ? ts.toDate() : (ts ? new Date(ts) : null);
+        const d = ts && typeof ts.toDate === 'functionDate() : (ts ? new Date(ts) : null);
         if (!d || isNaN(d)) return '—';
         return d.toLocaleDateString('bn-BD', { day: '2-digit', month: 'short', year: 'numeric' });
       } catch { return '—'; }
@@ -336,12 +361,29 @@
       toastTimer = setTimeout(() => el.classList.add('hidden'), 3800);
     }
 
+    async function copyText(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        toast('কপি হয়েছে ✅', 'success');
+      } catch { toast('কপি ব্যর্থ', 'error'); }
+    }
+
     // ═══════════ STATE ═══════════
     let accounts = [];
     let requests = [];
     let loadedAccounts = false;
     let accountsUnsub = null;
     let requestsUnsub = null;
+    const revealedPw = new Set();
 
     // ═══════════ GATE / APP ═══════════
     function showGate() {
@@ -369,7 +411,6 @@
       } else {
         stopListeners();
         if (user) {
-          // ভুল অ্যাকাউন্ট দিয়ে লগইন হয়েছে — বের করে দাও
           gateError('এই ইমেইল অ্যাডমিন নয়। শুধু ' + ADMIN_EMAIL + ' দিয়ে প্রবেশ করা যাবে।');
           signOut(auth).catch(() => {});
         }
@@ -390,7 +431,6 @@
 
       try {
         await signInWithEmailAndPassword(auth, email, password);
-        // onAuthStateChanged বাকিটা সামলাবে
       } catch (err) {
         let msg = 'লগইন ব্যর্থ হয়েছে।';
         if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') msg = 'ইমেইল বা পাসওয়ার্ড সঠিক নয়।';
@@ -438,7 +478,7 @@
         };
         const q = query(collection(db, 'orders'), where('orderType', '==', 'account-registration'), where('status', '==', 'pending'));
         requestsUnsub = onSnapshot(q, handleReq, async (err) => {
-          console.warn('request query failed, fallback full scan:', err);
+          console.warn('request query failed, fallback:', err);
           try {
             const snap = await getDocs(collection(db, 'orders'));
             const all = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -457,6 +497,7 @@
       accounts = [];
       requests = [];
       loadedAccounts = false;
+      revealedPw.clear();
     }
 
     // ═══════════ RENDER: STATS ═══════════
@@ -512,6 +553,10 @@
     function accountCard(a) {
       const verified = a.verifyStatus === 'verified';
       const initial = (a.name || a.email || '?').trim().charAt(0).toUpperCase();
+      const hasPw = !!a.adminPassword;
+      const revealed = revealedPw.has(a.id);
+      const pwDisplay = hasPw ? (revealed ? esc(a.adminPassword) : '••••••••') : 'সেট নেই';
+
       return `<div class="glass-card rounded-2xl p-4 fade-in" data-uid="${esc(a.id)}">
         <div class="flex items-start justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
@@ -524,10 +569,32 @@
           <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold ${verified ? 'bg-emerald-500/15 text-emerald-300' : 'bg-amber-500/15 text-amber-300'}">${verified ? 'ভেরিফাইড' : 'আনভেরিফাইড'}</span>
         </div>
 
-        <div class="mt-3 space-y-1 text-[11px] text-slate-400">
+        <div class="mt-3 space-y-1.5 text-[11px] text-slate-400">
           <p class="flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5 text-slate-500"></i> ${esc(a.phone || '—')}</p>
           <p class="flex items-center gap-1.5"><i data-lucide="wallet" class="w-3.5 h-3.5 text-slate-500"></i> ফি: ${a.fee ? '৳' + bn(a.fee) : '—'}${a.trxId ? ` · TrxID: <span class="font-mono">${esc(a.trxId)}</span>` : ''}</p>
           <p class="flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-500"></i> ${esc(fmtDate(a.createdAt))}${a.source === 'admin' ? ' · অ্যাডমিন তৈরি' : ''}</p>
+        </div>
+
+        <!-- PASSWORD ROW -->
+        <div class="mt-3 flex items-center justify-between gap-2 rounded-xl bg-slate-900/80 border border-slate-800 px-3 py-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <i data-lucide="key-round" class="w-4 h-4 text-amber-400 shrink-0"></i>
+            <span class="text-[11px] text-slate-400 shrink-0">পাসওয়ার্ড:</span>
+            <span data-pw-display="${esc(a.id)}" class="font-mono text-xs text-white truncate select-all">${pwDisplay}</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            ${hasPw ? `
+              <button type="button" data-act="toggle-pw" data-uid="${esc(a.id)}" class="p-1.5 rounded-lg hover:bg-slate-700 text-slate-400 hover:text-emerald-400 transition" title="${revealed ? 'লুকান' : 'দেখুন'}">
+                <i data-lucide="${revealed ? 'eye-off' : 'eye'}" class="w-3.5 h-3.5"></i>
+              </button>
+              <button type="button" data-act="copy-pw" data-uid="${esc(a.id)}" class="p-1.5 rounded-lg hover:bg-slate-700 text-slate-400 hover:text-emerald-400 transition" title="কপি করুন">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              </button>
+            ` : ''}
+            <button type="button" data-act="reset-email" data-uid="${esc(a.id)}" class="px-2 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 text-[10px] font-bold transition flex items-center gap-1" title="ইমেইলে পাসওয়ার্ড রিসেট লিংক পাঠান">
+              <i data-lucide="mail" class="w-3 h-3"></i> রিসেট
+            </button>
+          </div>
         </div>
 
         <div class="mt-3 flex flex-wrap gap-2">
@@ -537,7 +604,7 @@
           </button>
           <button type="button" data-act="edit" data-uid="${esc(a.id)}"
             class="px-3 py-1.5 rounded-lg text-[11px] font-bold transition border border-slate-600 text-slate-300 hover:bg-slate-800">
-            এডিট
+            এডিট / পাসওয়ার্ড
           </button>
           <button type="button" data-act="delete" data-uid="${esc(a.id)}"
             class="px-3 py-1.5 rounded-lg text-[11px] font-bold transition border border-rose-500/40 text-rose-300 hover:bg-rose-500/10">
@@ -574,6 +641,7 @@
     function openModal(mode, data = {}) {
       const modal = $('accModal');
       $('accFormError').classList.add('hidden');
+      $('accResetEmailWrap').classList.add('hidden');
       $('accForm').reset();
       $('accFee').value = 930;
       $('accStatus').value = 'verified';
@@ -582,6 +650,7 @@
       $('accPassword').required = false;
       $('accPassword').type = 'password';
       $('accSubmitBtn').disabled = false;
+      $('accCurrentPwBox').classList.add('hidden');
 
       if (mode === 'edit') {
         $('accModalKicker').textContent = 'Edit account';
@@ -597,9 +666,14 @@
         $('accEmail').disabled = true;
         $('accEmail').classList.add('opacity-60');
         $('accEmailHint').classList.remove('hidden');
-        $('accPasswordLabel').textContent = 'নতুন পাসওয়ার্ড (ঐচ্ছিক)';
+        $('accPasswordLabel').textContent = 'নতুন পাসওয়ার্ড (পরিবর্তন করতে চাইলে)';
         $('accPasswordHint').classList.remove('hidden');
         $('accSubmitBtn').textContent = 'আপডেট করুন';
+
+        // Current password box
+        $('accCurrentPwBox').classList.remove('hidden');
+        $('accStoredPw').textContent = data.adminPassword ? data.adminPassword : 'সেট নেই';
+        $('accCurrentPassword').value = data.adminPassword || '';
       } else {
         $('accModalKicker').textContent = 'Create account';
         $('accModalTitle').textContent = 'নতুন একাউন্ট';
@@ -648,14 +722,25 @@
     $('accSearch').addEventListener('input', renderAccounts);
     $('addAccBtn').addEventListener('click', () => openModal('create'));
 
-    $('accList').addEventListener('click', (e) => {
+    $('accList').addEventListener('click', async (e) => {
       const btn = e.target.closest('[data-act]');
       if (!btn) return;
       const acc = accounts.find(a => a.id === btn.dataset.uid);
       if (!acc) return;
+
       if (btn.dataset.act === 'toggle') toggleVerify(acc);
       else if (btn.dataset.act === 'edit') openModal('edit', { ...acc, uid: acc.id });
       else if (btn.dataset.act === 'delete') removeAccount(acc);
+      else if (btn.dataset.act === 'toggle-pw') {
+        if (revealedPw.has(acc.id)) revealedPw.delete(acc.id);
+        else revealedPw.add(acc.id);
+        renderAccounts();
+      } else if (btn.dataset.act === 'copy-pw') {
+        if (acc.adminPassword) await copyText(acc.adminPassword);
+        else toast('পাসওয়ার্ড সেভ নেই', 'warn');
+      } else if (btn.dataset.act === 'reset-email') {
+        sendReset(acc.email);
+      }
     });
 
     $('requestsList').addEventListener('click', async (e) => {
@@ -684,6 +769,34 @@
       }
     });
 
+    // ═══════════ RESET PASSWORD EMAIL ═══════════
+    async function sendReset(email) {
+      if (!email) return toast('ইমেইল নেই', 'error');
+      if (!confirm(`"${email}" ঠিকানায় পাসওয়ার্ড রিসেট লিংক পাঠাতে চান?`)) return;
+      try {
+        await sendPasswordResetEmail(creatorAuth, email);
+        toast('রিসেট ইমেইল পাঠানো হয়েছে — ইনবক্স/স্প্যাম চেক করতে বলুন 📧', 'success');
+      } catch (err) {
+        let msg = err.message || 'রিসেট ইমেইল পাঠানো যায়নি';
+        if (err.code === 'auth/user-not-found') msg = 'এই ইমেইলে Firebase Auth-এ কোনো ইউজার নেই।';
+        if (err.code === 'auth/invalid-email') msg = 'ইমেইল সঠিক নয়।';
+        toast(msg, 'error');
+      }
+    }
+
+    // Modal-এর ভেতরের রিসেট বাটন
+    let resetEmailTarget = null;
+    $('accSendResetBtn')?.addEventListener('click', async () => {
+      const email = resetEmailTarget || $('accEmail').value.trim().toLowerCase();
+      if (!email) return;
+      try {
+        await sendPasswordResetEmail(creatorAuth, email);
+        toast('রিসেট ইমেইল পাঠানো হয়েছে 📧', 'success');
+      } catch (err) {
+        toast('ব্যর্থ: ' + (err.message || err.code), 'error');
+      }
+    });
+
     // ═══════════ TOGGLE VERIFY ═══════════
     async function toggleVerify(acc) {
       const next = acc.verifyStatus === 'verified' ? 'non-verified' : 'verified';
@@ -701,6 +814,7 @@
       const errEl = $('accFormError');
       const btn = $('accSubmitBtn');
       errEl.classList.add('hidden');
+      $('accResetEmailWrap').classList.add('hidden');
 
       const uid = $('accFormUid').value;
       const mode = uid ? 'edit' : 'create';
@@ -710,29 +824,82 @@
       const fee = Number($('accFee').value) || 930;
       const trxId = $('accTrx').value.trim().toUpperCase() || 'ADMIN-CREATED';
       const status = $('accStatus').value === 'non-verified' ? 'non-verified' : 'verified';
-      const password = $('accPassword').value;
+      const newPassword = $('accPassword').value;
+      const currentPasswordInput = $('accCurrentPassword')?.value.trim() || '';
       const sourceOrder = $('accFormSourceOrder').value;
 
       const originalLabel = btn.textContent;
-      const fail = (msg) => { errEl.textContent = msg; errEl.classList.remove('hidden'); };
+      const fail = (msg, showReset = false) => {
+        errEl.textContent = msg;
+        errEl.classList.remove('hidden');
+        if (showReset) {
+          resetEmailTarget = email;
+          $('accResetEmailWrap').classList.remove('hidden');
+          const resetBtn = $('accSendResetBtn');
+          if (resetBtn) resetBtn.innerHTML = `<i data-lucide="mail" class="w-4 h-4"></i> পাসওয়ার্ড রিসেট ইমেইল পাঠান (${esc(email)})`;
+          lucide.createIcons();
+        }
+      };
       const busy = (msg) => { btn.disabled = true; btn.textContent = msg; };
       const done = () => { btn.disabled = false; btn.textContent = originalLabel; };
 
       if (!name) return fail('নাম লিখুন।');
       if (mode === 'create') {
         if (!/^\S+@\S+\.\S+$/.test(email)) return fail('সঠিক ইমেইল দিন।');
-        if (password.length < 6) return fail('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।');
-      } else if (password && password.length < 6) {
-        return fail('নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।');
+        if (newPassword.length < 6) return fail('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।');
       }
 
-      // ─── CREATE ───
+      // ═══════════ CREATE ═══════════
       if (mode === 'create') {
         busy('তৈরি হচ্ছে...');
         let createdUser = null;
         try {
-          const cred = await createUserWithEmailAndPassword(creatorAuth, email, password);
-          createdUser = cred.user;
+          let cred;
+          try {
+            cred = await createUserWithEmailAndPassword(creatorAuth, email, newPassword);
+            createdUser = cred.user;
+          } catch (createErr) {
+            // ইমেইল আগে থেকেই Auth-এ থাকলে → পাসওয়ার্ড মিলিয়ে লিংক করার চেষ্টা
+            if (createErr.code === 'auth/email-already-in-use') {
+              try {
+                const existingCred = await signInWithEmailAndPassword(creatorAuth, email, newPassword);
+                const existingUid = existingCred.user.uid;
+
+                await setDoc(doc(db, 'accounts', existingUid), {
+                  uid: existingUid,
+                  name, email, phone,
+                  role: 'client',
+                  verifyStatus: status,
+                  fee, trxId,
+                  paymentMethod: 'Admin Manual',
+                  adminPassword: newPassword,
+                  source: 'admin-linked',
+                  createdAt: serverTimestamp(),
+                  updatedAt: serverTimestamp()
+                }, { merge: true });
+
+                await signOut(creatorAuth).catch(() => {});
+
+                if (sourceOrder) {
+                  try {
+                    await updateDoc(doc(db, 'orders', sourceOrder), {
+                      status: 'approved',
+                      approvedAt: serverTimestamp(),
+                      accountUid: existingUid
+                    });
+                  } catch {}
+                }
+
+                toast('পুরনো Firebase Auth অ্যাকাউন্টের সাথে লিংক/সিঙ্ক হয়েছে ✅', 'success');
+                closeModal();
+                return;
+              } catch (signInErr) {
+                throw new Error('এই ইমেইলে আগে থেকেই Firebase Auth অ্যাকাউন্ট আছে, কিন্তু দেওয়া পাসওয়ার্ড মেলেনি। সঠিক পাসওয়ার্ড দিন অথবা "রিসেট ইমেইল" পাঠান।');
+              }
+            }
+            throw createErr;
+          }
+
           const newUid = cred.user.uid;
           try { await updateProfile(cred.user, { displayName: name }); } catch {}
 
@@ -743,7 +910,7 @@
             verifyStatus: status,
             fee, trxId,
             paymentMethod: 'Admin Manual',
-            adminPassword: password,
+            adminPassword: newPassword,
             source: 'admin',
             createdAt: serverTimestamp(),
             updatedAt: serverTimestamp()
@@ -758,7 +925,7 @@
                 approvedAt: serverTimestamp(),
                 accountUid: newUid
               });
-            } catch (e2) { console.warn(e2); }
+            } catch {}
           }
 
           toast('একাউন্ট তৈরি হয়েছে — ক্লায়েন্ট এখন auth.html থেকে লগইন করতে পারবে ✅');
@@ -769,17 +936,18 @@
             await signOut(creatorAuth).catch(() => {});
           }
           let msg = err.message || 'তৈরি করা যায়নি';
-          if (err.code === 'auth/email-already-in-use') msg = 'এই ইমেইলে আগে থেকেই একটি লগইন অ্যাকাউন্ট আছে। অন্য ইমেইল দিন, অথবা Firebase Console → Authentication থেকে পুরনোটি মুছুন।';
+          let showReset = false;
           if (err.code === 'auth/invalid-email') msg = 'ইমেইল সঠিক নয়।';
           if (err.code === 'auth/weak-password') msg = 'পাসওয়ার্ড দুর্বল (কমপক্ষে ৬ অক্ষর)।';
           if (err.code === 'auth/operation-not-allowed') msg = 'Email/Password প্রোভাইডার চালু নেই। Firebase Console → Authentication → Sign-in method → Email/Password → Enable করুন।';
           if (err.code === 'permission-denied') msg = 'Firestore রুলস অনুমতি দিচ্ছে না (permission-denied)। Rules Publish করেছেন কি না যাচাই করুন।';
-          fail(msg);
+          if (msg.includes('ইমেইল আগে থেকেই')) showReset = true;
+          fail(msg, showReset);
         } finally { done(); }
         return;
       }
 
-      // ─── EDIT ───
+      // ═══════════ EDIT ═══════════
       const acc = accounts.find(a => a.id === uid);
       if (!acc) return fail('একাউন্ট পাওয়া যায়নি।');
 
@@ -791,26 +959,51 @@
           updatedAt: serverTimestamp()
         });
 
-        if (password) {
-          let oldPass = acc.adminPassword;
-          if (!oldPass) {
-            oldPass = prompt('এই ক্লায়েন্টের বর্তমান পাসওয়ার্ড দিন (পাসওয়ার্ড পরিবর্তনের জন্য প্রয়োজন):');
-            if (!oldPass) throw new Error('পুরনো পাসওয়ার্ড ছাড়া পাসওয়ার্ড পরিবর্তন করা যাবে না।');
+        let pwMsg = '';
+
+        // পাসওয়ার্ড পরিবর্তন বা সিঙ্ক
+        if (newPassword || (currentPasswordInput && currentPasswordInput !== (acc.adminPassword || ''))) {
+          if (newPassword && newPassword.length < 6) throw new Error('নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।');
+
+          const tryCurrent = currentPasswordInput || acc.adminPassword || '';
+          if (!tryCurrent) {
+            throw new Error('Firebase বর্তমান পাসওয়ার্ড ছাড়া পাসওয়ার্ড পরিবর্তন করা যাবে না। "রিসেট ইমেইল" ব্যবহার করুন অথবা বর্তমান পাসওয়ার্ড দিন।');
           }
-          const cred = await signInWithEmailAndPassword(creatorAuth, acc.email, oldPass);
-          await updatePassword(cred.user, password);
-          await signOut(creatorAuth).catch(() => {});
-          await updateDoc(doc(db, 'accounts', uid), { adminPassword: password, updatedAt: serverTimestamp() });
+
+          try {
+            const cred = await signInWithEmailAndPassword(creatorAuth, acc.email, tryCurrent);
+            if (newPassword) {
+              await updatePassword(cred.user, newPassword);
+              await signOut(creatorAuth).catch(() => {});
+              await updateDoc(doc(db, 'accounts', uid), {
+                adminPassword: newPassword,
+                updatedAt: serverTimestamp()
+              });
+              pwMsg = 'নতুন পাসওয়ার্ড সেট হয়েছে ✅';
+            } else {
+              // শুধু বর্তমান পাসওয়ার্ড যাচাই ও Firestore-এ সিঙ্ক
+              await signOut(creatorAuth).catch(() => {});
+              await updateDoc(doc(db, 'accounts', uid), {
+                adminPassword: tryCurrent,
+                updatedAt: serverTimestamp()
+              });
+              pwMsg = 'পাসওয়ার্ড সিঙ্ক হয়েছে ✅';
+            }
+          } catch (pwErr) {
+            if (pwErr.code === 'auth/wrong-password' || pwErr.code === 'auth/invalid-credential') {
+              await signOut(creatorAuth).catch(() => {});
+              fail('প্রোফাইল আপডেট হয়েছে, তবে পাসওয়ার্ড পরিবর্তন/সিঙ্ক হয়নি: Firebase-এর বর্তমান পাসওয়ার্ড মেলেনি। সঠিক বর্তমান পাসওয়ার্ড দিন অথবা "রিসেট ইমেইল" পাঠান।', true);
+              return;
+            }
+            throw pwErr;
+          }
         }
 
-        toast('একাউন্ট আপডেট হয়েছে ✅');
+        toast('একাউন্ট আপডেট হয়েছে ✅ ' + pwMsg);
         closeModal();
       } catch (err) {
         let msg = err.message || 'আপডেট ব্যর্থ';
-        if (err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') {
-          msg = 'পুরনো পাসওয়ার্ড মেলেনি — প্রোফাইল আপডেট হয়েছে, তবে পাসওয়ার্ড পরিবর্তন হয়নি।';
-        }
-        fail(msg);
+        fail(msg, true);
       } finally { done(); }
     });
 
@@ -833,16 +1026,21 @@
         await signOut(creatorAuth).catch(() => {});
       }
 
+      if (!authDeleted) {
+        const ok = confirm('Firebase Auth থেকে লগইন অ্যাকাউন্ট মুছতে পারিনি (পাসওয়ার্ড মেলেনি বা সেশন সমস্যা)।\n\nতবুও Firestore ডকুমেন্ট (accounts) মুছে ফেলতে চান? (পরে Firebase Console → Authentication থেকে ইউজারটি ম্যানুয়ালি মুছতে হবে)');
+        if (!ok) return;
+      }
+
       try {
         await deleteDoc(doc(db, 'accounts', acc.id));
         toast(authDeleted
           ? 'একাউন্ট সম্পূর্ণ মুছে ফেলা হয়েছে'
-          : 'Firestore ডেটা মুছে ফেলা হয়েছে — লগইন আইডি মুছতে না পারায় Firebase Console → Authentication থেকে সেটি মুছুন',
+          : 'Firestore ডেটা মুছে ফেলা হয়েছে — Auth থেকে ম্যানুয়ালি মুছুন',
           authDeleted ? 'success' : 'warn');
       } catch (err) { toast('মুছতে ব্যর্থ: ' + err.message, 'error'); }
     }
 
-    // ═══════════ INIT ICONS ═══════════
+    // ═══════════ INIT ═══════════
     lucide.createIcons();
   </script>
 </body>
