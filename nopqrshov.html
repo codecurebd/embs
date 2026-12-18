@@ -2632,5 +2632,498 @@ window.addEventListener('resize', () => {
     </form>
   </div>
 </div>
+<script type="module">
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  signOut, updateProfile, updatePassword, deleteUser
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore, collection, doc, setDoc, updateDoc, deleteDoc,
+  onSnapshot, query, where, getDocs, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDbNC1ZD67zcwpLHZL3WB41dE_z8WmjbK8",
+  authDomain: "emutationbirth.firebaseapp.com",
+  projectId: "emutationbirth",
+  storageBucket: "emutationbirth.firebasestorage.app",
+  messagingSenderId: "200454817186",
+  appId: "1:200454817186:web:b28e3cbe6f72a1f4cfdefb"
+};
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const bn = (n) => Number(n || 0).toLocaleString('bn-BD');
+
+function toast(msg, type = 'success') {
+  let el = document.getElementById('accToast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'accToast';
+    document.body.appendChild(el);
+  }
+  const styles = {
+    success: 'bg-emerald-600 text-white',
+    error: 'bg-rose-600 text-white',
+    warn: 'bg-amber-500 text-slate-900',
+    info: 'bg-slate-800 text-white'
+  };
+  el.className = 'fixed bottom-20 right-4 z-[80] max-w-[85vw] rounded-xl px-4 py-3 text-xs font-bold shadow-lift transition-opacity duration-300 sm:bottom-6 ' + (styles[type] || styles.success);
+  el.style.opacity = '1';
+  el.textContent = msg;
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { el.style.opacity = '0'; }, 3400);
+}
+
+function fmtDate(ts) {
+  try {
+    const d = ts && typeof ts.toDate === 'function' ? ts.toDate() : (ts ? new Date(ts) : null);
+    if (!d || isNaN(d)) return '—';
+    return d.toLocaleDateString('bn-BD', { day: '2-digit', month: 'short', year: 'numeric' });
+  } catch { return '—'; }
+}
+
+// অ্যাডমিন প্যানেলের ডিফল্ট অ্যাপ যেদিনই তৈরি হোক, তার জন্য অপেক্ষা
+async function resolveMainApp() {
+  for (let i = 0; i < 50; i++) {
+    const main = getApps().find(a => a.name !== 'AccountCreator');
+    if (main) return main;
+    await new Promise(r => setTimeout(r, 120));
+  }
+  return null;
+}
+
+(async function initAccounts() {
+  const mainApp = await resolveMainApp();
+  if (!mainApp) {
+    const el = $('accList');
+    if (el) el.innerHTML = '<div class="card col-span-full p-8 text-center text-sm text-rose-600">Admin Firebase app পাওয়া যায়নি। পেজ রিলোড করুন।</div>';
+    return;
+  }
+
+  const db = getFirestore(mainApp);
+  // ⚠️ সেকেন্ডারি অ্যাপ: নতুন ইউজার বানালেও আপনার অ্যাডমিন সেশন লগআউট হবে না
+  const creatorApp = getApps().find(a => a.name === 'AccountCreator') || initializeApp(firebaseConfig, 'AccountCreator');
+  const creatorAuth = getAuth(creatorApp);
+
+  let accounts = [];
+  let requests = [];
+  let loadedAccounts = false;
+  let accountsUnsub = null;
+  let requestsUnsub = null;
+
+  // ─── পেজ সুইচ ───
+  function openAccountsPage() {
+    document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+    $('page-accounts')?.classList.remove('hidden');
+    const t = $('pageTitle'), s = $('pageSub');
+    if (t) t.textContent = 'একাউন্ট ম্যানেজমেন্ট';
+    if (s) s.textContent = 'ক্লায়েন্ট একাউন্ট তৈরি, ভেরিফাই ও নিয়ন্ত্রণ';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    startListeners();
+  }
+
+  $('navAccountsBtn')?.addEventListener('click', openAccountsPage);
+  $('navAccountsMobile')?.addEventListener('click', openAccountsPage);
+
+  // অন্য মেনুতে গেলে এই পেজ লুকিয়ে যাবে
+  document.addEventListener('click', (e) => {
+    const nav = e.target.closest('[data-nav]');
+    if (nav && nav.dataset.nav !== 'accounts') $('page-accounts')?.classList.add('hidden');
+  });
+
+  // ─── ডেটা লিসেনার ───
+  function startListeners() {
+    if (!accountsUnsub) {
+      accountsUnsub = onSnapshot(collection(db, 'accounts'), (snap) => {
+        accounts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        accounts.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        loadedAccounts = true;
+        renderAccounts();
+        renderStats();
+      }, (err) => {
+        console.error('[Accounts] load failed', err);
+        const el = $('accList');
+        if (el) el.innerHTML = `<div class="card col-span-full p-8 text-center text-sm text-rose-600">লোড ব্যর্থ: ${esc(err.message)}</div>`;
+      });
+    }
+
+    if (!requestsUnsub) {
+      const onReq = (snap) => {
+        requests = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        requests.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        renderRequests();
+        renderStats();
+      };
+      const q = query(collection(db, 'orders'), where('orderType', '==', 'account-registration'), where('status', '==', 'pending'));
+      requestsUnsub = onSnapshot(q, onReq, async (err) => {
+        console.warn('[Accounts] request query failed, fallback', err);
+        try {
+          const snap = await getDocs(collection(db, 'orders'));
+          const all = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          requests = all.filter(o => o.orderType === 'account-registration' && o.status === 'pending');
+          requests.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+          renderRequests();
+          renderStats();
+        } catch (e2) { console.warn(e2); }
+      });
+    }
+  }
+
+  // ─── পরিসংখ্যান ───
+  function renderStats() {
+    const verified = accounts.filter(a => a.verifyStatus === 'verified').length;
+    $('accStatTotal').textContent = bn(accounts.length);
+    $('accStatVerified').textContent = bn(verified);
+    $('accStatPending').textContent = bn(requests.length);
+    const badge = $('accountsBadge');
+    if (badge) {
+      badge.textContent = bn(requests.length);
+      badge.classList.toggle('hidden', requests.length === 0);
+    }
+  }
+
+  // ─── একাউন্ট কার্ড ───
+  function accountCard(a) {
+    const verified = a.verifyStatus === 'verified';
+    const initial = (a.name || a.email || '?').trim().charAt(0).toUpperCase();
+    return `
+    <div class="card p-4" data-uid="${esc(a.id)}">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex min-w-0 items-center gap-3">
+          <div class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-100 text-sm font-extrabold text-brand-700 dark:bg-brand-900 dark:text-brand-200">${esc(initial)}</div>
+          <div class="min-w-0">
+            <p class="truncate text-sm font-extrabold text-slate-900 dark:text-white">${esc(a.name || 'নামহীন')}</p>
+            <p class="truncate text-[11px] text-slate-500 dark:text-slate-400">${esc(a.email || '—')}</p>
+          </div>
+        </div>
+        <span class="badge ${verified ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300'}">${verified ? 'ভেরিফাইড' : 'আনভেরিফাইড'}</span>
+      </div>
+      <div class="mt-3 space-y-1 text-[11px] text-slate-500 dark:text-slate-400">
+        <p>📱 ${esc(a.phone || '—')}</p>
+        <p>💰 ফি: ${a.fee ? '৳' + bn(a.fee) : '—'}${a.trxId ? ` · TrxID: ${esc(a.trxId)}` : ''}</p>
+        <p>🗓 ${esc(fmtDate(a.createdAt))}${a.source === 'admin' ? ' · অ্যাডমিন তৈরি' : ''}</p>
+      </div>
+      <div class="mt-3 flex flex-wrap gap-2">
+        <button type="button" class="btn-ghost !px-3 !py-1.5 text-xs" data-act="toggle" data-uid="${esc(a.id)}">${verified ? 'আনভেরিফাই' : 'ভেরিফাই করুন'}</button>
+        <button type="button" class="btn-ghost !px-3 !py-1.5 text-xs" data-act="edit" data-uid="${esc(a.id)}">এডিট</button>
+        <button type="button" class="btn-danger !px-3 !py-1.5 text-xs" data-act="delete" data-uid="${esc(a.id)}">ডিলিট</button>
+      </div>
+    </div>`;
+  }
+
+  function renderAccounts() {
+    const wrap = $('accList');
+    if (!wrap) return;
+    if (!loadedAccounts) {
+      wrap.innerHTML = '<div class="card col-span-full p-8 text-center text-sm text-slate-500 dark:text-slate-400">লোড হচ্ছে...</div>';
+      return;
+    }
+    const term = ($('accSearch')?.value || '').trim().toLowerCase();
+    const list = accounts.filter(a => {
+      if (!term) return true;
+      return [a.name, a.email, a.phone, a.trxId, a.uid, a.id].some(v => String(v || '').toLowerCase().includes(term));
+    });
+    if (!list.length) {
+      wrap.innerHTML = `<div class="card col-span-full p-8 text-center">
+        <p class="text-sm font-bold text-slate-700 dark:text-slate-200">${term ? 'এই সার্চে কোনো একাউন্ট পাওয়া যায়নি' : 'এখনো কোনো একাউন্ট নেই'}</p>
+        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">উপরের “নতুন একাউন্ট” বাটনে ক্লিক করে প্রথম ক্লায়েন্ট যোগ করুন।</p>
+      </div>`;
+      return;
+    }
+    wrap.innerHTML = list.map(accountCard).join('');
+  }
+
+  // ─── আবেদন লিস্ট ───
+  function renderRequests() {
+    const wrap = $('accRequestsWrap'), listEl = $('accRequestsList'), countEl = $('accRequestsCount');
+    if (!wrap) return;
+    if (!requests.length) { wrap.classList.add('hidden'); return; }
+    wrap.classList.remove('hidden');
+    countEl.textContent = bn(requests.length);
+    listEl.innerHTML = requests.map(r => `
+      <div class="p-4" data-order="${esc(r.id)}">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="min-w-0">
+            <p class="truncate text-sm font-extrabold text-slate-900 dark:text-white">${esc(r.applicantName || r.name || 'নামহীন')}</p>
+            <p class="truncate text-[11px] text-slate-500 dark:text-slate-400">${esc(r.accountEmail || r.email || '—')} · ${esc(r.phoneNumber || '—')}</p>
+            <p class="mt-1 text-[11px] text-slate-500 dark:text-slate-400">৳${bn(r.amount || 0)} · TrxID ${esc(r.transactionId || '—')} · ${esc(fmtDate(r.createdAt))}</p>
+          </div>
+          <div class="flex shrink-0 gap-2">
+            <button type="button" class="btn-primary !px-3 !py-1.5 text-xs" data-req-act="approve" data-order="${esc(r.id)}">একাউন্ট তৈরি</button>
+            <button type="button" class="btn-danger !px-3 !py-1.5 text-xs" data-req-act="reject" data-order="${esc(r.id)}">বাতিল</button>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  // ─── মোডাল ───
+  function openModal(mode, data = {}) {
+    const modal = $('accModal');
+    if (!modal) return;
+    $('accFormError').classList.add('hidden');
+    $('accForm').reset();
+    $('accFee').value = 930;
+    $('accStatus').value = 'verified';
+    $('accFormUid').value = '';
+    $('accFormSourceOrder').value = '';
+
+    if (mode === 'edit') {
+      $('accModalKicker').textContent = 'Edit account';
+      $('accModalTitle').textContent = 'একাউন্ট এডিট';
+      $('accFormUid').value = data.uid || '';
+      $('accName').value = data.name || '';
+      $('accEmail').value = data.email || '';
+      $('accPhone').value = data.phone || '';
+      $('accFee').value = data.fee || 930;
+      $('accTrx').value = data.trxId || '';
+      $('accStatus').value = data.verifyStatus === 'non-verified' ? 'non-verified' : 'verified';
+      $('accPassword').value = '';
+      $('accPassword').required = false;
+      $('accEmail').disabled = true;
+      $('accEmail').classList.add('opacity-60');
+      $('accEmailHint').classList.remove('hidden');
+      $('accPasswordLabel').textContent = 'নতুন পাসওয়ার্ড (ঐচ্ছিক)';
+      $('accPasswordHint').classList.remove('hidden');
+      $('accSubmitBtn').textContent = 'আপডেট করুন';
+    } else {
+      $('accModalKicker').textContent = 'Create account';
+      $('accModalTitle').textContent = 'নতুন একাউন্ট';
+      $('accName').value = data.name || '';
+      $('accEmail').value = data.email || '';
+      $('accPhone').value = data.phone || '';
+      $('accPassword').value = data.password || '';
+      $('accPassword').required = true;
+      $('accFee').value = data.fee || 930;
+      $('accTrx').value = data.trxId || '';
+      $('accStatus').value = data.status || 'verified';
+      $('accEmail').disabled = false;
+      $('accEmail').classList.remove('opacity-60');
+      $('accEmailHint').classList.add('hidden');
+      $('accPasswordLabel').textContent = 'পাসওয়ার্ড *';
+      $('accPasswordHint').classList.add('hidden');
+      $('accSubmitBtn').textContent = 'একাউন্ট তৈরি করুন';
+      if (data.sourceOrder) $('accFormSourceOrder').value = data.sourceOrder;
+    }
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.classList.add('no-scroll');
+    setTimeout(() => $('accName')?.focus(), 60);
+  }
+
+  function closeModal() {
+    const modal = $('accModal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.classList.remove('no-scroll');
+  }
+
+  $('accModalClose')?.addEventListener('click', closeModal);
+  $('accCancelBtn')?.addEventListener('click', closeModal);
+  $('accModal')?.addEventListener('click', (e) => { if (e.target.id === 'accModal') closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+  $('accPasswordToggle')?.addEventListener('click', () => {
+    const inp = $('accPassword');
+    if (!inp) return;
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+  });
+
+  // ─── অ্যাকশন ───
+  $('accList')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    const acc = accounts.find(a => a.id === btn.dataset.uid);
+    if (!acc) return;
+    if (btn.dataset.act === 'toggle') toggleVerify(acc);
+    else if (btn.dataset.act === 'edit') openModal('edit', { ...acc, uid: acc.id });
+    else if (btn.dataset.act === 'delete') removeAccount(acc);
+  });
+
+  $('accSearch')?.addEventListener('input', renderAccounts);
+  $('accAddBtn')?.addEventListener('click', () => openModal('create'));
+
+  $('accRequestsList')?.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-req-act]');
+    if (!btn) return;
+    const r = requests.find(x => x.id === btn.dataset.order);
+    if (!r) return;
+
+    if (btn.dataset.reqAct === 'approve') {
+      openModal('create', {
+        name: r.applicantName || r.name || '',
+        email: r.accountEmail || r.email || '',
+        phone: r.phoneNumber || '',
+        password: r.accountPassword || '',
+        fee: r.amount || 930,
+        trxId: r.transactionId || '',
+        status: 'verified',
+        sourceOrder: r.id
+      });
+    } else {
+      if (!confirm('এই আবেদনটি বাতিল করতে চান?')) return;
+      try {
+        await updateDoc(doc(db, 'orders', r.id), { status: 'rejected', rejectedAt: serverTimestamp() });
+        toast('আবেদন বাতিল করা হয়েছে', 'info');
+      } catch (err) { toast('ব্যর্থ: ' + err.message, 'error'); }
+    }
+  });
+
+  // ─── ভেরিফাই টগল ───
+  async function toggleVerify(acc) {
+    const next = acc.verifyStatus === 'verified' ? 'non-verified' : 'verified';
+    try {
+      await updateDoc(doc(db, 'accounts', acc.id), { verifyStatus: next, updatedAt: serverTimestamp() });
+      toast(next === 'verified' ? 'ভেরিফাইড — এখন লগইন করতে পারবে ✅' : 'আনভেরিফাইড — লগইন বন্ধ থাকবে', next === 'verified' ? 'success' : 'warn');
+    } catch (err) { toast('ব্যর্থ: ' + err.message, 'error'); }
+  }
+
+  // ─── ফর্ম সাবমিট ───
+  $('accForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const errEl = $('accFormError');
+    const btn = $('accSubmitBtn');
+    errEl.classList.add('hidden');
+
+    const uid = $('accFormUid').value;
+    const mode = uid ? 'edit' : 'create';
+    const name = $('accName').value.trim();
+    const email = $('accEmail').value.trim().toLowerCase();
+    const phone = $('accPhone').value.trim();
+    const fee = Number($('accFee').value) || 930;
+    const trxId = $('accTrx').value.trim().toUpperCase() || 'ADMIN-CREATED';
+    const status = $('accStatus').value === 'non-verified' ? 'non-verified' : 'verified';
+    const password = $('accPassword').value;
+    const sourceOrder = $('accFormSourceOrder').value;
+    const originalLabel = btn.textContent;
+
+    const fail = (msg) => { errEl.textContent = msg; errEl.classList.remove('hidden'); };
+    const busy = (msg) => { btn.disabled = true; btn.textContent = msg; };
+    const done = () => { btn.disabled = false; btn.textContent = originalLabel; };
+
+    if (!name) return fail('নাম লিখুন।');
+    if (mode === 'create' && !/^\S+@\S+\.\S+$/.test(email)) return fail('সঠিক ইমেইল দিন।');
+    if (mode === 'create' && password.length < 6) return fail('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।');
+
+    if (mode === 'create') {
+      busy('তৈরি হচ্ছে...');
+      let createdUser = null;
+      try {
+        const cred = await createUserWithEmailAndPassword(creatorAuth, email, password);
+        createdUser = cred.user;
+        const newUid = cred.user.uid;
+
+        try { await updateProfile(cred.user, { displayName: name }); } catch {}
+
+        await setDoc(doc(db, 'accounts', newUid), {
+          uid: newUid,
+          name,
+          email,
+          phone,
+          role: 'client',
+          verifyStatus: status,
+          fee,
+          trxId,
+          paymentMethod: 'Admin Manual',
+          adminPassword: password,      // এডিট/ডিলিটের সময় লাগবে
+          source: 'admin',
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+
+        await signOut(creatorAuth).catch(() => {});
+
+        if (sourceOrder) {
+          try {
+            await updateDoc(doc(db, 'orders', sourceOrder), {
+              status: 'approved',
+              approvedAt: serverTimestamp(),
+              accountUid: newUid
+            });
+          } catch (e) { console.warn('order update failed', e); }
+        }
+
+        toast('একাউন্ট তৈরি হয়েছে — ক্লায়েন্ট এখন লগইন করতে পারবে ✅');
+        closeModal();
+      } catch (err) {
+        if (createdUser) {
+          try { await deleteUser(createdUser); } catch {}
+          await signOut(creatorAuth).catch(() => {});
+        }
+        let msg = err.message || 'তৈরি করা যায়নি';
+        if (err.code === 'auth/email-already-in-use') msg = 'এই ইমেইলে আগে থেকেই একটি লগইন অ্যাকাউন্ট আছে। অন্য ইমেইল দিন, অথবা Firebase Console থেকে পুরনোটি মুছুন।';
+        if (err.code === 'auth/invalid-email') msg = 'ইমেইল সঠিক নয়।';
+        if (err.code === 'auth/weak-password') msg = 'পাসওয়ার্ড দুর্বল (কমপক্ষে ৬ অক্ষর)।';
+        if (err.code === 'auth/operation-not-allowed') msg = 'Email/Password প্রোভাইডার চালু নেই।';
+        fail(msg);
+      } finally { done(); }
+      return;
+    }
+
+    // ─── EDIT ───
+    const acc = accounts.find(a => a.id === uid);
+    if (!acc) return fail('একাউন্ট পাওয়া যায়নি।');
+
+    busy('আপডেট হচ্ছে...');
+    try {
+      await updateDoc(doc(db, 'accounts', uid), {
+        name, phone, fee, trxId,
+        verifyStatus: status,
+        updatedAt: serverTimestamp()
+      });
+
+      if (password) {
+        if (password.length < 6) throw new Error('নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।');
+        let oldPass = acc.adminPassword;
+        if (!oldPass) oldPass = prompt('এই ক্লায়েন্টের বর্তমান পাসওয়ার্ড দিন (পরিবর্তনের জন্য প্রয়োজন):');
+        if (!oldPass) throw new Error('পুরনো পাসওয়ার্ড ছাড়া পাসওয়ার্ড পরিবর্তন করা যাবে না।');
+
+        const cred = await signInWithEmailAndPassword(creatorAuth, acc.email, oldPass);
+        await updatePassword(cred.user, password);
+        await signOut(creatorAuth).catch(() => {});
+        await updateDoc(doc(db, 'accounts', uid), { adminPassword: password, updatedAt: serverTimestamp() });
+      }
+
+      toast('একাউন্ট আপডেট হয়েছে ✅');
+      closeModal();
+    } catch (err) {
+      let msg = err.message || 'আপডেট ব্যর্থ';
+      if (err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') msg = 'পুরনো পাসওয়ার্ড মেলেনি, তাই পাসওয়ার্ড পরিবর্তন হয়নি (বাকি তথ্য আপডেট হয়েছে)।';
+      fail(msg);
+    } finally { done(); }
+  });
+
+  // ─── ডিলিট ───
+  async function removeAccount(acc) {
+    if (!confirm(`"${acc.name || acc.email}" একাউন্টটি স্থায়ীভাবে মুছে ফেলতে চান?\n\nলগইন অ্যাকাউন্ট ও ডেটা দুটোই মুছে যাবে।`)) return;
+
+    let pass = acc.adminPassword;
+    if (!pass) pass = prompt('এই ক্লায়েন্টের পাসওয়ার্ড দিন (লগইন অ্যাকাউন্ট মুছতে প্রয়োজন):');
+
+    let authDeleted = false;
+    if (pass) {
+      try {
+        const cred = await signInWithEmailAndPassword(creatorAuth, acc.email, pass);
+        await deleteUser(cred.user);
+        authDeleted = true;
+      } catch (err) {
+        console.warn('[Accounts] auth delete failed', err);
+      }
+    }
+
+    try {
+      await deleteDoc(doc(db, 'accounts', acc.id));
+      toast(authDeleted
+        ? 'একাউন্ট সম্পূর্ণ মুছে ফেলা হয়েছে'
+        : 'ডেটা মুছে ফেলা হয়েছে — লগইন আইডি মুছতে না পারায় সেটি Firebase Console থেকে মুছুন',
+        authDeleted ? 'success' : 'warn');
+    } catch (err) { toast('মুছতে ব্যর্থ: ' + err.message, 'error'); }
+  }
+
+})();
+</script>
 </body>
 </html>
