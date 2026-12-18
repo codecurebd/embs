@@ -15,7 +15,7 @@
             background: linear-gradient(90deg, #10b981, #14b8a6, #06b6d4);
             background-size: 200% 100%;
             animation: shimmer 1.5s ease-in-out infinite;
-            transition: width 0.4s ease;
+            transition: width 0.5s ease;
         }
         @keyframes shimmer {
             0%, 100% { background-position: 0% 50%; }
@@ -29,10 +29,19 @@
             animation: spin 0.8s linear infinite;
         }
         @keyframes spin { to { transform: rotate(360deg); } }
-        .pulse-dot {
-            animation: pulse 2s infinite;
-        }
+        .pulse-dot { animation: pulse 2s infinite; }
         @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        .file-slide-in { animation: slideIn 0.4s ease-out; }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .check-pop { animation: checkPop 0.5s ease; }
+        @keyframes checkPop {
+            0% { transform: scale(0.5); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -91,24 +100,66 @@
                 <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">EMB-Support</span> এখন সম্পূর্ণ প্রাইভেট
             </h2>
 
-            <p class="text-slate-400 text-sm sm:text-base leading-relaxed px-2">
-                সার্ভার আপগ্রেড ও ডেটা সুরক্ষার কারণে প্ল্যাটফর্মটি এখন শুধুমাত্র ভেরিফাইড মেম্বারদের জন্য। একাউন্ট খুলতে <strong class="text-emerald-400">১,০০০ টাকা</strong> এককালীন ভেরিফিকেশন ফি প্রযোজ্য।
+            <p class="text-slate-400 text-sm sm:text-base leading-relaxed px-2 mb-6">
+                সার্ভার আপগ্রেড ও ডেটা সুরক্ষার কারণে প্ল্যাটফর্মটি এখন শুধুমাত্র ভেরিফাইড মেম্বারদের জন্য। একাউন্ট খুলতে <strong class="text-emerald-400">৯৩০ টাকা</strong> এককালীন ভেরিফিকেশন ফি প্রযোজ্য।
             </p>
+
+            <!-- BIG LOGIN CARD -->
+            <div class="glass-card rounded-2xl p-4 sm:p-6 glow-accent border border-emerald-500/30 max-w-lg mx-auto">
+                <div class="flex items-center gap-3 mb-4 text-left">
+                    <div class="p-2.5 sm:p-3 rounded-xl bg-emerald-500/15 text-emerald-400 shrink-0">
+                        <i data-lucide="log-in" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm sm:text-lg font-bold text-white">ইতিমধ্যে একাউন্ট আছে?</h3>
+                        <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">ভেরিফাইড মেম্বার হিসেবে লগইন করুন</p>
+                    </div>
+                </div>
+                <a href="auth.html" class="w-full flex items-center justify-center gap-2.5 py-3.5 sm:py-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-900/40 transition active:scale-[0.98]">
+                    <i data-lucide="log-in" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                    <span>সাইন ইন করুন</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                </a>
+                <p class="text-[10px] sm:text-xs text-slate-500 mt-3 text-center">
+                    লগইন ছাড়া ড্যাশবোর্ড বা অর্ডার পেজে প্রবেশ করা যাবে না
+                </p>
+            </div>
         </section>
 
         <!-- Server Upload Loading Animation -->
         <section class="max-w-3xl mx-auto mb-8 sm:mb-12">
             <div class="glass-card rounded-2xl p-5 sm:p-6 glow-accent">
                 <div class="flex items-center gap-3 mb-4">
-                    <div class="p-2 rounded-xl bg-emerald-500/10 text-emerald-400">
+                    <div class="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 shrink-0">
                         <i data-lucide="server" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                     </div>
-                    <div class="flex-1">
-                        <h3 class="text-sm sm:text-base font-bold text-white" id="uploadTitle">সার্ভারে ফাইল আপলোড হচ্ছে...</h3>
-                        <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5" id="uploadSubtitle">নতুন সিস্টেম ও ডেটাবেস সিঙ্ক চলছে। আপলোড শেষ হলে সব সার্ভিস চালু হবে।</p>
+                    <div class="flex-1 min-w-0">
+                        <h3 class="text-sm sm:text-base font-bold text-white">সার্ভারে ফাইল আপলোড হচ্ছে...</h3>
+                        <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">নতুন সিস্টেম ও ডেটাবেস সিঙ্ক চলছে। আপলোড শেষ হলে সব সার্ভিস চালু হবে।</p>
                     </div>
-                    <div class="text-right">
+                    <div class="text-right shrink-0">
                         <div class="text-lg sm:text-2xl font-bold text-emerald-400 font-mono" id="uploadPercent">0%</div>
+                    </div>
+                </div>
+
+                <!-- Current file indicator -->
+                <div id="fileIndicator" class="mb-4 px-3 sm:px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 file-slide-in">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                            <i data-lucide="file-archive" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-2">
+                                    <span id="fileName" class="text-xs sm:text-sm font-mono font-semibold text-white truncate">auth-system.js</span>
+                                    <span id="fileSize" class="text-[10px] sm:text-xs text-slate-500 font-mono shrink-0">2.4 MB</span>
+                                </div>
+                                <div class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5">
+                                    ফাইল <span id="fileCounter" class="text-emerald-400 font-semibold">1</span> / <span id="fileTotal">8</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="fileStatusIcon" class="shrink-0">
+                            <div class="spinner"></div>
+                        </div>
                     </div>
                 </div>
 
@@ -121,7 +172,7 @@
                         <div class="spinner"></div>
                         <span id="uploadStatus">আপলোড চলছে...</span>
                     </div>
-                    <span id="uploadETA" class="font-mono">অনুগ্রহ করে অপেক্ষা করুন</span>
+                    <span class="font-mono text-slate-500">আপলোড চলমান</span>
                 </div>
             </div>
         </section>
@@ -143,7 +194,7 @@
                                 আগের পেন্ডিং অর্ডার থাকলে মাত্র <span class="text-amber-400">৫০০ টাকা</span>
                             </h3>
                             <p class="text-[11px] sm:text-sm text-slate-400 leading-relaxed">
-                                যাদের আগে অর্ডার পেন্ডিং আছে এবং টাকা পরিশোধ করেছেন — তাদের জন্য ৫০% ছাড় প্রযোজ্য। নতুন ক্লায়েন্টদের জন্য ফি <strong class="text-white">১,০০০ টাকা</strong>।
+                                যাদের আগে অর্ডার পেন্ডিং আছে এবং টাকা পরিশোধ করেছেন — তাদের জন্য ৫০% ছাড় প্রযোজ্য। নতুন ক্লায়েন্টদের জন্য ফি <strong class="text-white">৯৩০ টাকা</strong>।
                             </p>
                         </div>
                         <div class="text-left sm:text-right shrink-0">
@@ -219,12 +270,12 @@
                             <button type="button" id="typeNew" onclick="selectAccountType('new')"
                                 class="account-type-btn px-2 py-2.5 rounded-xl border text-[11px] sm:text-xs font-semibold transition text-center">
                                 <div class="font-bold">নতুন ক্লায়েন্ট</div>
-                                <div class="text-[10px] opacity-80 mt-0.5">৳১,০০০</div>
+                                <div class="text-[10px] opacity-80 mt-0.5">৳৯৩০</div>
                             </button>
                             <button type="button" id="typePending" onclick="selectAccountType('pending')"
                                 class="account-type-btn px-2 py-2.5 rounded-xl border text-[11px] sm:text-xs font-semibold transition text-center">
                                 <div class="font-bold">পেন্ডিং অর্ডার আছে</div>
-                                <div class="text-[10px] opacity-80 mt-0.5">৳৫০০ (৫০% ছাড়)</div>
+                                <div class="text-[10px] opacity-80 mt-0.5">৳৫০০ (বিশেষ ছাড়)</div>
                             </button>
                         </div>
                     </div>
@@ -236,7 +287,7 @@
                                 <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
                                 নগদ পেমেন্ট
                             </span>
-                            <span class="text-[10px] sm:text-xs font-bold bg-orange-500/20 text-orange-300 px-2 py-0.5 rounded" id="paymentAmountBadge">৳১,০০০</span>
+                            <span class="text-[10px] sm:text-xs font-bold bg-orange-500/20 text-orange-300 px-2 py-0.5 rounded" id="paymentAmountBadge">৳৯৩০</span>
                         </div>
                         <div class="flex items-center justify-between bg-slate-950 border border-slate-800 rounded-lg px-3 py-2">
                             <span id="nagadNumber" class="font-mono text-sm sm:text-lg font-bold text-white tracking-wider">01350141762</span>
@@ -246,7 +297,7 @@
                             </button>
                         </div>
                         <p class="text-[10px] sm:text-[11px] text-slate-400 mt-2 leading-relaxed" id="paymentHint">
-                            উপরের নগদ নম্বরে <strong class="text-slate-200" id="paymentAmountHint">১,০০০ টাকা</strong> Send Money করে TrxID নিচে দিন।
+                            উপরের নগদ নম্বরে <strong class="text-slate-200" id="paymentAmountHint">৯৩০ টাকা</strong> Send Money করে TrxID নিচে দিন।
                         </p>
                     </div>
 
@@ -294,7 +345,7 @@
                         <div class="flex items-start gap-2 pt-1">
                             <input type="checkbox" id="confirmCheck" required class="mt-1 rounded border-slate-700 bg-slate-900 text-emerald-500 focus:ring-emerald-500">
                             <label for="confirmCheck" class="text-[10px] sm:text-xs text-slate-400 leading-relaxed">
-                                আমি নিশ্চিত করছি যে <strong class="text-slate-200" id="confirmAmount">১,০০০ টাকা</strong> পরিশোধ করেছি এবং جميع নিয়মাবলি মেনে নিচ্ছি।
+                                আমি নিশ্চিত করছি যে <strong class="text-slate-200" id="confirmAmount">৯৩০ টাকা</strong> পরিশোধ করেছি এবং جميع নিয়মাবলি মেনে নিচ্ছি।
                             </label>
                         </div>
 
@@ -341,13 +392,12 @@
 
         // ─── Account Type Selection ───
         let selectedType = 'new';
-        const ACCOUNT_PRICES = { new: 1000, pending: 500 };
+        const ACCOUNT_PRICES = { new: 930, pending: 500 };
 
         function selectAccountType(type) {
             selectedType = type;
             const price = ACCOUNT_PRICES[type];
 
-            // Button styles
             document.querySelectorAll('.account-type-btn').forEach(btn => {
                 btn.classList.remove('border-emerald-500', 'bg-emerald-500/10', 'text-emerald-300');
                 btn.classList.add('border-slate-700', 'bg-slate-900/90', 'text-slate-300');
@@ -356,7 +406,6 @@
             activeBtn.classList.remove('border-slate-700', 'bg-slate-900/90', 'text-slate-300');
             activeBtn.classList.add('border-emerald-500', 'bg-emerald-500/10', 'text-emerald-300');
 
-            // Update payment UI
             const badge = document.getElementById('paymentAmountBadge');
             const hint = document.getElementById('paymentAmountHint');
             const confirm = document.getElementById('confirmAmount');
@@ -394,38 +443,93 @@
             setTimeout(() => { btnText.innerText = 'কপি'; }, 2000);
         }
 
-        // ─── Server Upload Progress Simulation ───
-        let uploadPercent = 0;
-        const uploadBar = document.getElementById('uploadBar');
-        const uploadPercentEl = document.getElementById('uploadPercent');
-        const uploadTitle = document.getElementById('uploadTitle');
-        const uploadSubtitle = document.getElementById('uploadSubtitle');
-        const uploadStatus = document.getElementById('uploadStatus');
-        const uploadETA = document.getElementById('uploadETA');
-
-        const statusMessages = [
-            'ডেটাবেস স্কিমা যাচাই হচ্ছে...',
-            'ফায়ারবেস কনফিগারেশন সিঙ্ক হচ্ছে...',
-            'অথেনটিকেশন সিস্টেম আপডেট হচ্ছে...',
-            'অ্যাডমিন প্যানেল রুলস প্রয়োগ হচ্ছে...',
-            'চ্যাট সিস্টেম মাইগ্রেট হচ্ছে...',
-            'ফাইনাল ভ্যালিডেশন চলছে...'
+        // ─── LOOPING Server Upload Simulation ───
+        const uploadFiles = [
+            { name: 'auth-system.js', size: '2.4 MB' },
+            { name: 'database-schema.json', size: '845 KB' },
+            { name: 'chat-module.js', size: '1.8 MB' },
+            { name: 'admin-panel.html', size: '412 KB' },
+            { name: 'security-rules.txt', size: '128 KB' },
+            { name: 'user-data.enc', size: '5.2 MB' },
+            { name: 'session-manager.js', size: '634 KB' },
+            { name: 'index-bundle.js', size: '3.1 MB' }
         ];
 
-        function simulateUpload() {
-            const interval = setInterval(() => {
-                // Random increment between 1-6% for realistic feel
-                uploadPercent += Math.random() * 5 + 1;
+        const uploadBar = document.getElementById('uploadBar');
+        const uploadPercentEl = document.getElementById('uploadPercent');
+        const uploadStatus = document.getElementById('uploadStatus');
+        const fileNameEl = document.getElementById('fileName');
+        const fileSizeEl = document.getElementById('fileSize');
+        const fileCounterEl = document.getElementById('fileCounter');
+        const fileTotalEl = document.getElementById('fileTotal');
+        const fileIndicator = document.getElementById('fileIndicator');
+        const fileStatusIcon = document.getElementById('fileStatusIcon');
+
+        fileTotalEl.textContent = uploadFiles.length;
+
+        let currentFileIdx = 0;
+        let uploadPercent = 0;
+        let currentInterval = null;
+
+        const statusMessages = [
+            'ফাইল স্ট্রিম হচ্ছে...',
+            'ডেটা এনক্রিপ্ট হচ্ছে...',
+            'চাঙ্ক সিঙ্ক হচ্ছে...',
+            'চেকসাম যাচাই হচ্ছে...',
+            'সার্ভারে রাইট হচ্ছে...',
+            'ফাইনাল ভেরিফিকেশন চলছে...'
+        ];
+
+        function updateFileDisplay() {
+            const file = uploadFiles[currentFileIdx];
+            fileNameEl.textContent = file.name;
+            fileSizeEl.textContent = file.size;
+            fileCounterEl.textContent = currentFileIdx + 1;
+
+            // Trigger slide-in animation
+            fileIndicator.classList.remove('file-slide-in');
+            void fileIndicator.offsetWidth;
+            fileIndicator.classList.add('file-slide-in');
+
+            // Reset status icon to spinner
+            fileStatusIcon.innerHTML = '<div class="spinner"></div>';
+        }
+
+        function showFileComplete() {
+            fileStatusIcon.innerHTML = '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 check-pop"></i>';
+            lucide.createIcons();
+        }
+
+        function startNextFile() {
+            currentFileIdx = (currentFileIdx + 1) % uploadFiles.length;
+            uploadPercent = 0;
+            updateFileDisplay();
+            uploadBar.style.width = '0%';
+            uploadPercentEl.textContent = '0%';
+            uploadStatus.textContent = statusMessages[0];
+            runUploadCycle();
+        }
+
+        function runUploadCycle() {
+            if (currentInterval) clearInterval(currentInterval);
+
+            currentInterval = setInterval(() => {
+                // Slower increment: 0.8 - 2.5% per tick
+                uploadPercent += Math.random() * 1.7 + 0.8;
 
                 if (uploadPercent >= 100) {
                     uploadPercent = 100;
                     uploadBar.style.width = '100%';
                     uploadPercentEl.textContent = '100%';
-                    uploadTitle.textContent = '✅ আপলোড সম্পন্ন';
-                    uploadSubtitle.textContent = 'সার্ভার আপগ্রেড সফলভাবে সম্পন্ন হয়েছে। সব সার্ভিস চালু হয়েছে।';
-                    uploadStatus.textContent = 'প্রস্তুত';
-                    uploadETA.textContent = 'সিস্টেম সক্রিয়';
-                    clearInterval(interval);
+                    uploadStatus.textContent = 'ফাইল সম্পন্ন — পরের ফাইল শুরু হচ্ছে...';
+                    showFileComplete();
+
+                    clearInterval(currentInterval);
+
+                    // Wait a bit then move to next file (creates loop)
+                    setTimeout(() => {
+                        startNextFile();
+                    }, 1400);
                     return;
                 }
 
@@ -433,14 +537,16 @@
                 uploadBar.style.width = pct + '%';
                 uploadPercentEl.textContent = pct + '%';
 
-                // Update status message
                 const msgIdx = Math.floor((pct / 100) * statusMessages.length);
                 if (statusMessages[msgIdx]) {
                     uploadStatus.textContent = statusMessages[msgIdx];
                 }
             }, 800);
         }
-        simulateUpload();
+
+        // Start the loop
+        updateFileDisplay();
+        runUploadCycle();
     </script>
 
     <!-- Firebase Order Submission -->
@@ -489,7 +595,7 @@
             const payMethod = document.getElementById('payMethod').value;
             const trxId = document.getElementById('trxId').value.trim().toUpperCase();
 
-            const amount = selectedType === 'pending' ? 500 : 1000;
+            const amount = selectedType === 'pending' ? 500 : 930;
             const orderId = generateAccountOrderId();
 
             submitBtn.disabled = true;
@@ -515,7 +621,7 @@
                 tier: 1,
                 recipientAgeCategory: 'minor',
                 amount,
-                savings: selectedType === 'pending' ? 500 : 0,
+                savings: selectedType === 'pending' ? 430 : 0,
                 applicants,
                 applicantName: fullName,
                 accountEmail: email,
