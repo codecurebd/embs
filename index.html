@@ -3,175 +3,120 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EMB-Support | Private Gateway</title>
+    <title>EMB-Support | Private Access Portal</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         body {
             font-family: 'Hind Siliguri', 'Inter', sans-serif;
-            background-color: #0b0f19;
+            background: #090d16;
             color: #e2e8f0;
         }
-        .glass-card {
-            background: rgba(17, 24, 39, 0.88);
-            backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .glow-accent {
-            box-shadow: 0 0 45px -12px rgba(16, 185, 129, 0.28);
+        .portal-banner {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(19, 36, 56, 0.92) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.22);
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+<body class="min-h-screen flex flex-col">
 
-    <!-- Top Private Notice -->
-    <div class="bg-emerald-500/10 border-b border-emerald-500/20 py-2 px-4 text-center text-xs sm:text-sm text-emerald-300 font-medium">
-        Private Enterprise Access — অনুমোদিত মেম্বার ও সেশনধারীদের জন্য সংরক্ষিত পোর্টাল।
+    <!-- Upload Strip -->
+    <div class="bg-sky-500/10 border-b border-sky-400/20 px-4 py-2 text-center text-xs text-sky-200 flex items-center justify-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+        <span>নতুন ভার্সন সার্ভারে আপলোড হচ্ছে — লগইন ও চ্যাট গেটওয়ে সক্রিয়।</span>
     </div>
 
-    <!-- Navigation Bar -->
-    <header class="sticky top-0 z-40 bg-[#0b0f19]/90 backdrop-blur-md border-b border-slate-800/80">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-            <a href="index.html" class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-950/60">
-                    <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+    <!-- Header -->
+    <header class="border-b border-slate-800/90 bg-[#090d16]/95 sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300">
+                    <i data-lucide="globe" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <div class="text-lg font-bold text-white leading-none">EMB-Support</div>
-                    <div class="text-[10px] text-emerald-400 uppercase tracking-wider mt-0.5">Private Portal</div>
+                    <div class="font-bold text-white leading-none">EMB-Support</div>
+                    <div class="text-[10px] text-sky-300 uppercase tracking-wider mt-0.5">Entry Portal</div>
                 </div>
             </a>
 
             <nav class="flex items-center gap-2">
-                <a href="group-chat.html" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/60 transition flex items-center gap-1.5">
-                    <i data-lucide="users" class="w-4 h-4 text-emerald-400"></i>
-                    <span class="hidden sm:inline">গ্রুপ চ্যাট</span>
-                </a>
-                <a href="support-chat.html" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/60 transition flex items-center gap-1.5">
-                    <i data-lucide="headphones" class="w-4 h-4 text-emerald-400"></i>
-                    <span class="hidden sm:inline">সাপোর্ট চ্যাট</span>
-                </a>
-
-                <!-- Guest Auth Links -->
-                <div id="guestNavActions" class="flex items-center gap-2">
-                    <a href="auth.html?mode=login" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:text-white border border-slate-700 hover:border-slate-500 transition">
-                        Sign In
-                    </a>
-                    <a href="auth.html?mode=signup" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-950/50 transition">
-                        Sign Up
-                    </a>
+                <a href="group-chat.html" class="px-3 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200">গ্রুপ চ্যাট</a>
+                <a href="support-chat.html" class="px-3 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200">সাপোর্ট চ্যাট</a>
+                <div id="guestNav" class="flex items-center gap-2">
+                    <a href="auth.html?mode=login" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-sky-400/40 text-sky-200 hover:bg-sky-500/10">Sign In</a>
+                    <a href="auth.html?mode=signup" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950">Sign Up</a>
                 </div>
-
-                <!-- Authenticated Nav Actions -->
-                <div id="memberNavActions" class="hidden items-center gap-2">
-                    <a href="dashboard.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition">
-                        Dashboard
-                    </a>
-                    <a id="adminNavLink" href="nopqrshov.html" class="hidden px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 hover:bg-amber-500/30 transition">
-                        Admin
-                    </a>
+                <div id="memberNav" class="hidden items-center gap-2">
+                    <a href="dashboard.html" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950">Dashboard</a>
+                    <a id="adminNav" href="nopqrshov.html" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30">Admin</a>
                 </div>
             </nav>
         </div>
     </header>
 
-    <!-- Main Gateway -->
-    <main class="flex-grow flex items-center justify-center px-4 sm:px-6 py-12">
-        <div class="w-full max-w-4xl space-y-6">
-
-            <!-- Primary Private Card -->
-            <section class="glass-card rounded-3xl p-7 sm:p-10 text-center glow-accent">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold mb-5">
-                    <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-                    Restricted Access Gateway
-                </div>
-
-                <h1 class="text-3xl sm:text-5xl font-bold text-white tracking-tight mb-4">
-                    EMB-Support প্রাইভেট পোর্টাল
+    <!-- Main -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-12 space-y-8">
+        <section class="portal-banner rounded-3xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 text-xs font-semibold border border-sky-400/25">
+                    <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i>
+                    Server Build Deployment in Progress
+                </span>
+                <h1 class="text-3xl sm:text-5xl font-bold text-white leading-tight">
+                    EMB-Support প্রাইভেট অ্যাক্সেস গেটওয়ে
                 </h1>
-
-                <p class="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto leading-relaxed mb-8">
-                    নিরাপত্তার স্বার্থে মূল পোর্টালের বিস্তারিত তথ্য ও অভ্যন্তরীণ মডিউলগুলো লগইন ছাড়া উন্মুক্ত নয়। অ্যাকাউন্টে প্রবেশ করতে <strong class="text-white">Sign In</strong> করুন অথবা নতুন মেম্বারশিপ আবেদনের জন্য <strong class="text-emerald-400">Sign Up</strong> সম্পন্ন করুন।
+                <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                    সার্ভারে নতুন ভার্সন আপলোড চলছে। সাইন আউট না করা পর্যন্ত আপনার সেশন ব্রাউজারে সংরক্ষিত থাকবে; লগইন থাকলে সরাসরি ড্যাশবোর্ডে যেতে পারবেন।
                 </p>
 
-                <!-- Guest CTAs -->
-                <div id="guestHeroActions" class="flex flex-wrap items-center justify-center gap-3.5 mb-8">
-                    <a href="auth.html?mode=login" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-950/60 transition flex items-center justify-center gap-2">
-                        <i data-lucide="log-in" class="w-4 h-4"></i>
-                        Sign In (ইমেইল / Google)
-                    </a>
-                    <a href="auth.html?mode=signup" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-700 transition flex items-center justify-center gap-2">
-                        <i data-lucide="user-plus" class="w-4 h-4 text-emerald-400"></i>
-                        Sign Up / Account Request
-                    </a>
+                <div id="guestCtas" class="flex flex-wrap gap-3 pt-2">
+                    <a href="auth.html?mode=login" class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm">Sign In</a>
+                    <a href="auth.html?mode=signup" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm border border-slate-700">Sign Up / আবেদন</a>
                 </div>
 
-                <!-- Authenticated Session Banner -->
-                <div id="memberSessionBox" class="hidden max-w-xl mx-auto mb-8 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
+                <div id="memberBanner" class="hidden p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <div class="text-xs text-emerald-300 font-semibold">সক্রিয় সেশন শনাক্ত হয়েছে</div>
-                        <div id="sessionEmailText" class="text-sm font-bold text-white mt-0.5">—</div>
-                        <div id="sessionMetaText" class="text-[11px] text-slate-300 mt-0.5">accounts • checking...</div>
+                        <div id="sessionEmail" class="text-sm font-bold text-white">—</div>
+                        <div id="sessionStatus" class="text-xs text-emerald-300">accounts • checking...</div>
                     </div>
-                    <a href="dashboard.html" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shrink-0">
-                        ড্যাশবোর্ডে যান
-                    </a>
+                    <a href="dashboard.html" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold text-center">Open Dashboard</a>
                 </div>
-
-                <!-- Allowed Guest Channels -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left max-w-2xl mx-auto">
-                    <a href="group-chat.html" class="p-4 rounded-2xl bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition flex items-center justify-between">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
-                                <i data-lucide="messages-square" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <div class="text-sm font-bold text-white">গ্রুপ চ্যাট</div>
-                                <div class="text-xs text-slate-400">সাধারণ আলোচনা ও নোটিশ</div>
-                            </div>
-                        </div>
-                        <i data-lucide="arrow-right" class="w-4 h-4 text-slate-500"></i>
-                    </a>
-
-                    <a href="support-chat.html" class="p-4 rounded-2xl bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition flex items-center justify-between">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center">
-                                <i data-lucide="headset" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <div class="text-sm font-bold text-white">সাপোর্ট চ্যাট</div>
-                                <div class="text-xs text-slate-400">অ্যাকাউন্ট ও ভেরিফিকেশন সহায়তা</div>
-                            </div>
-                        </div>
-                        <i data-lucide="arrow-right" class="w-4 h-4 text-slate-500"></i>
-                    </a>
-                </div>
-            </section>
-
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-slate-800/80 bg-[#080b12] py-5 px-4 text-center text-xs text-slate-500">
-        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-            <span>&copy; 2026 <strong class="text-slate-300">EMB-Support</strong>. সর্বস্বত্ব সংরক্ষিত।</span>
-            <div class="flex items-center gap-4">
-                <a href="auth.html?mode=login" class="hover:text-emerald-400 transition">Sign In</a>
-                <a href="auth.html?mode=signup" class="hover:text-emerald-400 transition">Sign Up</a>
-                <a href="group-chat.html" class="hover:text-emerald-400 transition">Group Chat</a>
-                <a href="support-chat.html" class="hover:text-emerald-400 transition">Support Chat</a>
             </div>
-        </div>
-    </footer>
+
+            <div class="lg:col-span-5 bg-slate-950/70 border border-slate-800 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between text-xs">
+                    <span class="text-slate-300 font-semibold flex items-center gap-2">
+                        <span class="w-3.5 h-3.5 border-2 border-sky-400 border-t-transparent rounded-full animate-spin"></span>
+                        সার্ভারে আপলোড হচ্ছে
+                    </span>
+                    <span id="idxPct" class="font-mono text-sky-300 font-bold">79%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden">
+                    <div id="idxBar" class="h-full bg-sky-400 transition-all duration-700" style="width: 79%;"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                    <a href="group-chat.html" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-white">গ্রুপ চ্যাট →</a>
+                    <a href="support-chat.html" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-semibold text-white">সাপোর্ট চ্যাট →</a>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <script>
         lucide.createIcons();
+        const idxStages = [79, 86, 92, 83];
+        let i = 0;
+        setInterval(() => {
+            i = (i + 1) % idxStages.length;
+            document.getElementById('idxBar').style.width = `${idxStages[i]}%`;
+            document.getElementById('idxPct').textContent = `${idxStages[i]}%`;
+        }, 2800);
     </script>
 
     <script type="module">
         import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getAuth, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
         import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -186,48 +131,28 @@
         const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
-
-        const guestNavActions = document.getElementById('guestNavActions');
-        const memberNavActions = document.getElementById('memberNavActions');
-        const guestHeroActions = document.getElementById('guestHeroActions');
-        const memberSessionBox = document.getElementById('memberSessionBox');
-        const adminNavLink = document.getElementById('adminNavLink');
-        const sessionEmailText = document.getElementById('sessionEmailText');
-        const sessionMetaText = document.getElementById('sessionMetaText');
+        setPersistence(auth, browserLocalPersistence).catch(() => {});
 
         onAuthStateChanged(auth, async (user) => {
-            if (!user) {
-                guestNavActions.classList.remove('hidden');
-                guestNavActions.classList.add('flex');
-                memberNavActions.classList.add('hidden');
-                memberNavActions.classList.remove('flex');
-                guestHeroActions.classList.remove('hidden');
-                memberSessionBox.classList.add('hidden');
-                adminNavLink.classList.add('hidden');
-                return;
-            }
+            const isLoggedIn = Boolean(user);
+            document.getElementById('guestNav').classList.toggle('hidden', isLoggedIn);
+            document.getElementById('memberNav').classList.toggle('hidden', !isLoggedIn);
+            document.getElementById('memberNav').classList.toggle('flex', isLoggedIn);
+            document.getElementById('guestCtas').classList.toggle('hidden', isLoggedIn);
+            document.getElementById('memberBanner').classList.toggle('hidden', !isLoggedIn);
+            document.getElementById('memberBanner').classList.toggle('flex', isLoggedIn);
 
-            guestNavActions.classList.add('hidden');
-            guestNavActions.classList.remove('flex');
-            memberNavActions.classList.remove('hidden');
-            memberNavActions.classList.add('flex');
-            guestHeroActions.classList.add('hidden');
-            memberSessionBox.classList.remove('hidden');
-            memberSessionBox.classList.add('flex');
-
-            sessionEmailText.textContent = user.email || user.displayName || 'Authenticated Account';
-
+            if (!user) return;
+            document.getElementById('sessionEmail').textContent = user.email || 'Authenticated User';
             try {
                 const snap = await getDoc(doc(db, 'accounts', user.uid));
-                const data = snap.exists() ? snap.data() : {};
-                const role = (data.role || 'client').toLowerCase();
-                const verifyStatus = (data.verifyStatus || 'non-verified').toLowerCase();
-                sessionMetaText.textContent = `Role: ${role} • Status: ${verifyStatus}`;
-                if (role === 'admin') {
-                    adminNavLink.classList.remove('hidden');
-                }
+                const d = snap.exists() ? snap.data() : {};
+                const role = (d.role || 'client').toLowerCase();
+                const status = (d.verifyStatus || 'non-verified').toLowerCase();
+                document.getElementById('sessionStatus').textContent = `Role: ${role} • Status: ${status}`;
+                document.getElementById('adminNav').classList.toggle('hidden', role !== 'admin');
             } catch {
-                sessionMetaText.textContent = 'Account session active';
+                document.getElementById('sessionStatus').textContent = 'Session active';
             }
         });
     </script>
