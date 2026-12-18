@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EMB-Support | নতুন ভার্সন আপলোড ও প্রাইভেট মেম্বারশিপ পোর্টাল</title>
+    <title>EMB-Support | Private Gateway</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -14,390 +14,165 @@
             color: #e2e8f0;
         }
         .glass-card {
-            background: rgba(17, 24, 39, 0.85);
-            backdrop-filter: blur(12px);
+            background: rgba(17, 24, 39, 0.88);
+            backdrop-filter: blur(14px);
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
         .glow-accent {
-            box-shadow: 0 0 40px -10px rgba(16, 185, 129, 0.25);
-        }
-        @keyframes shimmerMove {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(260%); }
-        }
-        .shimmer-bar {
-            animation: shimmerMove 2.2s infinite ease-in-out;
+            box-shadow: 0 0 45px -12px rgba(16, 185, 129, 0.28);
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
 
-    <!-- Top Status Bar -->
-    <div class="bg-amber-500/10 border-b border-amber-500/20 py-2 px-4 text-center text-xs sm:text-sm text-amber-300 font-medium flex items-center justify-center gap-2">
-        <span class="relative flex h-2.5 w-2.5">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
-        </span>
-        <span>ওয়েবসাইটের নতুন ভার্সন আপলোড ও সার্ভার আপডেট চলছে — অ্যাকাউন্ট আবেদন ও চ্যাট সিস্টেম সক্রিয়।</span>
+    <!-- Top Private Notice -->
+    <div class="bg-emerald-500/10 border-b border-emerald-500/20 py-2 px-4 text-center text-xs sm:text-sm text-emerald-300 font-medium">
+        Private Enterprise Access — অনুমোদিত মেম্বার ও সেশনধারীদের জন্য সংরক্ষিত পোর্টাল।
     </div>
 
     <!-- Navigation Bar -->
-    <header class="sticky top-0 z-50 bg-[#0b0f19]/90 backdrop-blur-md border-b border-slate-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-900/40">
+    <header class="sticky top-0 z-40 bg-[#0b0f19]/90 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-950/60">
                     <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
                 </div>
                 <div>
-                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white leading-none">EMB-Support</h1>
-                    <p class="text-[11px] text-emerald-400 font-medium tracking-wider uppercase mt-0.5">Private Enterprise Portal</p>
+                    <div class="text-lg font-bold text-white leading-none">EMB-Support</div>
+                    <div class="text-[10px] text-emerald-400 uppercase tracking-wider mt-0.5">Private Portal</div>
                 </div>
-            </div>
+            </a>
 
-            <nav class="flex items-center gap-2 sm:gap-3">
+            <nav class="flex items-center gap-2">
                 <a href="group-chat.html" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/60 transition flex items-center gap-1.5">
                     <i data-lucide="users" class="w-4 h-4 text-emerald-400"></i>
                     <span class="hidden sm:inline">গ্রুপ চ্যাট</span>
-                    <span class="sm:hidden">গ্রুপ</span>
                 </a>
-                <a href="support-chat.html" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1.5 shadow-lg shadow-emerald-900/30">
-                    <i data-lucide="headphones" class="w-4 h-4"></i>
+                <a href="support-chat.html" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/60 transition flex items-center gap-1.5">
+                    <i data-lucide="headphones" class="w-4 h-4 text-emerald-400"></i>
                     <span class="hidden sm:inline">সাপোর্ট চ্যাট</span>
-                    <span class="sm:hidden">সাপোর্ট</span>
                 </a>
+
+                <!-- Guest Auth Links -->
+                <div id="guestNavActions" class="flex items-center gap-2">
+                    <a href="auth.html?mode=login" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:text-white border border-slate-700 hover:border-slate-500 transition">
+                        Sign In
+                    </a>
+                    <a href="auth.html?mode=signup" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-950/50 transition">
+                        Sign Up
+                    </a>
+                </div>
+
+                <!-- Authenticated Nav Actions -->
+                <div id="memberNavActions" class="hidden items-center gap-2">
+                    <a href="dashboard.html" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition">
+                        Dashboard
+                    </a>
+                    <a id="adminNavLink" href="nopqrshov.html" class="hidden px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 hover:bg-amber-500/30 transition">
+                        Admin
+                    </a>
+                </div>
             </nav>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 w-full">
+    <!-- Main Gateway -->
+    <main class="flex-grow flex items-center justify-center px-4 sm:px-6 py-12">
+        <div class="w-full max-w-4xl space-y-6">
 
-        <!-- Hero Section -->
-        <section class="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs sm:text-sm font-semibold mb-5">
-                <i data-lucide="upload-cloud" class="w-4 h-4 animate-bounce"></i>
-                নতুন ভার্সন আপলোড হচ্ছে — প্রাইভেট পোর্টাল আপডেট
-            </div>
-
-            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-4">
-                নিরাপত্তার স্বার্থে <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">EMB-Support</span> নতুন ভার্সনে আপগ্রেড হচ্ছে
-            </h2>
-
-            <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-8">
-                আমাদের পূর্বের সেবা ও বিশ্বস্ততা সম্পর্কে আপনারা অবগত। বর্তমানে ওয়েবসাইটের নতুন ভার্সন আপলোড ও সার্ভার সিঙ্কিং চলছে। আপডেট চলাকালীন নতুন অ্যাকাউন্ট ফি <strong class="text-white">৳১,০০০</strong>—তবে যাদের আগের পেইড অর্ডার পেন্ডিং আছে, তারা অর্ডারে ব্যবহৃত ইমেইল দিয়ে <strong class="text-emerald-400">৫০% ছাড়ে ৳৫০০</strong>-তে আবেদন করতে পারবেন।
-            </p>
-
-            <!-- Animated Upload / Update Loading Screen -->
-            <div class="glass-card max-w-xl mx-auto px-5 sm:px-7 py-5 rounded-2xl mb-8 glow-accent text-left">
-                <div class="flex items-center justify-between gap-3 mb-3">
-                    <div class="flex items-center gap-3">
-                        <div class="relative w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
-                            <span class="w-5 h-5 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin"></span>
-                        </div>
-                        <div>
-                            <p class="text-sm font-bold text-white">নতুন ভার্সন আপলোড হচ্ছে</p>
-                            <p id="uploadStageText" class="text-xs text-emerald-300">প্রাইভেট রাউটিং ও সিকিউরিটি মডিউল সিঙ্ক হচ্ছে...</p>
-                        </div>
-                    </div>
-                    <span id="uploadPctText" class="font-mono text-sm font-bold text-emerald-400 bg-slate-900 border border-slate-700/70 px-2.5 py-1 rounded-lg">78%</span>
+            <!-- Primary Private Card -->
+            <section class="glass-card rounded-3xl p-7 sm:p-10 text-center glow-accent">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold mb-5">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                    Restricted Access Gateway
                 </div>
 
-                <div class="relative w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
-                    <div id="uploadProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-700" style="width: 78%;"></div>
-                    <div class="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/30 to-transparent shimmer-bar"></div>
-                </div>
-                <p class="text-[11px] text-slate-400 mt-2.5">
-                    সার্ভারে নতুন বিল্ড পুশ করা হচ্ছে। আপলোড চলাকালীনও নিচের ফর্ম থেকে অ্যাকাউন্টের আবেদন সাবমিট করা যাবে।
+                <h1 class="text-3xl sm:text-5xl font-bold text-white tracking-tight mb-4">
+                    EMB-Support প্রাইভেট পোর্টাল
+                </h1>
+
+                <p class="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto leading-relaxed mb-8">
+                    নিরাপত্তার স্বার্থে মূল পোর্টালের বিস্তারিত তথ্য ও অভ্যন্তরীণ মডিউলগুলো লগইন ছাড়া উন্মুক্ত নয়। অ্যাকাউন্টে প্রবেশ করতে <strong class="text-white">Sign In</strong> করুন অথবা নতুন মেম্বারশিপ আবেদনের জন্য <strong class="text-emerald-400">Sign Up</strong> সম্পন্ন করুন।
                 </p>
-            </div>
 
-            <!-- Quick Chat CTAs -->
-            <div class="flex flex-wrap items-center justify-center gap-3">
-                <a href="group-chat.html" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition flex items-center justify-center gap-2">
-                    <i data-lucide="messages-square" class="w-4 h-4 text-emerald-400"></i>
-                    লাইভ গ্রুপ চ্যাটে যুক্ত হোন
-                </a>
-                <a href="support-chat.html" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold text-sm shadow-lg shadow-emerald-900/30 transition flex items-center justify-center gap-2">
-                    <i data-lucide="headset" class="w-4 h-4"></i>
-                    সরাসরি সাপোর্ট চ্যাটে কথা বলুন
-                </a>
-            </div>
-        </section>
-
-        <!-- Two Column Layout: Notice Details & Registration Form -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-
-            <!-- Left Column: Official Notice & Rules (7 cols) -->
-            <div class="lg:col-span-7 space-y-6">
-
-                <!-- 50% Discount for Pending Paid Orders (Replaced Free Section) -->
-                <div class="glass-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-emerald-500">
-                    <div class="flex items-start gap-3.5">
-                        <div class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400 shrink-0">
-                            <i data-lucide="percent" class="w-6 h-6"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-bold text-white mb-1">পেন্ডিং পেইড অর্ডার গ্রাহকদের জন্য ৫০% ছাড় (৳৫০০)</h3>
-                            <p class="text-sm text-slate-300 leading-relaxed">
-                                পূর্বের কোনো ফ্রি অ্যাকাউন্ট সুবিধা আর বহাল নেই। তবে যাদের আগের অর্ডারে পেমেন্ট করা ছিল কিন্তু ডেলিভারি পাননি, তারা <strong class="text-emerald-400">৫০% ছাড়ে মাত্র ৫০০ টাকায়</strong> অ্যাকাউন্ট আবেদন করতে পারবেন। এই ছাড় পেতে হলে <strong class="text-white">আগের যে ইমেইল দিয়ে অর্ডার করেছিলেন, ঠিক সেই ইমেইলই</strong> আবেদন ফর্মে ব্যবহার করতে হবে।
-                            </p>
-                        </div>
-                    </div>
+                <!-- Guest CTAs -->
+                <div id="guestHeroActions" class="flex flex-wrap items-center justify-center gap-3.5 mb-8">
+                    <a href="auth.html?mode=login" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-950/60 transition flex items-center justify-center gap-2">
+                        <i data-lucide="log-in" class="w-4 h-4"></i>
+                        Sign In (ইমেইল / Google)
+                    </a>
+                    <a href="auth.html?mode=signup" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-700 transition flex items-center justify-center gap-2">
+                        <i data-lucide="user-plus" class="w-4 h-4 text-emerald-400"></i>
+                        Sign Up / Account Request
+                    </a>
                 </div>
 
-                <!-- Standard Fee Banner -->
-                <div class="rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-amber-500/15 via-slate-900 to-slate-900 border border-amber-500/30">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div>
-                            <span class="inline-block px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs font-bold mb-2">প্রাইভেট মেম্বারশিপ ফি</span>
-                            <h3 class="text-xl font-bold text-white">নতুন অ্যাকাউন্ট ক্রিয়েট ফি <span class="text-amber-400">১,০০০ টাকা</span></h3>
-                            <p class="text-xs sm:text-sm text-slate-400 mt-1">যোগ্য পেন্ডিং-অর্ডার গ্রাহকদের জন্য <strong class="text-emerald-300">৫০০ টাকা</strong> (৫০% ছাড়)। পেমেন্ট ভেরিফিকেশনের পর অ্যাকাউন্ট সক্রিয় করা হবে।</p>
-                        </div>
-                        <div class="text-left sm:text-right shrink-0">
-                            <div class="text-3xl font-extrabold text-amber-400">৳১,০০০</div>
-                            <div class="text-[11px] text-emerald-300">যোগ্য পেন্ডিং অর্ডারে ৳৫০০</div>
-                        </div>
+                <!-- Authenticated Session Banner -->
+                <div id="memberSessionBox" class="hidden max-w-xl mx-auto mb-8 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
+                    <div>
+                        <div class="text-xs text-emerald-300 font-semibold">সক্রিয় সেশন শনাক্ত হয়েছে</div>
+                        <div id="sessionEmailText" class="text-sm font-bold text-white mt-0.5">—</div>
+                        <div id="sessionMetaText" class="text-[11px] text-slate-300 mt-0.5">accounts • checking...</div>
                     </div>
+                    <a href="dashboard.html" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shrink-0">
+                        ড্যাশবোর্ডে যান
+                    </a>
                 </div>
 
-                <!-- New System Guidelines Card -->
-                <div class="glass-card rounded-2xl p-5 sm:p-6">
-                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                        <i data-lucide="file-text" class="w-5 h-5 text-emerald-400"></i>
-                        নতুন প্রাইভেট সিস্টেমের গুরুত্বপূর্ণ নিয়মাবলি
-                    </h3>
-                    <div class="space-y-4 text-sm text-slate-300">
-                        <div class="flex items-start gap-3">
-                            <i data-lucide="clock" class="w-4 h-4 text-emerald-400 mt-1 shrink-0"></i>
-                            <p><strong class="text-white">অর্ডার ও ডেলিভারি শিডিউল:</strong> সপ্তাহে ৭ দিন ২৪ ঘণ্টা অর্ডার গ্রহণ করা হবে। তবে সব ডেলিভারি কনফার্ম ও সম্পন্ন করা হবে প্রতিদিন <strong class="text-emerald-300">রাত ১০:০০ টা থেকে ১১:০০ টার মধ্যে</strong>।</p>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <i data-lucide="server" class="w-4 h-4 text-emerald-400 mt-1 shrink-0"></i>
-                            <p><strong class="text-white">ডেলিভারি সময়সীমা (২৪–৪৮ ঘণ্টা):</strong> সার্ভার সাইড স্কিমা ভ্যালিডেশনের কারণে ডেটাবেসে তথ্য সংরক্ষণের প্রক্রিয়াটি দীর্ঘ। তাই প্রতিটি অর্ডারে ২৪ থেকে ৪৮ ঘণ্টা সময় লাগতে পারে। সিস্টেম আরও আপগ্রেড হলে এই সময় কমে আসবে।</p>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <i data-lucide="shield-alert" class="w-4 h-4 text-amber-400 mt-1 shrink-0"></i>
-                            <p><strong class="text-white">কঠোর সতর্কতা:</strong> অর্ডার প্রসেসিং চলাকালীন (ডেলিভারি কনফার্ম না হওয়া পর্যন্ত) কোনো অবস্থাতেই সংশ্লিষ্ট একাউন্ট বা পোর্টালে লগইন করা যাবে না।</p>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <i data-lucide="bell" class="w-4 h-4 text-emerald-400 mt-1 shrink-0"></i>
-                            <p><strong class="text-white">আপডেট ও নোটিফিকেশন:</strong> কাজ সম্পন্ন হলে ড্যাশবোর্ডের নোটিশ বোর্ডে জানিয়ে দেওয়া হবে এবং প্রয়োজন অনুযায়ী কল করেও নিশ্চিত করা হবে।</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Trust Badges -->
-                <div class="grid grid-cols-3 gap-3 text-center">
-                    <div class="glass-card rounded-xl p-3.5">
-                        <i data-lucide="lock" class="w-5 h-5 text-emerald-400 mx-auto mb-1.5"></i>
-                        <p class="text-xs font-semibold text-white">১০০% প্রাইভেট</p>
-                        <p class="text-[10px] text-slate-400">এনক্রিপ্টেড অ্যাক্সেস</p>
-                    </div>
-                    <div class="glass-card rounded-xl p-3.5">
-                        <i data-lucide="check-check" class="w-5 h-5 text-emerald-400 mx-auto mb-1.5"></i>
-                        <p class="text-xs font-semibold text-white">ম্যানুয়াল ভেরিফিকেশন</p>
-                        <p class="text-[10px] text-slate-400">অ্যাডমিন অনুমোদিত</p>
-                    </div>
-                    <div class="glass-card rounded-xl p-3.5">
-                        <i data-lucide="zap" class="w-5 h-5 text-emerald-400 mx-auto mb-1.5"></i>
-                        <p class="text-xs font-semibold text-white">২৪/৭ সাপোর্ট</p>
-                        <p class="text-[10px] text-slate-400">ডেডিকেটেড চ্যাট</p>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Right Column: Account Application Form (5 cols) -->
-            <div class="lg:col-span-5">
-                <div class="glass-card rounded-2xl p-5 sm:p-6 border border-emerald-500/30 shadow-2xl shadow-emerald-950/30 sticky top-24">
-                    <div class="mb-5">
-                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
-                            <i data-lucide="user-plus" class="w-5 h-5 text-emerald-400"></i>
-                            প্রাইভেট একাউন্টের আবেদন
-                        </h3>
-                        <p class="text-xs text-slate-400 mt-1">নিয়মিত ফি ৳১,০০০। আগের পেন্ডিং অর্ডারের ইমেইল মিললে ৳৫০০ প্রযোজ্য।</p>
-                    </div>
-
-                    <!-- Payment Box (Nagad) -->
-                    <div class="bg-slate-900/90 border border-orange-500/30 rounded-xl p-4 mb-5">
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="text-xs font-bold text-orange-400 uppercase tracking-wider flex items-center gap-1.5">
-                                <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
-                                নগদ পেমেন্ট (Send Money / Cash In)
-                            </span>
-                            <span id="feeBadge" class="text-xs font-bold bg-orange-500/20 text-orange-300 px-2 py-0.5 rounded">৳১,০০০</span>
-                        </div>
-                        <div class="flex items-center justify-between bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5">
-                            <span id="nagadNumber" class="font-mono text-lg font-bold text-white tracking-wider">01350141762</span>
-                            <button type="button" onclick="copyNagadNumber()" class="text-xs font-semibold px-2.5 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-emerald-400 transition flex items-center gap-1">
-                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                                <span id="copyBtnText">কপি</span>
-                            </button>
-                        </div>
-                        <p id="feeHintText" class="text-[11px] text-slate-400 mt-2">
-                            উপরোক্ত <strong class="text-slate-200">নগদ (Nagad)</strong> নম্বরে <strong class="text-white">১,০০০ টাকা</strong> (পেন্ডিং পেইড অর্ডারের ইমেইল ম্যাচ করলে ৫০০ টাকা) Send Money বা Cash In করে Transaction ID দিন।
-                        </p>
-                    </div>
-
-                    <form id="registrationForm" class="space-y-4">
-                        <div>
-                            <label class="block text-xs font-medium text-slate-300 mb-1.5">আপনার পূর্ণ নাম <span class="text-red-400">*</span></label>
-                            <input type="text" id="fullName" required placeholder="যেমন: মো: রফিকুল ইসলাম"
-                                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-medium text-slate-300 mb-1.5">ইমেইল অ্যাড্রেস (পেন্ডিং অর্ডার থাকলে আগের ইমেইল দিন) <span class="text-red-400">*</span></label>
-                            <input type="email" id="email" required placeholder="example@gmail.com"
-                                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
-                            <p id="discountStatusText" class="text-[11px] text-slate-400 mt-1">স্ট্যান্ডার্ড রেট: ৳১,০০০</p>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-medium text-slate-300 mb-1.5">পাসওয়ার্ড (একাউন্টের জন্য কাঙ্ক্ষিত পাসওয়ার্ড) <span class="text-red-400">*</span></label>
-                            <input type="password" id="password" required minlength="6" placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন"
-                                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-medium text-slate-300 mb-1.5">মোবাইল নম্বর <span class="text-red-400">*</span></label>
-                            <input type="tel" id="phone" required placeholder="01XXXXXXXXX"
-                                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition font-mono">
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-xs font-medium text-slate-300 mb-1.5">পেমেন্টের মাধ্যম <span class="text-red-400">*</span></label>
-                                <select id="payMethod" class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 text-sm text-white outline-none">
-                                    <option value="Nagad Send Money">Nagad Send Money</option>
-                                    <option value="Nagad Cash In">Nagad Cash In</option>
-                                </select>
+                <!-- Allowed Guest Channels -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left max-w-2xl mx-auto">
+                    <a href="group-chat.html" class="p-4 rounded-2xl bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+                                <i data-lucide="messages-square" class="w-5 h-5"></i>
                             </div>
                             <div>
-                                <label class="block text-xs font-medium text-slate-300 mb-1.5">Transaction ID (TrxID) <span class="text-red-400">*</span></label>
-                                <input type="text" id="trxId" required placeholder="যেমন: 72A8B9C1"
-                                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 text-sm text-white outline-none uppercase font-mono">
+                                <div class="text-sm font-bold text-white">গ্রুপ চ্যাট</div>
+                                <div class="text-xs text-slate-400">সাধারণ আলোচনা ও নোটিশ</div>
                             </div>
                         </div>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-slate-500"></i>
+                    </a>
 
-                        <div class="flex items-start gap-2.5 pt-1">
-                            <input type="checkbox" id="confirmCheck" required class="mt-1 rounded border-slate-700 bg-slate-900 text-emerald-500 focus:ring-emerald-500">
-                            <label for="confirmCheck" class="text-xs text-slate-400 leading-relaxed">
-                                আমি নিশ্চিত করছি যে 01350141762 নগদ নম্বরে প্রযোজ্য ফি পরিশোধ করেছি এবং প্রাইভেট পোর্টালের নিয়মাবলি মেনে নিতে সম্মত।
-                            </label>
+                    <a href="support-chat.html" class="p-4 rounded-2xl bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/40 transition flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center">
+                                <i data-lucide="headset" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm font-bold text-white">সাপোর্ট চ্যাট</div>
+                                <div class="text-xs text-slate-400">অ্যাকাউন্ট ও ভেরিফিকেশন সহায়তা</div>
+                            </div>
                         </div>
-
-                        <button type="submit" id="submitBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-900/40 transition flex items-center justify-center gap-2">
-                            <i data-lucide="send" class="w-4 h-4"></i>
-                            <span id="submitBtnText">একাউন্ট আবেদন করুন (৳১,০০০)</span>
-                        </button>
-                    </form>
-
-                    <div id="errorBox" class="hidden mt-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-300 break-words"></div>
-
-                    <div id="successBox" class="hidden mt-4 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-center">
-                        <i data-lucide="check-circle" class="w-10 h-10 text-emerald-400 mx-auto mb-2"></i>
-                        <h4 class="text-base font-bold text-white mb-1">আবেদন সফলভাবে গৃহীত হয়েছে!</h4>
-                        <p class="text-xs text-slate-300 leading-relaxed mb-1">
-                            অর্ডার আইডি: <strong id="confirmedOrderId" class="text-emerald-400 font-mono"></strong>
-                        </p>
-                        <p class="text-xs text-slate-300 leading-relaxed mb-2">
-                            ধার্যকৃত ফি: <strong id="confirmedAmount" class="text-amber-300"></strong>
-                        </p>
-                        <p id="syncStatusNote" class="text-xs text-slate-300 leading-relaxed mb-3">
-                            আপনার তথ্য ও Transaction ID যাচাই করে অ্যাডমিন দ্রুত একাউন্ট সক্রিয় করবেন।
-                        </p>
-                        <a href="support-chat.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300">
-                            সাপোর্ট চ্যাটে জানাতে এখানে ক্লিক করুন <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                        </a>
-                    </div>
-
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-slate-500"></i>
+                    </a>
                 </div>
-            </div>
+            </section>
 
         </div>
     </main>
 
-    <footer class="border-t border-slate-800/80 bg-[#080b12] py-6 px-4 text-center text-xs text-slate-500">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-            <p>&copy; 2026 <strong class="text-slate-300">EMB-Support</strong>. সর্বস্বত্ব সংরক্ষিত।</p>
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 bg-[#080b12] py-5 px-4 text-center text-xs text-slate-500">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>&copy; 2026 <strong class="text-slate-300">EMB-Support</strong>. সর্বস্বত্ব সংরক্ষিত।</span>
             <div class="flex items-center gap-4">
-                <a href="group-chat.html" class="hover:text-emerald-400 transition">গ্রুপ চ্যাট</a>
-                <a href="support-chat.html" class="hover:text-emerald-400 transition">সাপোর্ট চ্যাট</a>
-                <span class="text-slate-600">Private Enterprise System</span>
+                <a href="auth.html?mode=login" class="hover:text-emerald-400 transition">Sign In</a>
+                <a href="auth.html?mode=signup" class="hover:text-emerald-400 transition">Sign Up</a>
+                <a href="group-chat.html" class="hover:text-emerald-400 transition">Group Chat</a>
+                <a href="support-chat.html" class="hover:text-emerald-400 transition">Support Chat</a>
             </div>
         </div>
     </footer>
 
     <script>
         lucide.createIcons();
-
-        function copyNagadNumber() {
-            const number = document.getElementById('nagadNumber').innerText;
-            navigator.clipboard.writeText(number).then(() => {
-                const btnText = document.getElementById('copyBtnText');
-                btnText.innerText = 'কপি হয়েছে!';
-                setTimeout(() => { btnText.innerText = 'কপি'; }, 2000);
-            });
-        }
-
-        // Animated upload screen progression
-        const uploadStages = [
-            { pct: 78, text: 'প্রাইভেট রাউটিং ও সিকিউরিটি মডিউল সিঙ্ক হচ্ছে...' },
-            { pct: 84, text: 'Firestore অর্ডার স্কিমা ভ্যালিডেশন যাচাই চলছে...' },
-            { pct: 91, text: 'নতুন ভার্সনের অ্যাসেট বান্ডেল আপলোড হচ্ছে...' },
-            { pct: 88, text: 'সার্ভার ক্যাশ রিফ্রেশ ও হেলথ চেক চলছে...' }
-        ];
-        let stageIdx = 0;
-        setInterval(() => {
-            stageIdx = (stageIdx + 1) % uploadStages.length;
-            const current = uploadStages[stageIdx];
-            document.getElementById('uploadProgressBar').style.width = `${current.pct}%`;
-            document.getElementById('uploadPctText').textContent = `${current.pct}%`;
-            document.getElementById('uploadStageText').textContent = current.text;
-        }, 2800);
-
-        // Check if email matches an existing pending paid order email
-        function getEligibleEmails() {
-            const emails = new Set();
-            try {
-                const myOrders = JSON.parse(localStorage.getItem('em_my_orders') || '[]');
-                for (const ord of myOrders) {
-                    if (ord?.receiverEmail && ord?.status === 'pending') {
-                        emails.add(String(ord.receiverEmail).trim().toLowerCase());
-                    }
-                }
-                const extra = JSON.parse(localStorage.getItem('em_pending_discount_emails') || '[]');
-                if (Array.isArray(extra)) {
-                    extra.forEach(e => emails.add(String(e).trim().toLowerCase()));
-                }
-            } catch {}
-            return emails;
-        }
-
-        const emailInput = document.getElementById('email');
-        function evaluateFeeByEmail() {
-            const val = (emailInput.value || '').trim().toLowerCase();
-            const eligible = getEligibleEmails();
-            const isDiscounted = val.length > 0 && eligible.has(val);
-            const amount = isDiscounted ? 500 : 1000;
-
-            document.getElementById('feeBadge').textContent = isDiscounted ? '৳৫০০ (৫০% ছাড়)' : '৳১,০০০';
-            document.getElementById('submitBtnText').textContent = isDiscounted
-                ? '৫০% ছাড়ে একাউন্ট আবেদন করুন (৳৫০০)'
-                : 'একাউন্ট আবেদন করুন (৳১,০০০)';
-            document.getElementById('discountStatusText').textContent = isDiscounted
-                ? 'পেন্ডিং পেইড অর্ডারের ইমেইল মিলেছে: ৳৫০০ প্রযোজ্য'
-                : 'স্ট্যান্ডার্ড রেট: ৳১,০০০ (আগের পেন্ডিং অর্ডারের ইমেইল দিলে ৳৫০০)';
-            return { amount, isDiscounted };
-        }
-        emailInput.addEventListener('input', evaluateFeeByEmail);
     </script>
 
-    <!-- Firebase Firestore Order Submission Handler -->
     <script type="module">
         import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDbNC1ZD67zcwpLHZL3WB41dE_z8WmjbK8",
@@ -409,132 +184,50 @@
         };
 
         const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+        const auth = getAuth(app);
         const db = getFirestore(app);
 
-        function generateAccountOrderId() {
-            return 'ACC-' + Math.random().toString(36).substring(2, 7).toUpperCase();
-        }
+        const guestNavActions = document.getElementById('guestNavActions');
+        const memberNavActions = document.getElementById('memberNavActions');
+        const guestHeroActions = document.getElementById('guestHeroActions');
+        const memberSessionBox = document.getElementById('memberSessionBox');
+        const adminNavLink = document.getElementById('adminNavLink');
+        const sessionEmailText = document.getElementById('sessionEmailText');
+        const sessionMetaText = document.getElementById('sessionMetaText');
 
-        function saveToLocalOrders(orderId, payload) {
-            try {
-                const existingOrders = JSON.parse(localStorage.getItem('em_orders') || '[]');
-                existingOrders.unshift({ ...payload, createdAt: Date.now() });
-                localStorage.setItem('em_orders', JSON.stringify(existingOrders.slice(0, 100)));
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                guestNavActions.classList.remove('hidden');
+                guestNavActions.classList.add('flex');
+                memberNavActions.classList.add('hidden');
+                memberNavActions.classList.remove('flex');
+                guestHeroActions.classList.remove('hidden');
+                memberSessionBox.classList.add('hidden');
+                adminNavLink.classList.add('hidden');
+                return;
+            }
 
-                const myOrders = JSON.parse(localStorage.getItem('em_my_orders') || '[]');
-                myOrders.unshift({
-                    orderId,
-                    orderType: 'account-registration',
-                    createdAt: Date.now(),
-                    amount: payload.amount,
-                    applicantCount: 1,
-                    name: payload.applicantName,
-                    status: 'pending',
-                    paymentMethod: payload.paymentMethod,
-                    receiverEmail: payload.accountEmail,
-                    transactionId: payload.transactionId
-                });
-                localStorage.setItem('em_my_orders', JSON.stringify(myOrders.slice(0, 30)));
-            } catch {}
-        }
+            guestNavActions.classList.add('hidden');
+            guestNavActions.classList.remove('flex');
+            memberNavActions.classList.remove('hidden');
+            memberNavActions.classList.add('flex');
+            guestHeroActions.classList.add('hidden');
+            memberSessionBox.classList.remove('hidden');
+            memberSessionBox.classList.add('flex');
 
-        function withTimeout(promise, ms = 12000) {
-            return Promise.race([
-                promise,
-                new Promise((_, reject) => setTimeout(() => reject(new Error('Firestore response timeout')), ms))
-            ]);
-        }
-
-        document.getElementById('registrationForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-
-            const submitBtn = document.getElementById('submitBtn');
-            const errorBox = document.getElementById('errorBox');
-            const syncStatusNote = document.getElementById('syncStatusNote');
-            const originalBtnHtml = submitBtn.innerHTML;
-
-            errorBox.classList.add('hidden');
-            errorBox.textContent = '';
-
-            const fullName = document.getElementById('fullName').value.trim();
-            const email = document.getElementById('email').value.trim();
-            const password = document.getElementById('password').value;
-            const phone = document.getElementById('phone').value.trim();
-            const payMethod = document.getElementById('payMethod').value;
-            const trxId = document.getElementById('trxId').value.trim().toUpperCase();
-
-            const { amount, isDiscounted } = evaluateFeeByEmail();
-            const savings = isDiscounted ? 500 : 0;
-            const orderId = generateAccountOrderId();
-
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<span>সাবমিট হচ্ছে...</span>';
-
-            const applicants = [{
-                certNo: '',
-                birthDate: '',
-                name: fullName,
-                fatherName: '',
-                motherName: '',
-                division: '',
-                district: '',
-                upazila: '',
-                relationship: '',
-                address: '',
-                imageUrl: null,
-                photoUrl: '',
-                useDefaultPhoto: true
-            }];
-
-            const payload = {
-                orderId,
-                orderType: 'account-registration',
-                discountEligibleByPendingOrder: isDiscounted,
-                createdAt: serverTimestamp(),
-                status: 'pending',
-                paymentStatus: 'payment-submitted',
-                paymentMethod: payMethod,
-                applicantCount: 1,
-                pricePerPerson: amount,
-                basePrice: 1000,
-                tier: 1,
-                recipientAgeCategory: 'minor',
-                amount,
-                savings,
-                applicants,
-                applicantName: fullName,
-                accountEmail: email,
-                accountPassword: password,
-                transactionId: trxId,
-                phoneNumber: phone,
-                draftNumber: `TrxID: ${trxId}`,
-                usedDemoInfo: false,
-                usedRepresentativeInfo: false,
-                landAccountNumber: trxId,
-                landAccountPassword: password,
-                receiverEmail: email,
-                bkashReceiverNumber: '01350141762'
-            };
-
-            saveToLocalOrders(orderId, { ...payload, createdAt: Date.now() });
+            sessionEmailText.textContent = user.email || user.displayName || 'Authenticated Account';
 
             try {
-                await withTimeout(addDoc(collection(db, 'orders'), payload));
-
-                syncStatusNote.textContent = 'আপনার তথ্য ও Transaction ID ডেটাবেসে সেভ হয়েছে। অ্যাডমিন যাচাই করে দ্রুত একাউন্ট সক্রিয় করবেন।';
-                document.getElementById('confirmedOrderId').textContent = orderId;
-                document.getElementById('confirmedAmount').textContent = isDiscounted ? '৳৫০০ (৫০% ছাড়)' : '৳১,০০০';
-                document.getElementById('registrationForm').classList.add('hidden');
-                document.getElementById('successBox').classList.remove('hidden');
-            } catch (err) {
-                console.error('Firestore write error:', err);
-                const codeText = err?.code ? ` (${err.code})` : '';
-                errorBox.textContent = `সাবমিট করতে সমস্যা হয়েছে${codeText}: ${err?.message || 'Firestore বা নেটওয়ার্ক সমস্যা'}`;
-                errorBox.classList.remove('hidden');
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalBtnHtml;
-                lucide.createIcons();
+                const snap = await getDoc(doc(db, 'accounts', user.uid));
+                const data = snap.exists() ? snap.data() : {};
+                const role = (data.role || 'client').toLowerCase();
+                const verifyStatus = (data.verifyStatus || 'non-verified').toLowerCase();
+                sessionMetaText.textContent = `Role: ${role} • Status: ${verifyStatus}`;
+                if (role === 'admin') {
+                    adminNavLink.classList.remove('hidden');
+                }
+            } catch {
+                sessionMetaText.textContent = 'Account session active';
             }
         });
     </script>
