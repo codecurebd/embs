@@ -20,7 +20,6 @@
 </head>
 <body class="min-h-screen">
 
-  <!-- ADMIN AUTH GATE -->
   <div id="authGate" class="fixed inset-0 z-[70] flex items-center justify-center bg-[#0b0f19] p-4 overflow-y-auto">
     <div class="w-full max-w-sm py-6">
       <div class="text-center mb-5">
@@ -97,9 +96,7 @@
     </div>
   </div>
 
-  <!-- APP -->
   <div id="appWrap" class="hidden min-h-screen flex flex-col">
-
     <header class="sticky top-0 z-40 bg-[#0b0f19]/95 backdrop-blur-md border-b border-slate-800/80">
       <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -129,7 +126,7 @@
 
       <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/20 px-4 py-3 text-[11px] sm:text-xs text-emerald-200 leading-relaxed mb-5 flex items-start gap-2.5">
         <i data-lucide="info" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-        <p>এখানে তৈরি করা অ্যাকাউন্ট <strong>Firebase Authentication</strong>-এ লগইন তৈরি করে এবং Firestore-এ <code class="text-emerald-300">accounts/{uid}</code> ডকুমেন্ট <code class="text-emerald-300">verifyStatus: verified</code> হিসেবে সেভ করে। পাসওয়ার্ড দেখতে/বদলাতে/রিসেট করতে কার্ডের অপশনগুলো ব্যবহার করুন। <strong>“অর্ডার ভিউ”</strong> বাটন দিয়ে ক্লায়েন্টের ড্যাশবোর্ডে কোন অর্ডার দেখাবে তা কাস্টমাইজ করা যায়।</p>
+        <p>এখানে তৈরি করা অ্যাকাউন্ট <strong>Firebase Authentication</strong>-এ লগইন তৈরি করে এবং Firestore-এ <code class="text-emerald-300">accounts/{uid}</code> ডকুমেন্ট <code class="text-emerald-300">verifyStatus: verified</code> হিসেবে সেভ করে। <strong>“ডিসপ্লে অর্ডার”</strong> বাটন দিয়ে সব ক্লায়েন্টের ড্যাশবোর্ডে দেখানো ডামি অর্ডার ও কাউন্ট কাস্টমাইজ করা যায় (গ্লোবাল — সবার জন্য একই)।</p>
       </div>
 
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -184,6 +181,9 @@
             <input id="accSearch" type="search" placeholder="নাম, ইমেইল, ফোন বা TrxID দিয়ে খুঁজুন..."
               class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-xs sm:text-sm text-white outline-none transition">
           </div>
+          <button id="displayOrdersBtn" type="button" class="shrink-0 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2">
+            <i data-lucide="layout-list" class="w-4 h-4"></i> ডিসপ্লে অর্ডার
+          </button>
           <button id="addAccBtn" type="button" class="shrink-0 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-900/40 transition flex items-center justify-center gap-2">
             <i data-lucide="user-plus" class="w-4 h-4"></i> নতুন একাউন্ট
           </button>
@@ -200,7 +200,6 @@
     </footer>
   </div>
 
-  <!-- ACCOUNT MODAL -->
   <div id="accModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/60 p-3 backdrop-blur-sm sm:p-4">
     <div class="max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-2xl bg-[#111827] border border-slate-800 shadow-2xl fade-in">
       <div class="flex items-start justify-between gap-4 border-b border-slate-800 px-5 py-4">
@@ -309,16 +308,16 @@
     </div>
   </div>
 
-  <!-- ORDER VIEW CUSTOMIZATION MODAL -->
-  <div id="orderViewModal" class="fixed inset-0 z-[82] hidden items-center justify-center bg-black/60 p-3 backdrop-blur-sm sm:p-4">
-    <div class="max-h-[92dvh] w-full max-w-xl overflow-y-auto rounded-2xl bg-[#111827] border border-slate-800 shadow-2xl fade-in">
-      <div class="flex items-start justify-between gap-4 border-b border-slate-800 px-5 py-4">
+  <!-- ═══ GLOBAL DISPLAY ORDERS MODAL ═══ -->
+  <div id="displayOrdersModal" class="fixed inset-0 z-[82] hidden items-center justify-center bg-black/60 p-3 backdrop-blur-sm sm:p-4">
+    <div class="max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-[#111827] border border-slate-800 shadow-2xl fade-in">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 px-5 py-4 sticky top-0 bg-[#111827] z-10">
         <div>
-          <p class="text-[10px] font-bold uppercase tracking-wider text-sky-400">Order View Customization</p>
-          <h3 id="ovTitle" class="mt-0.5 text-base sm:text-lg font-extrabold text-white">অর্ডার ভিউ কাস্টমাইজ</h3>
-          <p id="ovUserLine" class="text-[11px] text-slate-400 mt-0.5">—</p>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-sky-400">Global Display Orders</p>
+          <h3 class="mt-0.5 text-base sm:text-lg font-extrabold text-white">ডিসপ্লে অর্ডার (সবার জন্য)</h3>
+          <p class="text-[11px] text-slate-400 mt-0.5">এই ডামি অর্ডারগুলো সব ভেরিফাইড ক্লায়েন্টের “অর্ডার স্ট্যাটাস” কিউতে দেখা যাবে — আসল অর্ডার লিস্টে যাবে না।</p>
         </div>
-        <button type="button" id="ovClose" class="grid h-9 w-9 place-items-center rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition">
+        <button type="button" id="dqClose" class="grid h-9 w-9 place-items-center rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition shrink-0">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -326,76 +325,131 @@
       <div class="p-5 space-y-5">
 
         <div>
-          <h4 class="text-xs font-bold text-white flex items-center gap-2 mb-1.5">
-            <i data-lucide="list" class="w-4 h-4 text-emerald-400"></i> আসল অর্ডার (এই ইমেইলের)
+          <h4 class="text-xs font-bold text-white flex items-center gap-2 mb-2">
+            <i data-lucide="hash" class="w-4 h-4 text-amber-400"></i> কাউন্ট ডিসপ্লে ওভাররাইড (গ্লোবাল)
           </h4>
-          <p class="text-[10px] text-slate-500 mb-2.5">চেক করলে ওই অর্ডারটি এই ক্লায়েন্টের ড্যাশবোর্ড থেকে লুকানো থাকবে। স্ট্যাটাস বদলালে ক্লায়েন্টের কাছে সেই স্ট্যাটাসই দেখাবে।</p>
-          <div id="ovRealOrders" class="space-y-2.5">
-            <p class="text-xs text-slate-500 py-2">লোড হচ্ছে...</p>
+          <p class="text-[10px] text-slate-500 mb-2.5">খালি রাখলে আসল হিসাব (আসল + ডামি অর্ডার) দেখাবে। নির্দিষ্ট সংখ্যা দিলে সব ক্লায়েন্টের কিউ কার্ডে সেই সংখ্যাই দেখাবে।</p>
+          <div class="grid grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-[10px] font-bold text-amber-300 mb-1">পেন্ডিং</label>
+              <input id="dqOvPending" type="number" min="0" placeholder="অটো"
+                class="w-full px-3 py-2 rounded-lg bg-slate-950/90 border border-slate-700 focus:border-amber-500 text-xs text-white outline-none">
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-sky-300 mb-1">প্রসেসিং</label>
+              <input id="dqOvProcessing" type="number" min="0" placeholder="অটো"
+                class="w-full px-3 py-2 rounded-lg bg-slate-950/90 border border-slate-700 focus:border-sky-500 text-xs text-white outline-none">
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-emerald-300 mb-1">সম্পন্ন</label>
+              <input id="dqOvCompleted" type="number" min="0" placeholder="অটো"
+                class="w-full px-3 py-2 rounded-lg bg-slate-950/90 border border-slate-700 focus:border-emerald-500 text-xs text-white outline-none">
+            </div>
           </div>
         </div>
 
         <div class="border-t border-slate-800 pt-4">
           <h4 class="text-xs font-bold text-white flex items-center gap-2 mb-2">
-            <i data-lucide="plus-square" class="w-4 h-4 text-sky-400"></i> কাস্টম / অতিরিক্ত অর্ডার (শুধু এই ক্লায়েন্ট দেখবে)
+            <i data-lucide="sparkles" class="w-4 h-4 text-sky-400"></i> বাল্ক জেনারেট (ডামি অর্ডার)
           </h4>
-          <div id="ovAddedList" class="space-y-2.5 mb-3"></div>
-
           <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-3 space-y-2.5">
-            <p class="text-[10px] font-bold text-sky-300 uppercase tracking-wider">নতুন কাস্টম অর্ডার</p>
             <div class="grid grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-[10px] font-bold text-slate-400 mb-1">অর্ডার আইডি (খালি রাখলে অটো)</label>
-                <input id="ovAddId" type="text" placeholder="ORD-..."
-                  class="w-full px-3 py-2 rounded-lg bg-slate-950/90 border border-slate-700 focus:border-sky-500 text-xs text-white outline-none uppercase font-mono">
+                <label class="block text-[10px] font-bold text-slate-400 mb-1">স্ট্যাটাস</label>
+                <select id="dqBulkStatus" class="w-full px-3 py-2 rounded-lg bg-slate-950/90 border border-slate-700 text-xs text-white outline-none">
+                  <option value="pending">পেন্ডিং</option>
+                  <option value="processing">প্রসেসিং</option>
+                  <option value="completed">সম্পন্ন</option>
+                  <option value="mixed" selected>মিক্সড (র‍্যান্ডম)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-400 mb-1">তারিখ রেঞ্জ</label>
+                <div class="flex items-center gap-1.5">
+                  <input id="dqBulkFrom" type="date" class="flex-1 px-2 py-2 rounded-lg bg-slate-950/90 border border-slate-700 text-[11px] text-white outline-none">
+                  <span class="text-slate-500 text-xs">→</span>
+                  <input id="dqBulkTo" type="date" class="flex-1 px-2 py-2 rounded-lg bg-slate-950/90 border border-slate-700 text-[11px] text-white outline-none">
+                </div>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-400 mb-1">পরিমাণ মিন–ম্যাক্স (৳)</label>
+                <div class="flex items-center gap-1.5">
+                  <input id="dqBulkAmtMin" type="number" value="500" class="flex-1 px-2 py-2 rounded-lg bg-slate-950/90 border border-slate-700 text-[11px] text-white outline-none">
+                  <span class="text-slate-500 text-xs">–</span>
+                  <input id="dqBulkAmtMax" type="number" value="1500" class="flex-1 px-2 py-2 rounded-lg bg-slate-950/90 border border-slate-700 text-[11px] text-white outline-none">
+                </div>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-400 mb-1">গ্রহীতা মিন–ম্যাক্স</label>
+                <div class="flex items-center gap-1.5">
+                  <input id="dqBulkCntMin" type="number" value="1" min="1" class="flex-1 px-2 py-2 rounded-lg bg-slate-950/90 border border-slate-700 text-[11px] text-white outline-none">
+                  <span class="text-slate-500 text-xs">–</span>
+                  <input id="dqBulkCntMax" type="number" value="3" min="1" class="flex-1 px-2 py-2 rounded-lg bg-slate-950/90 border border-slate-700 text-[11px] text-white outline-none">
+                </div>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" data-dq-gen="5" class="flex-1 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs transition">৫টি জেনারেট</button>
+              <button type="button" data-dq-gen="10" class="flex-1 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs transition">১০টি জেনারেট</button>
+              <button type="button" data-dq-gen="15" class="flex-1 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs transition">১৫টি জেনারেট</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-800 pt-4">
+          <h4 class="text-xs font-bold text-white flex items-center gap-2 mb-2">
+            <i data-lucide="plus-square" class="w-4 h-4 text-emerald-400"></i> ম্যানুয়াল ডামি অর্ডার যোগ
+          </h4>
+          <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-3 space-y-2.5">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-400 mb-1">অর্ডার আইডি (খালি = অটো)</label>
+                <input id="dqId" type="text" placeholder="ORD-XXXXXX" class="w-full px-3 py-2 rounded-lg bg-slate-950/90 border border-slate-700 text-xs text-white outline-none uppercase font-mono">
               </div>
               <div>
                 <label class="block text-[10px] font-bold text-slate-400 mb-1">ধরন</label>
-                <select id="ovAddType" class="w-full px-3 py-2 rounded-lg bg-slate-950/90 border border-slate-700 text-xs text-white outline-none">
+                <select id="dqType" class="w-full px-3 py-2 rounded-lg bg-slate-950/90 border border-slate-700 text-xs text-white outline-none">
                   <option value="mutation">মিউটেশন আবেদন</option>
                   <option value="account-registration">একাউন্ট রেজিস্ট্রেশন</option>
                 </select>
               </div>
               <div>
                 <label class="block text-[10px] font-bold text-slate-400 mb-1">স্ট্যাটাস</label>
-                <select id="ovAddStatus" class="w-full px-3 py-2 rounded-lg bg-slate-950/90 border border-slate-700 text-xs text-white outline-none">
+                <select id="dqStatus" class="w-full px-3 py-2 rounded-lg bg-slate-950/90 border border-slate-700 text-xs text-white outline-none">
                   <option value="pending">পেন্ডিং</option>
                   <option value="processing">প্রসেসিং</option>
                   <option value="completed">সম্পন্ন</option>
                 </select>
               </div>
               <div>
-                <label class="block text-[10px] font-bold text-slate-400 mb-1">তারিখ</label>
-                <input id="ovAddDate" type="date"
-                  class="w-full px-3 py-2 rounded-lg bg-slate-950/90 border border-slate-700 text-xs text-white outline-none">
+                <label class="block text-[10px] font-bold text-slate-400 mb-1">তারিখ ও সময়</label>
+                <input id="dqDate" type="datetime-local" class="w-full px-2.5 py-2 rounded-lg bg-slate-950/90 border border-slate-700 text-[11px] text-white outline-none">
               </div>
               <div>
                 <label class="block text-[10px] font-bold text-slate-400 mb-1">পরিমাণ (৳)</label>
-                <input id="ovAddAmount" type="number" placeholder="930"
-                  class="w-full px-3 py-2 rounded-lg bg-slate-950/90 border border-slate-700 text-xs text-white outline-none">
+                <input id="dqAmount" type="number" placeholder="930" class="w-full px-3 py-2 rounded-lg bg-slate-950/90 border border-slate-700 text-xs text-white outline-none">
               </div>
               <div>
                 <label class="block text-[10px] font-bold text-slate-400 mb-1">গ্রহীতা সংখ্যা</label>
-                <input id="ovAddCount" type="number" placeholder="1" value="1"
-                  class="w-full px-3 py-2 rounded-lg bg-slate-950/90 border border-slate-700 text-xs text-white outline-none">
+                <input id="dqCount" type="number" value="1" min="1" class="w-full px-3 py-2 rounded-lg bg-slate-950/90 border border-slate-700 text-xs text-white outline-none">
               </div>
             </div>
-            <button type="button" id="ovAddBtn" class="w-full py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs transition flex items-center justify-center gap-1.5">
-              <i data-lucide="plus" class="w-4 h-4"></i> কাস্টম অর্ডার যোগ করুন
+            <button type="button" id="dqAddBtn" class="w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition flex items-center justify-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i> অর্ডার যোগ করুন
             </button>
           </div>
         </div>
 
-        <div id="ovError" class="hidden rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs font-semibold text-rose-300 leading-relaxed"></div>
-
-        <div class="flex gap-2">
-          <button type="button" id="ovSaveBtn" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-900/40 transition disabled:opacity-60">
-            সেভ করুন
-          </button>
-          <button type="button" id="ovCancelBtn" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm border border-slate-700 transition">
-            বাতিল
-          </button>
+        <div class="border-t border-slate-800 pt-4">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-xs font-bold text-white flex items-center gap-2">
+              <i data-lucide="list" class="w-4 h-4 text-sky-400"></i> বর্তমান ডামি অর্ডার লিস্ট
+            </h4>
+            <span id="dqListCount" class="px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 text-[10px] font-bold">0</span>
+          </div>
+          <div id="dqList" class="space-y-2"></div>
         </div>
+
       </div>
     </div>
   </div>
@@ -411,7 +465,7 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getFirestore, collection, doc, setDoc, updateDoc, deleteDoc,
-      onSnapshot, query, where, getDocs, serverTimestamp
+      onSnapshot, query, where, getDocs, getDoc, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -682,9 +736,6 @@
       const hasPw = !!a.adminPassword;
       const revealed = revealedPw.has(a.id);
       const pwDisplay = hasPw ? (revealed ? esc(a.adminPassword) : '••••••••') : 'সেট নেই';
-      const ov = a.orderView || {};
-      const ovAddedCount = (ov.addedOrders || []).length;
-      const ovHiddenCount = (ov.hiddenOrderIds || []).length;
 
       return `<div class="glass-card rounded-2xl p-4 fade-in" data-uid="${esc(a.id)}">
         <div class="flex items-start justify-between gap-3">
@@ -702,7 +753,6 @@
           <p class="flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5 text-slate-500"></i> ${esc(a.phone || '—')}</p>
           <p class="flex items-center gap-1.5"><i data-lucide="wallet" class="w-3.5 h-3.5 text-slate-500"></i> ফি: ${a.fee ? '৳' + bn(a.fee) : '—'}${a.trxId ? ` · TrxID: <span class="font-mono">${esc(a.trxId)}</span>` : ''}</p>
           <p class="flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-500"></i> ${esc(fmtDate(a.createdAt))}${a.source === 'admin' ? ' · অ্যাডমিন তৈরি' : ''}</p>
-          ${(ovAddedCount || ovHiddenCount) ? `<p class="flex items-center gap-1.5"><i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-sky-400"></i> অর্ডার ভিউ: ${bn(ovAddedCount)} অতিরিক্ত · ${bn(ovHiddenCount)} লুকানো</p>` : ''}
         </div>
 
         <div class="mt-3 flex items-center justify-between gap-2 rounded-xl bg-slate-900/80 border border-slate-800 px-3 py-2">
@@ -734,10 +784,6 @@
           <button type="button" data-act="edit" data-uid="${esc(a.id)}"
             class="px-3 py-1.5 rounded-lg text-[11px] font-bold transition border border-slate-600 text-slate-300 hover:bg-slate-800">
             এডিট / পাসওয়ার্ড
-          </button>
-          <button type="button" data-act="order-view" data-uid="${esc(a.id)}"
-            class="px-3 py-1.5 rounded-lg text-[11px] font-bold transition border border-sky-500/40 text-sky-300 hover:bg-sky-500/10">
-            অর্ডার ভিউ
           </button>
           <button type="button" data-act="delete" data-uid="${esc(a.id)}"
             class="px-3 py-1.5 rounded-lg text-[11px] font-bold transition border border-rose-500/40 text-rose-300 hover:bg-rose-500/10">
@@ -863,7 +909,6 @@
       if (btn.dataset.act === 'toggle') toggleVerify(acc);
       else if (btn.dataset.act === 'edit') openModal('edit', { ...acc, uid: acc.id });
       else if (btn.dataset.act === 'delete') removeAccount(acc);
-      else if (btn.dataset.act === 'order-view') openOrderViewModal(acc);
       else if (btn.dataset.act === 'toggle-pw') {
         if (revealedPw.has(acc.id)) revealedPw.delete(acc.id);
         else revealedPw.add(acc.id);
@@ -1127,215 +1172,243 @@
       } catch (err) { toast('মুছতে ব্যর্থ: ' + err.message, 'error'); }
     }
 
-    // ═══════════ ORDER VIEW CUSTOMIZATION ═══════════
-    let ovAcc = null;
-    let ovRealOrders = [];
-    let ovAdded = [];
-    let ovHidden = new Set();
-    let ovOverrides = {};
+    // ═══════════ GLOBAL DISPLAY ORDERS ═══════════
+    let dqConfig = { addedOrders: [], countOverrides: {} };
 
-    function dateInputValue(ms) {
+    function dqPad(n) { return String(n).padStart(2, '0'); }
+
+    function dqDateTimeValue(ms) {
       const d = new Date(ms || Date.now());
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const dd = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${dd}`;
+      return `${d.getFullYear()}-${dqPad(d.getMonth()+1)}-${dqPad(d.getDate())}T${dqPad(d.getHours())}:${dqPad(d.getMinutes())}`;
+    }
+    function dqDateOnly(ms) {
+      const d = new Date(ms || Date.now());
+      return `${d.getFullYear()}-${dqPad(d.getMonth()+1)}-${dqPad(d.getDate())}`;
     }
 
-    function showOvError(msg) {
-      const el = $('ovError');
-      el.textContent = msg;
-      el.classList.remove('hidden');
+    function dqRandomId(existingSet) {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let id;
+      do {
+        id = 'ORD-';
+        for (let i = 0; i < 6; i++) id += chars[Math.floor(Math.random() * chars.length)];
+      } while (existingSet.has(id));
+      return id;
     }
 
-    async function openOrderViewModal(acc) {
-      ovAcc = acc;
-      ovAdded = Array.isArray(acc.orderView?.addedOrders) ? acc.orderView.addedOrders.map(x => ({ ...x })) : [];
-      ovHidden = new Set(((acc.orderView?.hiddenOrderIds) || []).map(String));
-      ovOverrides = { ...(acc.orderView?.statusOverrides || {}) };
+    function randInt(min, max) {
+      min = Math.min(min, max); max = Math.max(min, max);
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
 
-      $('ovUserLine').textContent = `${acc.name || 'নামহীন'} • ${acc.email || '—'}`;
-      $('ovError').classList.add('hidden');
+    function randDateBetween(fromMs, toMs) {
+      if (toMs < fromMs) { const t = fromMs; fromMs = toMs; toMs = t; }
+      return fromMs + Math.floor(Math.random() * (toMs - fromMs + 1));
+    }
 
-      $('ovAddId').value = '';
-      $('ovAddType').value = 'mutation';
-      $('ovAddStatus').value = 'pending';
-      $('ovAddAmount').value = '';
-      $('ovAddCount').value = '1';
-      $('ovAddDate').value = dateInputValue();
+    async function saveDqConfig() {
+      await setDoc(doc(db, 'settings', 'orderQueue'), {
+        addedOrders: dqConfig.addedOrders,
+        countOverrides: dqConfig.countOverrides,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+    }
 
-      renderOvAdded();
+    function renderDqList() {
+      const el = $('dqList');
+      const countEl = $('dqListCount');
+      if (!el) return;
+      countEl.textContent = bn(dqConfig.addedOrders.length);
 
-      const modal = $('orderViewModal');
+      if (!dqConfig.addedOrders.length) {
+        el.innerHTML = '<p class="text-xs text-slate-500 py-2">এখনো কোনো ডামি অর্ডার নেই।</p>';
+        return;
+      }
+
+      const sorted = dqConfig.addedOrders.slice().sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+
+      el.innerHTML = sorted.map(o => {
+        const idx = dqConfig.addedOrders.indexOf(o);
+        const stLabel = statusLabelBn(o.status);
+        const dtStr = o.createdAtMs ? new Date(o.createdAtMs).toLocaleString('bn-BD', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—';
+        return `<div class="rounded-xl bg-slate-900/70 border border-slate-800 p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="font-mono text-xs font-bold text-sky-400 truncate">#${esc(o.orderId)}</p>
+            <p class="text-[10px] text-slate-500 mt-0.5">${esc(stLabel)} • ৳${bn(o.amount || 0)} • ${bn(o.applicantCount || 1)} জন • ${esc(dtStr)}</p>
+          </div>
+          <button type="button" data-dq-del="${idx}" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-[10px] font-bold transition shrink-0">মুছুন</button>
+        </div>`;
+      }).join('');
+    }
+
+    async function openDisplayOrdersModal() {
+      const modal = $('displayOrdersModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       document.body.style.overflow = 'hidden';
       lucide.createIcons();
 
-      const realEl = $('ovRealOrders');
-      realEl.innerHTML = '<div class="py-4 text-center"><div class="spinner"></div></div>';
+      $('dqList').innerHTML = '<div class="py-4 text-center"><div class="spinner"></div></div>';
 
       try {
-        const snap = await getDocs(collection(db, 'orders'));
-        const all = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        const email = (acc.email || '').trim().toLowerCase();
-        ovRealOrders = all.filter(o =>
-          [o.accountEmail, o.receiverEmail, o.applicantEmail, o.email]
-            .some(v => String(v || '').trim().toLowerCase() === email)
-        );
-        ovRealOrders.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-        renderOvReal();
+        const snap = await getDoc(doc(db, 'settings', 'orderQueue'));
+        const data = snap.exists() ? snap.data() : {};
+        dqConfig = {
+          addedOrders: Array.isArray(data.addedOrders) ? data.addedOrders.map(x => ({ ...x })) : [],
+          countOverrides: (data.countOverrides && typeof data.countOverrides === 'object') ? { ...data.countOverrides } : {}
+        };
       } catch (e) {
-        realEl.innerHTML = `<p class="text-xs text-rose-400 py-3">লোড ব্যর্থ: ${esc(e.message)}</p>`;
+        dqConfig = { addedOrders: [], countOverrides: {} };
+        toast('লোড ব্যর্থ: ' + (e.message || e.code), 'error');
       }
+
+      const setVal = (id, v) => { $(id).value = (typeof v === 'number') ? v : ''; };
+      setVal('dqOvPending', dqConfig.countOverrides.pending);
+      setVal('dqOvProcessing', dqConfig.countOverrides.processing);
+      setVal('dqOvCompleted', dqConfig.countOverrides.completed);
+
+      $('dqId').value = '';
+      $('dqType').value = 'mutation';
+      $('dqStatus').value = 'pending';
+      $('dqDate').value = dqDateTimeValue();
+      $('dqAmount').value = '';
+      $('dqCount').value = '1';
+
+      const today = new Date();
+      const weekAgo = new Date(today.getTime() - 6 * 24 * 3600 * 1000);
+      $('dqBulkFrom').value = dqDateOnly(weekAgo.getTime());
+      $('dqBulkTo').value = dqDateOnly(today.getTime());
+
+      renderDqList();
       lucide.createIcons();
     }
 
-    function renderOvReal() {
-      const el = $('ovRealOrders');
-      if (!ovRealOrders.length) {
-        el.innerHTML = '<p class="text-xs text-slate-500 py-2">এই ইমেইলে কোনো আসল অর্ডার পাওয়া যায়নি।</p>';
-        return;
-      }
-      el.innerHTML = ovRealOrders.map(o => {
-        const id = o.id;
-        const realNorm = normalizeStatus(o.status);
-        const ovStatus = ovOverrides[id] || '';
-        return `<div class="rounded-xl bg-slate-900/70 border border-slate-800 p-3" data-ov-order-id="${esc(id)}">
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <p class="font-mono text-xs font-bold text-emerald-400 truncate">#${esc(o.orderId || id)}</p>
-              <p class="text-[10px] text-slate-500 mt-0.5">${esc(o.orderType === 'account-registration' ? 'একাউন্ট রেজিস্ট্রেশন' : 'মিউটেশন আবেদন')} • ৳${Number(o.amount || 0).toLocaleString('en-IN')} • আসল: ${esc(statusLabelBn(realNorm))}</p>
-            </div>
-            <label class="flex items-center gap-1.5 text-[10px] font-bold text-rose-300 shrink-0 cursor-pointer">
-              <input type="checkbox" data-ov-hide ${ovHidden.has(String(id)) ? 'checked' : ''} class="rounded border-slate-600 bg-slate-900 text-rose-500 focus:ring-rose-500">
-              লুকান
-            </label>
-          </div>
-          <div class="mt-2 flex items-center gap-2">
-            <span class="text-[10px] text-slate-500 shrink-0">ডিসপ্লে স্ট্যাটাস:</span>
-            <select data-ov-status class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-950/90 border border-slate-700 text-[11px] text-white outline-none">
-              <option value="" ${ovStatus === '' ? 'selected' : ''}>ডিফল্ট (আসল: ${esc(statusLabelBn(realNorm))})</option>
-              <option value="pending" ${ovStatus === 'pending' ? 'selected' : ''}>পেন্ডিং</option>
-              <option value="processing" ${ovStatus === 'processing' ? 'selected' : ''}>প্রসেসিং</option>
-              <option value="completed" ${ovStatus === 'completed' ? 'selected' : ''}>সম্পন্ন</option>
-              <option value="rejected" ${ovStatus === 'rejected' ? 'selected' : ''}>বাতিল</option>
-            </select>
-          </div>
-        </div>`;
-      }).join('');
-    }
-
-    function renderOvAdded() {
-      const el = $('ovAddedList');
-      if (!ovAdded.length) {
-        el.innerHTML = '<p class="text-[10px] text-slate-500">এখনো কোনো কাস্টম অর্ডার যোগ করা হয়নি।</p>';
-        return;
-      }
-      el.innerHTML = ovAdded.map((o, idx) => `
-        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-3 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <p class="font-mono text-xs font-bold text-sky-400 truncate">#${esc(o.orderId)}</p>
-            <p class="text-[10px] text-slate-500 mt-0.5">${esc(o.orderType === 'account-registration' ? 'একাউন্ট রেজিস্ট্রেশন' : 'মিউটেশন আবেদন')} • ${esc(statusLabelBn(o.status))} • ৳${Number(o.amount || 0).toLocaleString('en-IN')} • ${o.applicantCount || 1} জন</p>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" data-ov-edit="${idx}" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold transition">ফর্মে তুলুন</button>
-            <button type="button" data-ov-del="${idx}" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-[10px] font-bold transition">মুছুন</button>
-          </div>
-        </div>`).join('');
-    }
-
-    function closeOvModal() {
-      const modal = $('orderViewModal');
+    function closeDisplayOrdersModal() {
+      const modal = $('displayOrdersModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       document.body.style.overflow = '';
-      ovAcc = null;
     }
 
-    $('ovClose').addEventListener('click', closeOvModal);
-    $('ovCancelBtn').addEventListener('click', closeOvModal);
-    $('orderViewModal').addEventListener('click', (e) => { if (e.target.id === 'orderViewModal') closeOvModal(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeOvModal(); closeModal(); } });
+    $('displayOrdersBtn').addEventListener('click', openDisplayOrdersModal);
+    $('dqClose').addEventListener('click', closeDisplayOrdersModal);
+    $('displayOrdersModal').addEventListener('click', (e) => { if (e.target.id === 'displayOrdersModal') closeDisplayOrdersModal(); });
 
-    $('ovAddedList').addEventListener('click', (e) => {
-      const editBtn = e.target.closest('[data-ov-edit]');
-      const delBtn = e.target.closest('[data-ov-del]');
-      if (editBtn) {
-        const idx = Number(editBtn.dataset.ovEdit);
-        const item = ovAdded[idx];
-        if (!item) return;
-        $('ovAddId').value = item.orderId || '';
-        $('ovAddType').value = item.orderType || 'mutation';
-        $('ovAddStatus').value = normalizeStatus(item.status) === 'completed' ? 'completed' : (normalizeStatus(item.status) === 'processing' ? 'processing' : 'pending');
-        $('ovAddAmount').value = item.amount || '';
-        $('ovAddCount').value = item.applicantCount || 1;
-        $('ovAddDate').value = dateInputValue(item.createdAtMs);
-        ovAdded.splice(idx, 1);
-        renderOvAdded();
-      } else if (delBtn) {
-        const idx = Number(delBtn.dataset.ovDel);
-        ovAdded.splice(idx, 1);
-        renderOvAdded();
-      }
-    });
-
-    $('ovAddBtn').addEventListener('click', () => {
-      $('ovError').classList.add('hidden');
-      let orderId = $('ovAddId').value.trim().toUpperCase();
-      if (!orderId) orderId = 'ORD-' + Date.now().toString(36).toUpperCase().slice(-6);
-      if (ovAdded.some(x => x.orderId === orderId)) { showOvError('এই অর্ডার আইডি আগে থেকেই আছে'); return; }
-      const orderType = $('ovAddType').value;
-      const status = $('ovAddStatus').value;
-      const amount = Number($('ovAddAmount').value);
-      if (!amount || amount <= 0) { showOvError('সঠিক পরিমাণ দিন'); return; }
-      const applicantCount = Math.max(1, Number($('ovAddCount').value) || 1);
-      const dateVal = $('ovAddDate').value;
-      const createdAtMs = dateVal ? new Date(dateVal + 'T12:00:00').getTime() : Date.now();
-
-      ovAdded.push({ orderId, orderType, status, amount, applicantCount, createdAtMs });
-      renderOvAdded();
-      $('ovAddId').value = '';
-      $('ovAddAmount').value = '';
-      $('ovAddCount').value = '1';
-    });
-
-    $('ovSaveBtn').addEventListener('click', async () => {
-      if (!ovAcc) return;
-      $('ovError').classList.add('hidden');
-
-      const hiddenIds = [];
-      const overrides = {};
-      document.querySelectorAll('#ovRealOrders [data-ov-order-id]').forEach(row => {
-        const id = row.getAttribute('data-ov-order-id');
-        const cb = row.querySelector('[data-ov-hide]');
-        const sel = row.querySelector('[data-ov-status]');
-        if (cb && cb.checked) hiddenIds.push(id);
-        if (sel && sel.value) overrides[id] = sel.value;
+    ['dqOvPending', 'dqOvProcessing', 'dqOvCompleted'].forEach(id => {
+      $(id).addEventListener('change', async () => {
+        const map = { dqOvPending: 'pending', dqOvProcessing: 'processing', dqOvCompleted: 'completed' };
+        const key = map[id];
+        const raw = $(id).value.trim();
+        if (raw === '') {
+          delete dqConfig.countOverrides[key];
+        } else {
+          const n = Number(raw);
+          if (isNaN(n) || n < 0) { toast('সঠিক সংখ্যা দিন', 'error'); return; }
+          dqConfig.countOverrides[key] = Math.floor(n);
+        }
+        try {
+          await saveDqConfig();
+          toast('কাউন্ট আপডেট হয়েছে ✅');
+        } catch (e) { toast('সেভ ব্যর্থ: ' + (e.message || e.code), 'error'); }
       });
+    });
 
-      const btn = $('ovSaveBtn');
-      const original = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = 'সেভ হচ্ছে...';
+    $('dqAddBtn').addEventListener('click', async () => {
+      const existingIds = new Set(dqConfig.addedOrders.map(x => String(x.orderId || '').toUpperCase()));
+      let orderId = $('dqId').value.trim().toUpperCase();
+      if (!orderId) orderId = dqRandomId(existingIds);
+      if (existingIds.has(orderId)) { toast('এই অর্ডার আইডি আগে থেকেই আছে', 'error'); return; }
 
-      try {
-        await updateDoc(doc(db, 'accounts', ovAcc.id), {
-          orderView: {
-            addedOrders: ovAdded,
-            hiddenOrderIds: hiddenIds,
-            statusOverrides: overrides
-          },
-          updatedAt: serverTimestamp()
-        });
-        toast('অর্ডার ভিউ সেভ হয়েছে ✅');
-        closeOvModal();
-      } catch (e) {
-        showOvError('সেভ ব্যর্থ: ' + (e.message || e.code));
-      } finally {
-        btn.disabled = false;
-        btn.textContent = original;
+      const orderType = $('dqType').value;
+      const status = $('dqStatus').value;
+      const amount = Number($('dqAmount').value);
+      if (!amount || amount <= 0) { toast('সঠিক পরিমাণ দিন', 'error'); return; }
+      const applicantCount = Math.max(1, Number($('dqCount').value) || 1);
+
+      let createdAtMs = Date.now();
+      const dv = $('dqDate').value;
+      if (dv) {
+        const t = new Date(dv).getTime();
+        if (!isNaN(t)) createdAtMs = t;
       }
+
+      dqConfig.addedOrders.push({ orderId, orderType, status, amount, applicantCount, createdAtMs });
+      try {
+        await saveDqConfig();
+        renderDqList();
+        $('dqId').value = '';
+        $('dqAmount').value = '';
+        $('dqCount').value = '1';
+        toast('ডামি অর্ডার যোগ হয়েছে ✅');
+      } catch (e) {
+        dqConfig.addedOrders.pop();
+        toast('সেভ ব্যর্থ: ' + (e.message || e.code), 'error');
+      }
+    });
+
+    $('dqList').addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-dq-del]');
+      if (!btn) return;
+      const idx = Number(btn.dataset.dqDel);
+      if (isNaN(idx) || idx < 0 || idx >= dqConfig.addedOrders.length) return;
+      const removed = dqConfig.addedOrders.splice(idx, 1);
+      try {
+        await saveDqConfig();
+        renderDqList();
+        toast('মুছে ফেলা হয়েছে');
+      } catch (err) {
+        dqConfig.addedOrders.splice(idx, 0, removed[0]);
+        toast('মুছতে ব্যর্থ: ' + (err.message || err.code), 'error');
+      }
+    });
+
+    $('displayOrdersModal').addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-dq-gen]');
+      if (!btn) return;
+      const n = Number(btn.dataset.dqGen) || 0;
+      if (!n) return;
+
+      const bulkStatus = $('dqBulkStatus').value;
+      const fromVal = $('dqBulkFrom').value;
+      const toVal = $('dqBulkTo').value;
+      const amtMin = Math.max(1, Number($('dqBulkAmtMin').value) || 500);
+      const amtMax = Math.max(amtMin, Number($('dqBulkAmtMax').value) || 1500);
+      const cntMin = Math.max(1, Number($('dqBulkCntMin').value) || 1);
+      const cntMax = Math.max(cntMin, Number($('dqBulkCntMax').value) || 3);
+
+      const fromMs = fromVal ? new Date(fromVal + 'T00:00:00').getTime() : Date.now() - 6*24*3600*1000;
+      const toMs = toVal ? new Date(toVal + 'T23:59:59').getTime() : Date.now();
+      if (isNaN(fromMs) || isNaN(toMs)) { toast('তারিখ রেঞ্জ সঠিক নয়', 'error'); return; }
+
+      const existingIds = new Set(dqConfig.addedOrders.map(x => String(x.orderId || '').toUpperCase()));
+      const statusOptions = ['pending', 'processing', 'completed'];
+
+      const generated = [];
+      for (let i = 0; i < n; i++) {
+        const orderId = dqRandomId(existingIds);
+        existingIds.add(orderId);
+        const status = bulkStatus === 'mixed'
+          ? statusOptions[Math.floor(Math.random() * statusOptions.length)]
+          : bulkStatus;
+        const amount = randInt(amtMin, amtMax);
+        const applicantCount = randInt(cntMin, cntMax);
+        const createdAtMs = randDateBetween(fromMs, toMs);
+        generated.push({ orderId, orderType: 'mutation', status, amount, applicantCount, createdAtMs });
+      }
+
+      dqConfig.addedOrders.push(...generated);
+      try {
+        await saveDqConfig();
+        renderDqList();
+        toast(`${bn(n)}টি ডামি অর্ডার জেনারেট হয়েছে ✅`);
+      } catch (err) {
+        dqConfig.addedOrders.splice(dqConfig.addedOrders.length - n, n);
+        toast('সেভ ব্যর্থ: ' + (err.message || err.code), 'error');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeDisplayOrdersModal(); closeModal(); }
     });
 
     lucide.createIcons();
