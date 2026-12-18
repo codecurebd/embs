@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMB-Support | একাউন্ট ম্যানেজার (Admin)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Hind Siliguri', 'Inter', sans-serif; background-color: #0b0f19; color: #e2e8f0; }
+    .glass-card { background: rgba(17,24,39,.85); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.08); }
+    .glow-accent { box-shadow: 0 0 40px -10px rgba(16,185,129,.25); }
+    .spinner { display:inline-block; width:16px; height:16px; border:2px solid rgba(255,255,255,.3); border-top-color:#fff; border-radius:50%; animation:spin .7s linear infinite; vertical-align:middle; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .fade-in { animation: fadeIn .25s ease; }
+    @keyframes fadeIn { from { opacity:0; transform: translateY(4px); } to { opacity:1; transform: translateY(0); } }
+    input, select { color-scheme: dark; }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- ═══════════ ADMIN AUTH GATE ═══════════ -->
+  <div id="authGate" class="fixed inset-0 z-[70] flex items-center justify-center bg-[#0b0f19] p-4">
+    <div class="w-full max-w-sm">
+      <div class="text-center mb-5">
+        <div class="inline-flex items-center gap-2.5">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 grid place-items-center shadow-lg shadow-emerald-900/40">
+            <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+          </div>
+          <div class="text-left">
+            <p class="text-lg font-bold text-white leading-none">EMB-Support</p>
+            <p class="text-[10px] text-emerald-400 font-semibold tracking-wider uppercase mt-1">Account Manager</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 sm:p-6 glow-accent">
+        <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+          <i data-lucide="lock" class="w-4 h-4 text-emerald-400"></i>
+          অ্যাডমিন লগইন
+        </h2>
+        <p class="text-[11px] sm:text-xs text-slate-400 mt-1 mb-4">শুধুমাত্র অনুমোদিত অ্যাডমিন ইমেইল দিয়ে প্রবেশ করা যাবে।</p>
+
+        <form id="adminLoginForm" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">অ্যাডমিন ইমেইল</label>
+            <input id="gateEmail" type="email" required autocomplete="username" placeholder="admin@gmail.com"
+              class="w-full px-3.5 py-3 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">পাসওয়ার্ড</label>
+            <div class="relative">
+              <input id="gatePassword" type="password" required autocomplete="current-password" placeholder="••••••••"
+                class="w-full px-3.5 py-3 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition pr-11">
+              <button type="button" id="gatePwToggle" class="absolute inset-y-0 right-0 grid w-11 place-items-center text-slate-400 hover:text-emerald-400 transition">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+          <button type="submit" id="gateBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-900/40 transition flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            <span id="gateBtnText">লগইন করুন</span>
+          </button>
+        </form>
+
+        <div id="gateError" class="hidden mt-3 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-300 leading-relaxed break-words"></div>
+
+        <p class="text-[10px] text-slate-500 mt-4 text-center leading-relaxed">
+          এই পেজে শুধু <strong class="text-slate-300 font-mono">nopqrshov337@gmail.com</strong> প্রবেশ করতে পারবে।<br>
+          অন্য কোনো অ্যাকাউন্ট দিয়ে লগইন করলে স্বয়ংক্রিয়ভাবে সাইন আউট হয়ে যাবে।
+        </p>
+      </div>
+
+      <div class="text-center mt-4">
+        <a href="index.html" class="text-xs text-slate-500 hover:text-emerald-400 transition inline-flex items-center gap-1.5">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> হোমে ফিরে যান
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ APP ═══════════ -->
+  <div id="appWrap" class="hidden min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-40 bg-[#0b0f19]/95 backdrop-blur-md border-b border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 grid place-items-center shadow-lg shadow-emerald-900/40 shrink-0">
+            <i data-lucide="shield-check" class="w-5 h-5 text-white"></i>
+          </div>
+          <div class="min-w-0">
+            <p class="text-sm sm:text-base font-bold text-white leading-none truncate">একাউন্ট ম্যানেজার</p>
+            <p class="text-[10px] text-emerald-400 font-semibold tracking-wider uppercase mt-0.5">Admin Only</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="adminEmailLabel" class="hidden lg:inline text-[11px] text-slate-500 font-mono truncate max-w-[220px]"></span>
+          <a href="nopqrshov.html" class="px-2.5 sm:px-3 py-2 rounded-lg text-[11px] sm:text-xs font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/60 transition flex items-center gap-1.5">
+            <i data-lucide="layout-dashboard" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <span class="hidden sm:inline">অ্যাডমিন প্যানেল</span>
+          </a>
+          <button id="logoutBtn" class="px-2.5 sm:px-3 py-2 rounded-lg text-[11px] sm:text-xs font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/60 transition flex items-center gap-1.5">
+            <i data-lucide="log-out" class="w-3.5 h-3.5 text-red-400"></i>
+            <span class="hidden sm:inline">সাইন আউট</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
+
+      <!-- Info banner -->
+      <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/20 px-4 py-3 text-[11px] sm:text-xs text-emerald-200 leading-relaxed mb-5 flex items-start gap-2.5">
+        <i data-lucide="info" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+        <p>এখানে তৈরি করা অ্যাকাউন্ট <strong>Firebase Authentication</strong>-এ লগইন তৈরি করে এবং Firestore-এ <code class="text-emerald-300">accounts/{uid}</code> ডকুমেন্ট <code class="text-emerald-300">verifyStatus: verified</code> হিসেবে সেভ করে। ফলে ক্লায়েন্ট সাথে সাথেই <strong>auth.html</strong> থেকে আপনার দেওয়া ইমেইল/পাসওয়ার্ড দিয়ে লগইন করতে পারবে।</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="glass-card rounded-2xl p-4">
+          <div class="flex items-center gap-2 text-slate-400 text-[11px] font-semibold">
+            <i data-lucide="users" class="w-3.5 h-3.5 text-emerald-400"></i> মোট একাউন্ট
+          </div>
+          <p id="statTotal" class="mt-2 text-2xl font-extrabold text-white">০</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <div class="flex items-center gap-2 text-slate-400 text-[11px] font-semibold">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i> ভেরিফাইড
+          </div>
+          <p id="statVerified" class="mt-2 text-2xl font-extrabold text-emerald-400">০</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <div class="flex items-center gap-2 text-slate-400 text-[11px] font-semibold">
+            <i data-lucide="ban" class="w-3.5 h-3.5 text-amber-400"></i> আনভেরিফাইড
+          </div>
+          <p id="statUnverified" class="mt-2 text-2xl font-extrabold text-amber-400">০</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4">
+          <div class="flex items-center gap-2 text-slate-400 text-[11px] font-semibold">
+            <i data-lucide="inbox" class="w-3.5 h-3.5 text-rose-400"></i> পেন্ডিং আবেদন
+          </div>
+          <p id="statPending" class="mt-2 text-2xl font-extrabold text-rose-400">০</p>
+        </div>
+      </div>
+
+      <!-- Pending requests -->
+      <div id="requestsWrap" class="hidden mt-5">
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <div class="flex items-center justify-between gap-3 border-b border-slate-800 px-4 py-3">
+            <div class="flex items-center gap-2.5">
+              <span class="grid h-8 w-8 place-items-center rounded-lg bg-amber-500/10 text-amber-400">
+                <i data-lucide="inbox" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <p class="text-sm font-bold text-white">নতুন একাউন্ট আবেদন</p>
+                <p class="text-[10px] text-slate-400">ওয়েবসাইটের ফর্ম থেকে জমা পড়া পেন্ডিং রিকোয়েস্ট</p>
+              </div>
+            </div>
+            <span id="requestsCount" class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[11px] font-bold">0</span>
+          </div>
+          <div id="requestsList" class="divide-y divide-slate-800/80"></div>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="glass-card rounded-2xl p-3 sm:p-4 mt-5">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500"></i>
+            <input id="accSearch" type="search" placeholder="নাম, ইমেইল, ফোন বা TrxID দিয়ে খুঁজুন..."
+              class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-xs sm:text-sm text-white outline-none transition">
+          </div>
+          <button id="addAccBtn" type="button" class="shrink-0 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-900/40 transition flex items-center justify-center gap-2">
+            <i data-lucide="user-plus" class="w-4 h-4"></i> নতুন একাউন্ট
+          </button>
+        </div>
+      </div>
+
+      <!-- Accounts grid -->
+      <div id="accList" class="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-3">
+        <div class="glass-card rounded-2xl col-span-full p-8 text-center text-sm text-slate-500">লোড হচ্ছে...</div>
+      </div>
+
+    </main>
+
+    <footer class="border-t border-slate-800/80 py-4 text-center text-[11px] text-slate-500">
+      EMB-Support • Accounts Admin • শুধু অনুমোদিত অ্যাডমিন
+    </footer>
+  </div>
+
+  <!-- ═══════════ ACCOUNT MODAL ═══════════ -->
+  <div id="accModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/60 p-3 backdrop-blur-sm sm:p-4">
+    <div class="max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-2xl bg-[#111827] border border-slate-800 shadow-2xl fade-in">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 px-5 py-4">
+        <div>
+          <p id="accModalKicker" class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Create account</p>
+          <h3 id="accModalTitle" class="mt-0.5 text-base sm:text-lg font-extrabold text-white">নতুন একাউন্ট</h3>
+        </div>
+        <button type="button" id="accModalClose" class="grid h-9 w-9 place-items-center rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="accForm" class="space-y-3.5 p-5" novalidate>
+        <input type="hidden" id="accFormUid">
+        <input type="hidden" id="accFormSourceOrder">
+
+        <div>
+          <label for="accName" class="mb-1 block text-xs font-bold text-slate-300">পূর্ণ নাম *</label>
+          <input id="accName" type="text" placeholder="ক্লায়েন্টের নাম"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-xs sm:text-sm text-white outline-none transition">
+        </div>
+
+        <div>
+          <label for="accEmail" class="mb-1 block text-xs font-bold text-slate-300">ইমেইল (লগইন আইডি) *</label>
+          <input id="accEmail" type="email" autocomplete="off" placeholder="client@example.com"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-xs sm:text-sm text-white outline-none transition">
+          <p id="accEmailHint" class="mt-1 hidden text-[11px] text-slate-500">ইমেইল পরিবর্তন করা যাবে না (লগইন আইডি)</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="accPhone" class="mb-1 block text-xs font-bold text-slate-300">মোবাইল নম্বর</label>
+            <input id="accPhone" type="tel" placeholder="01XXXXXXXXX"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-xs sm:text-sm text-white outline-none transition font-mono">
+          </div>
+          <div>
+            <label for="accFee" class="mb-1 block text-xs font-bold text-slate-300">ফি (টাকা)</label>
+            <input id="accFee" type="number" placeholder="930" value="930"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-xs sm:text-sm text-white outline-none transition">
+          </div>
+        </div>
+
+        <div>
+          <label for="accPassword" id="accPasswordLabel" class="mb-1 block text-xs font-bold text-slate-300">পাসওয়ার্ড *</label>
+          <div class="relative">
+            <input id="accPassword" type="password" autocomplete="new-password" placeholder="কমপক্ষে ৬ অক্ষর"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-xs sm:text-sm text-white outline-none transition pr-11">
+            <button type="button" id="accPasswordToggle" class="absolute inset-y-0 right-0 grid w-11 place-items-center text-slate-400 hover:text-emerald-400 transition">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <p id="accPasswordHint" class="mt-1 hidden text-[11px] text-slate-500">পরিবর্তন করতে না চাইলে খালি রাখুন</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="accTrx" class="mb-1 block text-xs font-bold text-slate-300">TrxID (ঐচ্ছিক)</label>
+            <input id="accTrx" type="text" placeholder="72A8B9C1"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-xs sm:text-sm text-white outline-none transition uppercase font-mono">
+          </div>
+          <div>
+            <label for="accStatus" class="mb-1 block text-xs font-bold text-slate-300">স্ট্যাটাস</label>
+            <select id="accStatus"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-xs sm:text-sm text-white outline-none transition">
+              <option value="verified">ভেরিফাইড (লগইন করতে পারবে)</option>
+              <option value="non-verified">আনভেরিফাইড (লগইন বন্ধ)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="accFormError" class="hidden rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs font-semibold text-rose-300 leading-relaxed"></div>
+
+        <div class="flex gap-2 pt-1">
+          <button type="submit" id="accSubmitBtn" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-900/40 transition disabled:opacity-60 disabled:cursor-not-allowed">
+            একাউন্ট তৈরি করুন
+          </button>
+          <button type="button" id="accCancelBtn" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm border border-slate-700 transition">
+            বাতিল
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] hidden max-w-[92vw] rounded-xl px-4 py-3 text-xs font-bold shadow-2xl transition-opacity duration-300"></div>
+
+  <script type="module">
+    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword,
+      signOut, onAuthStateChanged, updateProfile, updatePassword, deleteUser
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, setDoc, updateDoc, deleteDoc,
+      onSnapshot, query, where, getDocs, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // ═══════════ CONFIG ═══════════
+    const firebaseConfig = {
+      apiKey: "AIzaSyDbNC1ZD67zcwpLHZL3WB41dE_z8WmjbK8",
+      authDomain: "emutationbirth.firebaseapp.com",
+      projectId: "emutationbirth",
+      storageBucket: "emutationbirth.firebasestorage.app",
+      messagingSenderId: "200454817186",
+      appId: "1:200454817186:web:b28e3cbe6f72a1f4cfdefb"
+    };
+    const ADMIN_EMAIL = 'nopqrshov337@gmail.com';
+
+    // ═══════════ FIREBASE INIT ═══════════
+    const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    // সেকেন্ডারি অ্যাপ: নতুন ইউজার তৈরি করলেও অ্যাডমিন সেশন লগআউট হবে না
+    const creatorApp = getApps().find(a => a.name === 'AccountCreator') || initializeApp(firebaseConfig, 'AccountCreator');
+    const creatorAuth = getAuth(creatorApp);
+
+    // ═══════════ HELPERS ═══════════
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+    const bn = (n) => Number(n || 0).toLocaleString('bn-BD');
+
+    function fmtDate(ts) {
+      try {
+        const d = ts && typeof ts.toDate === 'function' ? ts.toDate() : (ts ? new Date(ts) : null);
+        if (!d || isNaN(d)) return '—';
+        return d.toLocaleDateString('bn-BD', { day: '2-digit', month: 'short', year: 'numeric' });
+      } catch { return '—'; }
+    }
+
+    let toastTimer = null;
+    function toast(msg, type = 'success') {
+      const el = $('toast');
+      const cls = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        warn: 'bg-amber-500 text-slate-900',
+        info: 'bg-slate-700 text-white'
+      }[type] || 'bg-emerald-600 text-white';
+      el.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] max-w-[92vw] rounded-xl px-4 py-3 text-xs font-bold shadow-2xl transition-opacity duration-300 ' + cls;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3800);
+    }
+
+    // ═══════════ STATE ═══════════
+    let accounts = [];
+    let requests = [];
+    let loadedAccounts = false;
+    let accountsUnsub = null;
+    let requestsUnsub = null;
+
+    // ═══════════ GATE / APP ═══════════
+    function showGate() {
+      $('authGate').classList.remove('hidden');
+      $('appWrap').classList.add('hidden');
+    }
+    function gateError(msg) {
+      const el = $('gateError');
+      if (!msg) { el.classList.add('hidden'); el.textContent = ''; return; }
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+    function showApp(user) {
+      $('authGate').classList.add('hidden');
+      $('appWrap').classList.remove('hidden');
+      $('adminEmailLabel').textContent = user.email || '';
+      gateError('');
+      startListeners();
+      lucide.createIcons();
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (user && (user.email || '').toLowerCase() === ADMIN_EMAIL) {
+        showApp(user);
+      } else {
+        stopListeners();
+        if (user) {
+          // ভুল অ্যাকাউন্ট দিয়ে লগইন হয়েছে — বের করে দাও
+          gateError('এই ইমেইল অ্যাডমিন নয়। শুধু ' + ADMIN_EMAIL + ' দিয়ে প্রবেশ করা যাবে।');
+          signOut(auth).catch(() => {});
+        }
+        showGate();
+      }
+    });
+
+    // ═══════════ LOGIN ═══════════
+    $('adminLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = $('gateBtn'), txt = $('gateBtnText');
+      gateError('');
+      const email = $('gateEmail').value.trim().toLowerCase();
+      const password = $('gatePassword').value;
+
+      btn.disabled = true;
+      txt.innerHTML = '<span class="spinner"></span> লগইন হচ্ছে...';
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        // onAuthStateChanged বাকিটা সামলাবে
+      } catch (err) {
+        let msg = 'লগইন ব্যর্থ হয়েছে।';
+        if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') msg = 'ইমেইল বা পাসওয়ার্ড সঠিক নয়।';
+        else if (err.code === 'auth/invalid-email') msg = 'ইমেইল সঠিক নয়।';
+        else if (err.code === 'auth/too-many-requests') msg = 'অনেকবার চেষ্টা হয়েছে, কিছুক্ষণ পর চেষ্টা করুন।';
+        else if (err.code === 'auth/network-request-failed') msg = 'নেটওয়ার্ক সমস্যা। ইন্টারনেট চেক করুন।';
+        gateError(msg);
+      } finally {
+        btn.disabled = false;
+        txt.textContent = 'লগইন করুন';
+      }
+    });
+
+    $('gatePwToggle').addEventListener('click', () => {
+      const inp = $('gatePassword');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    });
+
+    $('logoutBtn').addEventListener('click', async () => {
+      await signOut(auth).catch(() => {});
+    });
+
+    // ═══════════ LISTENERS ═══════════
+    function startListeners() {
+      if (!accountsUnsub) {
+        accountsUnsub = onSnapshot(collection(db, 'accounts'), (snap) => {
+          accounts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          accounts.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+          loadedAccounts = true;
+          renderAccounts();
+          renderStats();
+        }, (err) => {
+          console.error('accounts load failed:', err);
+          const wrap = $('accList');
+          if (wrap) wrap.innerHTML = `<div class="glass-card rounded-2xl col-span-full p-8 text-center text-sm text-rose-300">লোড ব্যর্থ: ${esc(err.message)}</div>`;
+        });
+      }
+
+      if (!requestsUnsub) {
+        const handleReq = (snap) => {
+          requests = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          requests.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+          renderRequests();
+          renderStats();
+        };
+        const q = query(collection(db, 'orders'), where('orderType', '==', 'account-registration'), where('status', '==', 'pending'));
+        requestsUnsub = onSnapshot(q, handleReq, async (err) => {
+          console.warn('request query failed, fallback full scan:', err);
+          try {
+            const snap = await getDocs(collection(db, 'orders'));
+            const all = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            requests = all.filter(o => o.orderType === 'account-registration' && o.status === 'pending');
+            requests.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+            renderRequests();
+            renderStats();
+          } catch (e2) { console.warn(e2); }
+        });
+      }
+    }
+
+    function stopListeners() {
+      if (accountsUnsub) { accountsUnsub(); accountsUnsub = null; }
+      if (requestsUnsub) { requestsUnsub(); requestsUnsub = null; }
+      accounts = [];
+      requests = [];
+      loadedAccounts = false;
+    }
+
+    // ═══════════ RENDER: STATS ═══════════
+    function renderStats() {
+      const verified = accounts.filter(a => a.verifyStatus === 'verified').length;
+      const unverified = accounts.length - verified;
+      $('statTotal').textContent = bn(accounts.length);
+      $('statVerified').textContent = bn(verified);
+      $('statUnverified').textContent = bn(unverified);
+      $('statPending').textContent = bn(requests.length);
+    }
+
+    // ═══════════ RENDER: REQUESTS ═══════════
+    function renderRequests() {
+      const wrap = $('requestsWrap'), listEl = $('requestsList'), countEl = $('requestsCount');
+      if (!requests.length) { wrap.classList.add('hidden'); return; }
+      wrap.classList.remove('hidden');
+      countEl.textContent = bn(requests.length);
+
+      listEl.innerHTML = requests.map(r => {
+        const name = r.applicantName || r.name || 'নামহীন';
+        const email = r.accountEmail || r.email || '—';
+        const phone = r.phoneNumber || '—';
+        const amount = r.amount || 0;
+        const trx = r.transactionId || '—';
+        return `<div class="p-4 fade-in" data-order="${esc(r.id)}">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <p class="text-sm font-extrabold text-white truncate">${esc(name)}</p>
+                <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px] font-bold">পেন্ডিং</span>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-0.5 truncate">${esc(email)} · ${esc(phone)}</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">৳${bn(amount)} · TrxID: <span class="font-mono">${esc(trx)}</span> · ${esc(fmtDate(r.createdAt))}</p>
+            </div>
+            <div class="flex shrink-0 gap-2">
+              <button type="button" data-req-act="approve" data-order="${esc(r.id)}"
+                class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition flex items-center gap-1.5">
+                <i data-lucide="user-check" class="w-3.5 h-3.5"></i> একাউন্ট তৈরি
+              </button>
+              <button type="button" data-req-act="reject" data-order="${esc(r.id)}"
+                class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600/80 text-rose-300 hover:text-white text-[11px] font-bold transition flex items-center gap-1.5">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i> বাতিল
+              </button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // ═══════════ RENDER: ACCOUNTS ═══════════
+    function accountCard(a) {
+      const verified = a.verifyStatus === 'verified';
+      const initial = (a.name || a.email || '?').trim().charAt(0).toUpperCase();
+      return `<div class="glass-card rounded-2xl p-4 fade-in" data-uid="${esc(a.id)}">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-emerald-500 to-teal-700 text-sm font-extrabold text-white">${esc(initial)}</div>
+            <div class="min-w-0">
+              <p class="text-sm font-extrabold text-white truncate">${esc(a.name || 'নামহীন')}</p>
+              <p class="text-[11px] text-slate-400 truncate">${esc(a.email || '—')}</p>
+            </div>
+          </div>
+          <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold ${verified ? 'bg-emerald-500/15 text-emerald-300' : 'bg-amber-500/15 text-amber-300'}">${verified ? 'ভেরিফাইড' : 'আনভেরিফাইড'}</span>
+        </div>
+
+        <div class="mt-3 space-y-1 text-[11px] text-slate-400">
+          <p class="flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5 text-slate-500"></i> ${esc(a.phone || '—')}</p>
+          <p class="flex items-center gap-1.5"><i data-lucide="wallet" class="w-3.5 h-3.5 text-slate-500"></i> ফি: ${a.fee ? '৳' + bn(a.fee) : '—'}${a.trxId ? ` · TrxID: <span class="font-mono">${esc(a.trxId)}</span>` : ''}</p>
+          <p class="flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-500"></i> ${esc(fmtDate(a.createdAt))}${a.source === 'admin' ? ' · অ্যাডমিন তৈরি' : ''}</p>
+        </div>
+
+        <div class="mt-3 flex flex-wrap gap-2">
+          <button type="button" data-act="toggle" data-uid="${esc(a.id)}"
+            class="px-3 py-1.5 rounded-lg text-[11px] font-bold transition border ${verified ? 'border-amber-500/40 text-amber-300 hover:bg-amber-500/10' : 'border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10'}">
+            ${verified ? 'আনভেরিফাই' : 'ভেরিফাই করুন'}
+          </button>
+          <button type="button" data-act="edit" data-uid="${esc(a.id)}"
+            class="px-3 py-1.5 rounded-lg text-[11px] font-bold transition border border-slate-600 text-slate-300 hover:bg-slate-800">
+            এডিট
+          </button>
+          <button type="button" data-act="delete" data-uid="${esc(a.id)}"
+            class="px-3 py-1.5 rounded-lg text-[11px] font-bold transition border border-rose-500/40 text-rose-300 hover:bg-rose-500/10">
+            ডিলিট
+          </button>
+        </div>
+      </div>`;
+    }
+
+    function renderAccounts() {
+      const wrap = $('accList');
+      if (!wrap) return;
+      if (!loadedAccounts) {
+        wrap.innerHTML = '<div class="glass-card rounded-2xl col-span-full p-8 text-center text-sm text-slate-500">লোড হচ্ছে...</div>';
+        return;
+      }
+      const term = ($('accSearch').value || '').trim().toLowerCase();
+      const list = accounts.filter(a => {
+        if (!term) return true;
+        return [a.name, a.email, a.phone, a.trxId, a.uid, a.id].some(v => String(v || '').toLowerCase().includes(term));
+      });
+      if (!list.length) {
+        wrap.innerHTML = `<div class="glass-card rounded-2xl col-span-full p-8 text-center">
+          <p class="text-sm font-bold text-slate-300">${term ? 'এই সার্চে কোনো একাউন্ট পাওয়া যায়নি' : 'এখনো কোনো একাউন্ট নেই'}</p>
+          <p class="mt-1 text-xs text-slate-500">“নতুন একাউন্ট” বাটনে ক্লিক করে প্রথম ক্লায়েন্ট যোগ করুন।</p>
+        </div>`;
+        return;
+      }
+      wrap.innerHTML = list.map(accountCard).join('');
+      lucide.createIcons();
+    }
+
+    // ═══════════ MODAL ═══════════
+    function openModal(mode, data = {}) {
+      const modal = $('accModal');
+      $('accFormError').classList.add('hidden');
+      $('accForm').reset();
+      $('accFee').value = 930;
+      $('accStatus').value = 'verified';
+      $('accFormUid').value = '';
+      $('accFormSourceOrder').value = '';
+      $('accPassword').required = false;
+      $('accPassword').type = 'password';
+      $('accSubmitBtn').disabled = false;
+
+      if (mode === 'edit') {
+        $('accModalKicker').textContent = 'Edit account';
+        $('accModalTitle').textContent = 'একাউন্ট এডিট';
+        $('accFormUid').value = data.uid || '';
+        $('accName').value = data.name || '';
+        $('accEmail').value = data.email || '';
+        $('accPhone').value = data.phone || '';
+        $('accFee').value = data.fee || 930;
+        $('accTrx').value = data.trxId || '';
+        $('accStatus').value = data.verifyStatus === 'non-verified' ? 'non-verified' : 'verified';
+        $('accPassword').value = '';
+        $('accEmail').disabled = true;
+        $('accEmail').classList.add('opacity-60');
+        $('accEmailHint').classList.remove('hidden');
+        $('accPasswordLabel').textContent = 'নতুন পাসওয়ার্ড (ঐচ্ছিক)';
+        $('accPasswordHint').classList.remove('hidden');
+        $('accSubmitBtn').textContent = 'আপডেট করুন';
+      } else {
+        $('accModalKicker').textContent = 'Create account';
+        $('accModalTitle').textContent = 'নতুন একাউন্ট';
+        $('accName').value = data.name || '';
+        $('accEmail').value = data.email || '';
+        $('accPhone').value = data.phone || '';
+        $('accPassword').value = data.password || '';
+        $('accPassword').required = true;
+        $('accFee').value = data.fee || 930;
+        $('accTrx').value = data.trxId || '';
+        $('accStatus').value = data.status || 'verified';
+        $('accEmail').disabled = false;
+        $('accEmail').classList.remove('opacity-60');
+        $('accEmailHint').classList.add('hidden');
+        $('accPasswordLabel').textContent = 'পাসওয়ার্ড *';
+        $('accPasswordHint').classList.add('hidden');
+        $('accSubmitBtn').textContent = 'একাউন্ট তৈরি করুন';
+        if (data.sourceOrder) $('accFormSourceOrder').value = data.sourceOrder;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+      setTimeout(() => $('accName')?.focus(), 80);
+    }
+
+    function closeModal() {
+      const modal = $('accModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    $('accModalClose').addEventListener('click', closeModal);
+    $('accCancelBtn').addEventListener('click', closeModal);
+    $('accModal').addEventListener('click', (e) => { if (e.target.id === 'accModal') closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+    $('accPasswordToggle').addEventListener('click', () => {
+      const inp = $('accPassword');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    });
+
+    // ═══════════ EVENTS ═══════════
+    $('accSearch').addEventListener('input', renderAccounts);
+    $('addAccBtn').addEventListener('click', () => openModal('create'));
+
+    $('accList').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      const acc = accounts.find(a => a.id === btn.dataset.uid);
+      if (!acc) return;
+      if (btn.dataset.act === 'toggle') toggleVerify(acc);
+      else if (btn.dataset.act === 'edit') openModal('edit', { ...acc, uid: acc.id });
+      else if (btn.dataset.act === 'delete') removeAccount(acc);
+    });
+
+    $('requestsList').addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-req-act]');
+      if (!btn) return;
+      const r = requests.find(x => x.id === btn.dataset.order);
+      if (!r) return;
+
+      if (btn.dataset.reqAct === 'approve') {
+        openModal('create', {
+          name: r.applicantName || r.name || '',
+          email: r.accountEmail || r.email || '',
+          phone: r.phoneNumber || '',
+          password: r.accountPassword || '',
+          fee: r.amount || 930,
+          trxId: r.transactionId || '',
+          status: 'verified',
+          sourceOrder: r.id
+        });
+      } else {
+        if (!confirm('এই আবেদনটি বাতিল করতে চান?')) return;
+        try {
+          await updateDoc(doc(db, 'orders', r.id), { status: 'rejected', rejectedAt: serverTimestamp() });
+          toast('আবেদন বাতিল করা হয়েছে', 'info');
+        } catch (err) { toast('ব্যর্থ: ' + err.message, 'error'); }
+      }
+    });
+
+    // ═══════════ TOGGLE VERIFY ═══════════
+    async function toggleVerify(acc) {
+      const next = acc.verifyStatus === 'verified' ? 'non-verified' : 'verified';
+      try {
+        await updateDoc(doc(db, 'accounts', acc.id), { verifyStatus: next, updatedAt: serverTimestamp() });
+        toast(next === 'verified'
+          ? 'ভেরিফাইড — এখন লগইন করতে পারবে ✅'
+          : 'আনভেরিফাইড — লগইন বন্ধ থাকবে', next === 'verified' ? 'success' : 'warn');
+      } catch (err) { toast('ব্যর্থ: ' + err.message, 'error'); }
+    }
+
+    // ═══════════ FORM SUBMIT ═══════════
+    $('accForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = $('accFormError');
+      const btn = $('accSubmitBtn');
+      errEl.classList.add('hidden');
+
+      const uid = $('accFormUid').value;
+      const mode = uid ? 'edit' : 'create';
+      const name = $('accName').value.trim();
+      const email = $('accEmail').value.trim().toLowerCase();
+      const phone = $('accPhone').value.trim();
+      const fee = Number($('accFee').value) || 930;
+      const trxId = $('accTrx').value.trim().toUpperCase() || 'ADMIN-CREATED';
+      const status = $('accStatus').value === 'non-verified' ? 'non-verified' : 'verified';
+      const password = $('accPassword').value;
+      const sourceOrder = $('accFormSourceOrder').value;
+
+      const originalLabel = btn.textContent;
+      const fail = (msg) => { errEl.textContent = msg; errEl.classList.remove('hidden'); };
+      const busy = (msg) => { btn.disabled = true; btn.textContent = msg; };
+      const done = () => { btn.disabled = false; btn.textContent = originalLabel; };
+
+      if (!name) return fail('নাম লিখুন।');
+      if (mode === 'create') {
+        if (!/^\S+@\S+\.\S+$/.test(email)) return fail('সঠিক ইমেইল দিন।');
+        if (password.length < 6) return fail('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।');
+      } else if (password && password.length < 6) {
+        return fail('নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।');
+      }
+
+      // ─── CREATE ───
+      if (mode === 'create') {
+        busy('তৈরি হচ্ছে...');
+        let createdUser = null;
+        try {
+          const cred = await createUserWithEmailAndPassword(creatorAuth, email, password);
+          createdUser = cred.user;
+          const newUid = cred.user.uid;
+          try { await updateProfile(cred.user, { displayName: name }); } catch {}
+
+          await setDoc(doc(db, 'accounts', newUid), {
+            uid: newUid,
+            name, email, phone,
+            role: 'client',
+            verifyStatus: status,
+            fee, trxId,
+            paymentMethod: 'Admin Manual',
+            adminPassword: password,
+            source: 'admin',
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+
+          await signOut(creatorAuth).catch(() => {});
+
+          if (sourceOrder) {
+            try {
+              await updateDoc(doc(db, 'orders', sourceOrder), {
+                status: 'approved',
+                approvedAt: serverTimestamp(),
+                accountUid: newUid
+              });
+            } catch (e2) { console.warn(e2); }
+          }
+
+          toast('একাউন্ট তৈরি হয়েছে — ক্লায়েন্ট এখন auth.html থেকে লগইন করতে পারবে ✅');
+          closeModal();
+        } catch (err) {
+          if (createdUser) {
+            try { await deleteUser(createdUser); } catch {}
+            await signOut(creatorAuth).catch(() => {});
+          }
+          let msg = err.message || 'তৈরি করা যায়নি';
+          if (err.code === 'auth/email-already-in-use') msg = 'এই ইমেইলে আগে থেকেই একটি লগইন অ্যাকাউন্ট আছে। অন্য ইমেইল দিন, অথবা Firebase Console → Authentication থেকে পুরনোটি মুছুন।';
+          if (err.code === 'auth/invalid-email') msg = 'ইমেইল সঠিক নয়।';
+          if (err.code === 'auth/weak-password') msg = 'পাসওয়ার্ড দুর্বল (কমপক্ষে ৬ অক্ষর)।';
+          if (err.code === 'auth/operation-not-allowed') msg = 'Email/Password প্রোভাইডার চালু নেই। Firebase Console → Authentication → Sign-in method → Email/Password → Enable করুন।';
+          if (err.code === 'permission-denied') msg = 'Firestore রুলস অনুমতি দিচ্ছে না (permission-denied)। Rules Publish করেছেন কি না যাচাই করুন।';
+          fail(msg);
+        } finally { done(); }
+        return;
+      }
+
+      // ─── EDIT ───
+      const acc = accounts.find(a => a.id === uid);
+      if (!acc) return fail('একাউন্ট পাওয়া যায়নি।');
+
+      busy('আপডেট হচ্ছে...');
+      try {
+        await updateDoc(doc(db, 'accounts', uid), {
+          name, phone, fee, trxId,
+          verifyStatus: status,
+          updatedAt: serverTimestamp()
+        });
+
+        if (password) {
+          let oldPass = acc.adminPassword;
+          if (!oldPass) {
+            oldPass = prompt('এই ক্লায়েন্টের বর্তমান পাসওয়ার্ড দিন (পাসওয়ার্ড পরিবর্তনের জন্য প্রয়োজন):');
+            if (!oldPass) throw new Error('পুরনো পাসওয়ার্ড ছাড়া পাসওয়ার্ড পরিবর্তন করা যাবে না।');
+          }
+          const cred = await signInWithEmailAndPassword(creatorAuth, acc.email, oldPass);
+          await updatePassword(cred.user, password);
+          await signOut(creatorAuth).catch(() => {});
+          await updateDoc(doc(db, 'accounts', uid), { adminPassword: password, updatedAt: serverTimestamp() });
+        }
+
+        toast('একাউন্ট আপডেট হয়েছে ✅');
+        closeModal();
+      } catch (err) {
+        let msg = err.message || 'আপডেট ব্যর্থ';
+        if (err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential') {
+          msg = 'পুরনো পাসওয়ার্ড মেলেনি — প্রোফাইল আপডেট হয়েছে, তবে পাসওয়ার্ড পরিবর্তন হয়নি।';
+        }
+        fail(msg);
+      } finally { done(); }
+    });
+
+    // ═══════════ DELETE ═══════════
+    async function removeAccount(acc) {
+      if (!confirm(`"${acc.name || acc.email}" একাউন্টটি স্থায়ীভাবে মুছে ফেলতে চান?\n\nলগইন অ্যাকাউন্ট (Firebase Auth) ও Firestore ডেটা — দুটোই মুছে যাবে।`)) return;
+
+      let pass = acc.adminPassword;
+      if (!pass) {
+        pass = prompt('এই ক্লায়েন্টের পাসওয়ার্ড দিন (লগইন অ্যাকাউন্ট মুছতে প্রয়োজন):');
+      }
+
+      let authDeleted = false;
+      if (pass) {
+        try {
+          const cred = await signInWithEmailAndPassword(creatorAuth, acc.email, pass);
+          await deleteUser(cred.user);
+          authDeleted = true;
+        } catch (err) { console.warn('auth delete failed:', err); }
+        await signOut(creatorAuth).catch(() => {});
+      }
+
+      try {
+        await deleteDoc(doc(db, 'accounts', acc.id));
+        toast(authDeleted
+          ? 'একাউন্ট সম্পূর্ণ মুছে ফেলা হয়েছে'
+          : 'Firestore ডেটা মুছে ফেলা হয়েছে — লগইন আইডি মুছতে না পারায় Firebase Console → Authentication থেকে সেটি মুছুন',
+          authDeleted ? 'success' : 'warn');
+      } catch (err) { toast('মুছতে ব্যর্থ: ' + err.message, 'error'); }
+    }
+
+    // ═══════════ INIT ICONS ═══════════
+    lucide.createIcons();
+  </script>
+</body>
+</html>
