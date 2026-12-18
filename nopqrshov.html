@@ -3184,5 +3184,24 @@ async function resolveMainApp() {
     #mobileAccountsFab { display: flex; }
   }
 </style>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Accounts বাটনে ক্লিক করলে পেজ দেখাও
+  const accountsBtn = document.getElementById('navAccountsBtn');
+  if (accountsBtn) {
+    accountsBtn.addEventListener('click', function() {
+      // সব পেজ লুকাও
+      document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+      // Accounts পেজ দেখাও
+      document.getElementById('page-accounts')?.classList.remove('hidden');
+      // পেজ টাইটেল আপডেট (ঐচ্ছিক)
+      const title = document.getElementById('pageTitle');
+      const sub = document.getElementById('pageSub');
+      if (title) title.textContent = 'একাউন্ট ম্যানেজমেন্ট';
+      if (sub) sub.textContent = 'ক্লায়েন্ট একাউন্ট তৈরি, ভেরিফাই ও নিয়ন্ত্রণ';
+    });
+  }
+});
+</script>
 </body>
 </html>
