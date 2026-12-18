@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMB-Support | Dashboard & Verification Status</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Hind Siliguri', 'Inter', sans-serif;
+            background-color: #0b0f19;
+            color: #e2e8f0;
+        }
+        .glass-card {
+            background: rgba(17, 24, 39, 0.88);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        @keyframes shimmerMove {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(260%); }
+        }
+        .shimmer-bar {
+            animation: shimmerMove 2.2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+
+    <!-- Top Nav -->
+    <header class="sticky top-0 z-40 bg-[#0b0f19]/90 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-white"></i>
+                </div>
+                <div>
+                    <div class="text-base font-bold text-white leading-none">EMB-Support</div>
+                    <div class="text-[10px] text-emerald-400 uppercase tracking-wider mt-0.5">Member Dashboard</div>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-2">
+                <a href="group-chat.html" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">গ্রুপ চ্যাট</a>
+                <a href="support-chat.html" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white">সাপোর্ট চ্যাট</a>
+                <a id="adminLink" href="nopqrshov.html" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 hover:bg-amber-500/30">Admin Panel</a>
+                <button type="button" id="logoutBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30">Sign Out</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-8 sm:py-12 space-y-6">
+
+        <!-- Top Upload Progress Card -->
+        <section class="glass-card rounded-2xl p-5 sm:p-6 shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                        <span id="uploadSpinner" class="w-5 h-5 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin"></span>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-bold text-white">ওয়েবসাইট সার্ভারে আপলোড হচ্ছে</h1>
+                        <p id="uploadStageText" class="text-xs text-emerald-300">নতুন প্রাইভেট বিল্ড ও ডেটাবেস সিঙ্ক চলছে...</p>
+                    </div>
+                </div>
+                <span id="uploadPct" class="font-mono text-sm font-bold text-emerald-400 bg-slate-900 border border-slate-700 px-3 py-1 rounded-lg">82%</span>
+            </div>
+
+            <div class="relative w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+                <div id="uploadBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-700" style="width: 82%;"></div>
+                <div class="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/30 to-transparent shimmer-bar"></div>
+            </div>
+
+            <p class="text-xs text-slate-400 mt-3 flex items-start gap-2">
+                <i data-lucide="info" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                <span>নোট: সার্ভার আপলোড সম্পন্ন হলে ড্যাশবোর্ডের পূর্ণ অ্যাক্সেস পাওয়া যাবে। আপলোড চলাকালীন গ্রুপ চ্যাট ও সাপোর্ট চ্যাট সক্রিয় রয়েছে।</span>
+            </p>
+        </section>
+
+        <!-- Account & Verification Status Card -->
+        <section class="glass-card rounded-2xl p-5 sm:p-6 shadow-xl">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
+                <div>
+                    <h2 class="text-lg font-bold text-white">অ্যাকাউন্ট ভেরিফিকেশন স্ট্যাটাস</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Firestore <code class="text-emerald-300">accounts</code> কালেকশন থেকে লাইভ তথ্য</p>
+                </div>
+                <span id="verifyBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                    Checking...
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5 text-sm">
+                <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5">
+                    <div class="text-[11px] text-slate-400">নাম</div>
+                    <div id="accName" class="font-semibold text-white mt-0.5">—</div>
+                </div>
+                <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5">
+                    <div class="text-[11px] text-slate-400">ইমেইল</div>
+                    <div id="accEmail" class="font-semibold text-white mt-0.5 break-all">—</div>
+                </div>
+                <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5">
+                    <div class="text-[11px] text-slate-400">মোবাইল নম্বর</div>
+                    <div id="accPhone" class="font-mono font-semibold text-white mt-0.5">—</div>
+                </div>
+                <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5">
+                    <div class="text-[11px] text-slate-400">রোল ও স্ট্যাটাস</div>
+                    <div id="accRoleStatus" class="font-semibold text-emerald-300 mt-0.5">client • non-verified</div>
+                </div>
+            </div>
+
+            <div id="verifyMessageBox" class="mt-5 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs sm:text-sm text-amber-200">
+                আপনার অ্যাকাউন্টটি বর্তমানে <strong>non-verified</strong> অবস্থায় আছে। অ্যাডমিন ভেরিফাই করলে এবং সার্ভার আপলোড শেষ হলে পূর্ণ ড্যাশবোর্ড অ্যাক্সেস সক্রিয় হবে।
+            </div>
+
+            <div id="dashError" class="hidden mt-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-300"></div>
+        </section>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        const stages = [
+            { pct: 82, text: 'নতুন প্রাইভেট বিল্ড ও ডেটাবেস সিঙ্ক চলছে...' },
+            { pct: 89, text: 'accounts ভেরিফিকেশন রুলস আপলোড হচ্ছে...' },
+            { pct: 95, text: 'সার্ভার ক্যাশ ও রাউটিং যাচাই করা হচ্ছে...' },
+            { pct: 86, text: 'ফাইনাল প্যাকেজ সার্ভার পোর্টে পাঠানো হচ্ছে...' }
+        ];
+        let idx = 0;
+        setInterval(() => {
+            idx = (idx + 1) % stages.length;
+            document.getElementById('uploadBar').style.width = `${stages[idx].pct}%`;
+            document.getElementById('uploadPct').textContent = `${stages[idx].pct}%`;
+            document.getElementById('uploadStageText').textContent = stages[idx].text;
+        }, 2800);
+    </script>
+
+    <script type="module">
+        import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDbNC1ZD67zcwpLHZL3WB41dE_z8WmjbK8",
+            authDomain: "emutationbirth.firebaseapp.com",
+            projectId: "emutationbirth",
+            storageBucket: "emutationbirth.firebasestorage.app",
+            messagingSenderId: "200454817186",
+            appId: "1:200454817186:web:b28e3cbe6f72a1f4cfdefb"
+        };
+
+        const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const verifyBadge = document.getElementById('verifyBadge');
+        const verifyMessageBox = document.getElementById('verifyMessageBox');
+        const dashError = document.getElementById('dashError');
+        const adminLink = document.getElementById('adminLink');
+
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+            await signOut(auth);
+            window.location.replace('auth.html');
+        });
+
+        let unsubAccount = null;
+
+        onAuthStateChanged(auth, (user) => {
+            if (unsubAccount) {
+                unsubAccount();
+                unsubAccount = null;
+            }
+
+            if (!user) {
+                window.location.replace('auth.html');
+                return;
+            }
+
+            document.getElementById('accEmail').textContent = user.email || '—';
+            document.getElementById('accName').textContent = user.displayName || '—';
+
+            const accRef = doc(db, 'accounts', user.uid);
+            unsubAccount = onSnapshot(accRef, (snap) => {
+                dashError.classList.add('hidden');
+                const data = snap.exists() ? snap.data() : {};
+                const role = (data.role || 'client').toLowerCase();
+                const verifyStatus = (data.verifyStatus || 'non-verified').toLowerCase();
+                const isVerified = verifyStatus === 'verified' || role === 'admin';
+
+                document.getElementById('accName').textContent = data.name || user.displayName || '—';
+                document.getElementById('accEmail').textContent = data.email || user.email || '—';
+                document.getElementById('accPhone').textContent = data.phone || '—';
+                document.getElementById('accRoleStatus').textContent = `${role} • ${isVerified ? 'verified' : 'non-verified'}`;
+
+                if (role === 'admin') {
+                    adminLink.classList.remove('hidden');
+                } else {
+                    adminLink.classList.add('hidden');
+                }
+
+                if (isVerified) {
+                    verifyBadge.textContent = 'VERIFIED';
+                    verifyBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+                    verifyMessageBox.className = 'mt-5 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs sm:text-sm text-emerald-200';
+                    verifyMessageBox.innerHTML = 'আপনার অ্যাকাউন্টটি <strong>verified</strong>। সার্ভার আপলোড সম্পন্ন হলে ড্যাশবোর্ডের সব মডিউল ব্যবহার করতে পারবেন।';
+                } else {
+                    verifyBadge.textContent = 'NON-VERIFIED';
+                    verifyBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30';
+                    verifyMessageBox.className = 'mt-5 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs sm:text-sm text-amber-200';
+                    verifyMessageBox.innerHTML = 'আপনার অ্যাকাউন্টটি বর্তমানে <strong>non-verified</strong> অবস্থায় আছে। অ্যাডমিন ভেরিফাই করলে এবং সার্ভার আপলোড শেষ হলে পূর্ণ ড্যাশবোর্ড অ্যাক্সেস সক্রিয় হবে।';
+                }
+            }, (err) => {
