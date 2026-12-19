@@ -16,6 +16,7 @@
     input, select { color-scheme: dark; }
     .spinner { display:inline-block; width:16px; height:16px; border:2px solid rgba(255,255,255,.3); border-top-color:#fff; border-radius:50%; animation:spin .7s linear infinite; vertical-align:middle; }
     @keyframes spin { to { transform: rotate(360deg); } }
+    @media (max-width: 1023px) { body { padding-bottom: 76px; } }
   </style>
 </head>
 <body class="min-h-screen">
@@ -55,10 +56,10 @@
             <div class="relative">
               <input type="password" id="loginPassword" required placeholder="••••••••" autocomplete="current-password"
                 class="w-full px-3.5 py-3 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition pr-10">
-              <button type="button" onclick="togglePassword()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-emerald-400 transition">
-                <i data-lucide="eye" id="eyeIcon" class="w-4 h-4"></i>
-              </button>
-            </div>
+              <button type="button" onclick="togglePassword()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slatebutton-400 hover:text-emerald-400 transition">
+                <i data-lucide="eye" id="eyeIcon" class="w-4 h-4"></>
+i>
+              </            </div>
           </div>
           <button type="submit" id="loginBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-900/40 transition flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
             <i data-lucide="log-in" class="w-4 h-4"></i>
@@ -111,6 +112,11 @@
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-5 sm:py-8 flex gap-5">
       <aside class="hidden lg:block w-56 shrink-0">
         <nav class="glass-card rounded-2xl p-3 sticky top-24 space-y-1">
+          <button data-action="new-order" class="w-full mb-2 px-3 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-900/40">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            নতুন অর্ডার করুন
+          </button>
+
           <button data-tab="profile" class="tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-semibold transition text-left">
             <i data-lucide="user" class="w-4 h-4"></i> প্রোফাইল
           </button>
@@ -336,6 +342,137 @@
     </div>
   </div>
 
+  <nav id="mobileBottomNav" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0b0f19]/95 backdrop-blur-md border-t border-slate-800/80">
+    <div class="flex items-end justify-around px-2 pt-1.5 pb-1.5 relative">
+      <button data-tab="profile" class="bottom-nav-btn flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-lg text-slate-400 min-w-[56px]">
+        <i data-lucide="user" class="w-5 h-5"></i>
+        <span class="text-[9px] font-semibold">প্রোফাইল</span>
+      </button>
+      <button data-tab="orders" class="bottom-nav-btn flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-lg text-slate-400 min-w-[56px]">
+        <i data-lucide="package" class="w-5 h-5"></i>
+        <span class="text-[9px] font-semibold">অর্ডার</span>
+      </button>
+
+      <button data-action="new-order" title="নতুন অর্ডার করুন"
+        class="relative -mt-6 w-14 h-14 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-white grid place-items-center shadow-xl shadow-emerald-900/50 border-4 border-[#0b0f19] active:scale-95 transition">
+        <i data-lucide="plus" class="w-7 h-7"></i>
+      </button>
+
+      <button data-tab="chat" class="bottom-nav-btn flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-lg text-slate-400 min-w-[56px]">
+        <i data-lucide="messages-square" class="w-5 h-5"></i>
+        <span class="text-[9px] font-semibold">চ্যাট</span>
+      </button>
+      <button data-tab="settings" class="bottom-nav-btn flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-lg text-slate-400 min-w-[56px]">
+        <i data-lucide="settings" class="w-5 h-5"></i>
+        <span class="text-[9px] font-semibold">সেটিংস</span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="newOrderModal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/70 p-3 sm:p-4 backdrop-blur-sm">
+    <div class="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-2xl bg-[#111827] border border-slate-800 shadow-2xl fade-in">
+      <div class="p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+            <i data-lucide="file-plus-2" class="w-5 h-5 text-emerald-400"></i>
+            নতুন অর্ডার করুন
+          </h3>
+          <button id="newOrderClose" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="mb-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+          <p class="text-[11px] sm:text-xs text-emerald-300 font-semibold flex items-center gap-1.5">
+            <i data-lucide="info" class="w-3.5 h-3.5 shrink-0"></i>
+            শুধুমাত্র অপ্রাপ্তবয়স্ক (১৮ বছরের কম) গ্রহীতার জন্য — জন্ম নিবন্ধন সনদের ছবি বাধ্যতামূলক
+          </p>
+        </div>
+
+        <form id="newOrderForm" class="space-y-3.5">
+          <div>
+            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">
+              আবেদনকারীর নাম <span class="text-red-400">*</span>
+            </label>
+            <input type="text" id="orderApplicantName" required placeholder="পূর্ণ নাম লিখুন"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+          </div>
+
+          <div>
+            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">
+              জন্ম নিবন্ধন নম্বর <span class="text-red-400">*</span>
+            </label>
+            <input type="text" id="orderBirthCertNumber" required placeholder="জন্ম নিবন্ধন নম্বর"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+          </div>
+
+          <div>
+            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">
+              জন্ম নিবন্ধন সনদের ছবি <span class="text-red-400">*</span>
+            </label>
+            <input type="file" id="orderBirthCertFile" required accept="image/*"
+              class="w-full px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700 text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-emerald-600 file:text-white file:font-bold file:text-xs file:cursor-pointer cursor-pointer">
+            <p class="text-[10px] sm:text-[11px] text-slate-500 mt-1">সনদের পরিষ্কার ছবি আপলোড করুন (সর্বোচ্চ ৫MB)</p>
+          </div>
+
+          <div>
+            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">
+              আবেদনকারীর ছবি <span class="text-slate-500 text-[10px]">(ঐচ্ছিক)</span>
+            </label>
+            <input type="file" id="orderApplicantPhoto" accept="image/*"
+              class="w-full px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700 text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-700 file:text-white file:font-bold file:text-xs file:cursor-pointer cursor-pointer">
+          </div>
+
+          <div>
+            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">
+              land.gov.bd অ্যাকাউন্টের মোবাইল নম্বর <span class="text-red-400">*</span>
+            </label>
+            <input type="tel" id="orderLandAccountMobile" required placeholder="01XXXXXXXXX"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+          </div>
+
+          <div>
+            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">
+              land.gov.bd অ্যাকাউন্টের পাসওয়ার্ড <span class="text-red-400">*</span>
+            </label>
+            <input type="password" id="orderLandAccountPassword" required placeholder="পাসওয়ার্ড"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+          </div>
+
+          <div>
+            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">
+              রিসিভার ইমেইল <span class="text-red-400">*</span>
+            </label>
+            <input type="email" id="orderReceiverEmail" required placeholder="example@mail.com"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+          </div>
+
+);
+          <div>
+            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">
+              পেমেন্ট মোব   াইল নম্বর <span class="text-red-400">*</span>
+            </label>
+            <input type="tel" id="orderPaymentMobile" required placeholder="01XXXXXXXXX const"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring esc-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+          </div>
+
+          <input type="hidden" id="orderAgeType" value=" =Minor">
+
+          <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/70 border border-slate-800">
+            <span class (="text-xs text-slate-400 font-semibold">মূল্য</span>
+            <span class="text-base sm:text-lg font-extrabold text-emerald-400">৳৪০০</span>
+          </div>
+
+          <button type="submit" id="orderSubmitBtn"
+            class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-900/40 transition flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+            <i data-lucide="check-circle" class="w-4 h-4"></i>
+            <span id="orderSubmitBtnText">অর্ডার জমা দিন</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <div id="orderDetailsModal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
     <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl bg-[#111827] border border-slate-800 shadow-2xl fade-in">
       <div class="p-5 sm:p-6">
@@ -389,6 +526,14 @@
       appId: "1:200454817186:web:b28e3cbe6f72a1f4cfdefb"
     };
 
+    /* =========================================================
+       ✅ Cloudinary কনফিগ — আপনার Cloudinary ড্যাশবোর্ড থেকে বসান
+       ========================================================= */
+    const CLOUDINARY_CLOUD_NAME   = "YOUR_CLOUD_NAME";      // ← আপনার cloud name
+    const CLOUDINARY_UPLOAD_PRESET = "YOUR_UPLOAD_PRESET";  // ← unsigned upload preset
+    const CLOUDINARY_FOLDER       = "emb-support/orders";   // ঐচ্ছিক ফোল্ডার
+    /* ========================================================= */
+
     let app, auth, db;
     try {
       app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
@@ -401,9 +546,40 @@
       throw e;
     }
 
-    const $ = (id) => document.getElementById(id);
-    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+    const $ = (id) => document.getElementById(ids) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
     const toBn = (n) => Number(n || 0).toLocaleString('bn-BD');
+
+    /* =========================================================
+       ✅ Cloudinary আপলোড হেল্পার (unsigned upload)
+       ========================================================= */
+    async function uploadToCloudinary(file) {
+      if (!CLOUDINARY_CLOUD_NAME || CLOUDINARY_CLOUD_NAME === 'YOUR_CLOUD_NAME') {
+        throw new Error('Cloudinary cloud name সেট করা হয়নি');
+      }
+      if (!CLOUDINARY_UPLOAD_PRESET || CLOUDINARY_UPLOAD_PRESET === 'YOUR_UPLOAD_PRESET') {
+        throw new Error('Cloudinary upload preset সেট করা হয়নি');
+      }
+
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+      if (CLOUDINARY_FOLDER) formData.append('folder', CLOUDINARY_FOLDER);
+
+      const res = await fetch(
+        `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
+        { method: 'POST', body: formData }
+      );
+
+      if (!res.ok) {
+        const errJson = await res.json().catch(() => ({}));
+        throw new Error(errJson?.error?.message || 'Cloudinary আপলোড ব্যর্থ');
+      }
+
+      const data = await res.json();
+      if (!data.secure_url) throw new Error('Cloudinary থেকে URL পাওয়া যায়নি');
+      return data.secure_url;
+    }
+    /* ========================================================= */
 
     function formatDate(ts) {
       if (!ts) return '—';
@@ -451,7 +627,8 @@
 
     const TYPE_LABELS = {
       'account-registration': 'একাউন্ট রেজিস্ট্রেশন',
-      'mutation': 'মিউটেশন আবেদন'
+      'mutation': 'মিউটেশন আবেদন',
+      'mutation-minor': 'মিউটেশন আবেদন (অপ্রাপ্তবয়স্ক)'
     };
 
     const bootLoader = $('bootLoader');
@@ -483,7 +660,7 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3500);
     }
 
     function showLogin() {
@@ -790,8 +967,10 @@
       if (order.transactionId) pairs.push(['TrxID', order.transactionId]);
       if (order.paymentMethod) pairs.push(['পেমেন্ট মাধ্যম', order.paymentMethod]);
       if (order.applicantName) pairs.push(['নাম', order.applicantName]);
+      if (order.birthCertNumber) pairs.push(['জন্ম নিবন্ধন নম্বর', order.birthCertNumber]);
+      if (order.ageType) pairs.push(['বয়সের ধরন', order.ageType === 'Minor' ? 'অপ্রাপ্তবয়স্ক (Minor)' : order.ageType]);
       if (order.accountEmail || order.receiverEmail) pairs.push(['ইমেইল', order.accountEmail || order.receiverEmail]);
-      if (order.phoneNumber) pairs.push(['মোবাইল', order.phoneNumber]);
+      if (order.phoneNumber || order.landAccountMobile) pairs.push(['মোবাইল', order.phoneNumber || order.landAccountMobile]);
       pairs.push(['গ্রহীতা সংখ্যা', toBn(order.applicantCount || (Array.isArray(order.applicants) ? order.applicants.length : 1))]);
 
       $('orderDetailsBody').innerHTML = pairs.map(([label, value]) => `
@@ -816,6 +995,164 @@
     $('orderDetailsModal').addEventListener('click', (e) => {
       if (e.target.id === 'orderDetailsModal') closeOrderDetails();
     });
+
+    /* =========================================================
+       নতুন অর্ডার মোডাল (Cloudinary আপলোড সহ)
+       ========================================================= */
+    const newOrderModal = $('newOrderModal');
+
+    function openNewOrderModal() {
+      if (!currentUser) { showToast('আগে লগইন করুন', 'error'); return; }
+      if (!isVerifiedUser) {
+        showToast('ভেরিফিকেশনের পর অর্ডার করতে পারবেন', 'warn');
+        return;
+      }
+      newOrderModal.classList.remove('hidden');
+      newOrderModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      try { lucide.createIcons(); } catch {}
+    }
+
+    function closeNewOrderModal() {
+      newOrderModal.classList.add('hidden');
+      newOrderModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    $('newOrderClose').addEventListener('click', closeNewOrderModal);
+    newOrderModal.addEventListener('click', (e) => {
+      if (e.target.id === 'newOrderModal') closeNewOrderModal();
+    });
+
+    async function canSubmitOrder() {
+      if (!currentUser) return { ok: true };
+      try {
+        const now = Date.now();
+        const recent = allOrdersCache
+          .filter(o => String(o.accountEmail || '').toLowerCase() === String(currentUser.email || '').toLowerCase())
+          .map(o => o.createdAtMs || (o.createdAt?.seconds ? o.createdAt.seconds * 1000 : 0))
+          .filter(t => t > 0)
+          .sort((a, b) => b - a)[0];
+        if (!recent) return { ok: true };
+        const elapsedMin = (now - recent) / 60000;
+        if (elapsedMin < 3) {
+          return { ok: false, remain: Math.ceil(3 - elapsedMin) };
+        }
+        return { ok: true };
+      } catch { return { ok: true }; }
+    }
+
+    $('newOrderForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (!currentUser) { showToast('আগে লগইন করুন', 'error'); return; }
+      if (!isVerifiedUser) { showToast('ভেরিফিকেশনের পর অর্ডার করতে পারবেন', 'warn'); return; }
+
+      const name = $('orderApplicantName').value.trim();
+      const certNo = $('orderBirthCertNumber').value.trim();
+      const certFileInput = $('orderBirthCertFile');
+      const photoInput = $('orderApplicantPhoto');
+      const landMobile = $('orderLandAccountMobile').value.trim();
+      const landPass = $('orderLandAccountPassword').value.trim();
+      const receiverEmail = $('orderReceiverEmail').value.trim();
+      const paymentMobile = $('orderPaymentMobile').value.trim();
+
+      if (!name || !certNo || !landMobile || !landPass || !receiverEmail || !paymentMobile) {
+        showToast('সব প্রয়োজনীয় তথ্য পূরণ করুন', 'error');
+        return;
+      }
+
+      if (!certFileInput.files || !certFileInput.files.length) {
+        showToast('জন্ম নিবন্ধন সনদের ছবি আপলোড করা বাধ্যতামূলক!', 'error');
+        return;
+      }
+      const certFile = certFileInput.files[0];
+      if (!certFile.type.startsWith('image/')) {
+        showToast('শুধু ছবি (jpg, png) আপলোড করুন', 'error');
+        return;
+      }
+      if (certFile.size > 5 * 1024 * 1024) {
+        showToast('ছবির সাইজ ৫MB এর বেশি হতে পারবে না', 'error');
+        return;
+      }
+
+      const rl = await canSubmitOrder();
+      if (!rl.ok) {
+        showToast(`অনুগ্রহ করে ${toBn(rl.remain)} মিনিট পর আবার চেষ্টা করুন`, 'warn');
+        return;
+      }
+
+      const submitBtn = $('orderSubmitBtn');
+      const submitBtnText = $('orderSubmitBtnText');
+      submitBtn.disabled = true;
+      submitBtnText.innerHTML = '<span class="spinner" style="width:14px;height:14px;border-width:2px;vertical-align:-2px"></span> ছবি আপলোড হচ্ছে...';
+
+      try {
+        const ts = Date.now();
+
+        // ১) জন্ম নিবন্ধন সনদের ছবি → Cloudinary
+        const certURL = await uploadToCloudinary(certFile);
+
+        // ২) আবেদনকারীর ছবি (ঐচ্ছিক) → Cloudinary
+        let photoURL = '';
+        if (photoInput.files && photoInput.files.length) {
+          const photoFile = photoInput.files[0];
+          if (photoFile.type.startsWith('image/') && photoFile.size <= 5 * 1024 * 1024) {
+            try {
+              photoURL = await uploadToCloudinary(photoFile);
+            } catch (photoErr) {
+              logErr('Photo upload failed (continuing):', photoErr);
+              // ঐচ্ছিক ফাইল, তাই ব্যর্থ হলেও অর্ডার চলবে
+            }
+          }
+        }
+
+        // ৩) অর্ডার আইডি
+        const orderId = 'MUT' + ts.toString().slice(-8) + Math.random().toString(36).slice(2, 5).toUpperCase();
+
+        // ৪) Firestore-এ সেভ
+        const orderData = {
+          orderId,
+          userId: currentUser.uid,
+          accountEmail: currentUser.email || '',
+          receiverEmail,
+          orderType: 'mutation',
+          ageType: 'Minor',
+          applicantName: name,
+          birthCertNumber: certNo,
+          birthCertFileURL: certURL,
+          applicantPhotoURL: photoURL,
+          landAccountMobile: landMobile,
+          landAccountPassword: landPass,
+          paymentMobile,
+          phoneNumber: paymentMobile,
+          amount: 400,
+          status: 'pending',
+          applicantCount: 1,
+          applicants: [{ name, birthCertNumber: certNo }],
+          createdAt: serverTimestamp(),
+          createdAtMs: ts,
+          updatedAt: serverTimestamp()
+        };
+
+        await addDoc(collection(db, 'orders'), orderData);
+
+        showToast(`✅ অর্ডার সফলভাবে জমা হয়েছে! (${orderId})`, 'success');
+        $('newOrderForm').reset();
+        closeNewOrderModal();
+
+      } catch (err) {
+        logErr('Order submit failed:', err);
+        let msg = 'অর্ডার জমা দিতে সমস্যা হয়েছে';
+        if (err.code === 'permission-denied') msg = 'Firestore অনুমতি নেই';
+        else if (err.message) msg += ': ' + err.message;
+        showToast(msg, 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtnText.textContent = 'অর্ডার জমা দিন';
+      }
+    });
+    /* ========================================================= */
 
     function stopSupportChatListener() {
       if (supportUnsub) { supportUnsub(); supportUnsub = null; }
@@ -1131,7 +1468,7 @@
       await signOut(auth).catch(() => {});
     });
 
-    const tabButtons = document.querySelectorAll('.tab-btn, .tab-btn-mobile');
+    const tabButtons = document.querySelectorAll('.tab-btn, .tab-btn-mobile, .bottom-nav-btn');
     const tabPanels = document.querySelectorAll('.tab-panel');
 
     function switchTab(tabName) {
@@ -1141,9 +1478,14 @@
 
       tabButtons.forEach(btn => {
         const isActive = btn.dataset.tab === tabName;
-        btn.classList.toggle('bg-emerald-600', isActive);
-        btn.classList.toggle('text-white', isActive);
-        btn.classList.toggle('text-slate-400', !isActive);
+        if (btn.classList.contains('bottom-nav-btn')) {
+          btn.classList.toggle('text-emerald-400', isActive);
+          btn.classList.toggle('text-slate-400', !isActive);
+        } else {
+          btn.classList.toggle('bg-emerald-600', isActive);
+          btn.classList.toggle('text-white', isActive);
+          btn.classList.toggle('text-slate-400', !isActive);
+        }
       });
       try { lucide.createIcons(); } catch {}
     }
@@ -1156,6 +1498,11 @@
       if (!btn) return;
 
       const action = btn.dataset.action;
+
+      if (action === 'new-order') {
+        openNewOrderModal();
+        return;
+      }
 
       if (action === 'view-order') {
         const orderId = btn.dataset.orderId;
@@ -1172,23 +1519,35 @@
         return;
       }
 
+      if (action === 'change-password') {
+        if (!currentUser?.email) { showToast('ইমেইলসহ লগইন করুন', 'error'); return; }
+        if (!confirm('পাসওয়ার্ড রিসেট লিংক আপনার ইমেইলে পাঠানো হবে। ঠিক আছে?')) return;
+        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")
+          .then(({ sendPasswordResetEmail }) => sendPasswordResetEmail(auth, currentUser.email))
+          .then(() => showToast('✅ রিসেট লিংক ইমেইলে পাঠানো হয়েছে', 'success'))
+          .catch(err => showToast('পাঠানো যায়নি: ' + err.message, 'error'));
+        return;
+      }
+
       const messages = {
         'edit-profile': 'প্রোফাইল এডিট শীঘ্রই চালু হবে',
-        'new-order': 'নতুন অর্ডার শীঘ্রই চালু হবে',
-        'change-password': 'পাসওয়ার্ড পরিবর্তন শীঘ্রই চালু হবে'
       };
       showToast(messages[action] || 'শীঘ্রই চালু হবে');
     });
 
     $('notifBtn')?.addEventListener('click', () => showToast('কোনো নতুন নোটিফিকেশন নেই'));
 
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeOrderDetails(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeOrderDetails();
+        closeNewOrderModal();
+      }
+    });
 
     try { lucide.createIcons(); } catch {}
     log('module setup complete');
   </script>
 
-  <!-- ✅ Fallback: module fail করলে ১০ সেকেন্ড পর এরর দেখাবে -->
   <script>
     setTimeout(function () {
       var loader = document.getElementById('bootLoader');
