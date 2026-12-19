@@ -45,27 +45,27 @@
       </div>
 
       <div class="glass-card rounded-2xl p-5 sm:p-7 glow-accent">
-        <form id="loginForm" class="space-y-4">
-          <div>
-            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">ইমেইল</label>
-            <input type="email" id="loginEmail" required placeholder="example@gmail.com" autocomplete="username"
-              class="w-full px-3.5 py-3 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
-          </div>
-          <div>
-            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">পাসওয়ার্ড</label>
-            <div class="relative">
-              <input type="password" id="loginPassword" required placeholder="••••••••" autocomplete="current-password"
-                class="w-full px-3.5 py-3 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition pr-10">
-              <button type="button" onclick="togglePassword()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slatebutton-400 hover:text-emerald-400 transition">
-                <i data-lucide="eye" id="eyeIcon" class="w-4 h-4"></>
-i>
-              </            </div>
-          </div>
-          <button type="submit" id="loginBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-900/40 transition flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
-            <i data-lucide="log-in" class="w-4 h-4"></i>
-            <span id="loginBtnText">সাইন ইন করুন</span>
-          </button>
-        </form>
+        <form i<form id="loginForm" class="space-y-4">
+  <div>
+    <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">ইমেইল</label>
+    <input type="email" id="loginEmail" required placeholder="example@gmail.com" autocomplete="username"
+      class="w-full px-3.5 py-3 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+  </div>
+  <div>
+    <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">পাসওয়ার্ড</label>
+    <div class="relative">
+      <input type="password" id="loginPassword" required placeholder="••••••••" autocomplete="current-password"
+        class="w-full px-3.5 py-3 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition pr-10">
+      <button type="button" onclick="togglePassword()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-emerald-400 transition">
+        <i data-lucide="eye" id="eyeIcon" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+  <button type="submit" id="loginBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-900/40 transition flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+    <i data-lucide="log-in" class="w-4 h-4"></i>
+    <span id="loginBtnText">সাইন ইন করুন</span>
+  </button>
+</form>
 
         <div id="loginError" class="hidden mt-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-300 leading-relaxed break-words"></div>
 
