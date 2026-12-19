@@ -13,14 +13,18 @@
     .glow-accent { box-shadow: 0 0 40px -10px rgba(16,185,129,.25); }
     .fade-in { animation: fadeIn .25s ease; }
     @keyframes fadeIn { from { opacity:0; transform: translateY(4px); } to { opacity:1; transform: translateY(0); } }
-    input, select { color-scheme: dark; }
+    input, select, textarea { color-scheme: dark; }
     .spinner { display:inline-block; width:16px; height:16px; border:2px solid rgba(255,255,255,.3); border-top-color:#fff; border-radius:50%; animation:spin .7s linear infinite; vertical-align:middle; }
     @keyframes spin { to { transform: rotate(360deg); } }
     @media (max-width: 1023px) { body { padding-bottom: 76px; } }
+    body.gated { overflow: hidden; }
+    body.invoice-open { overflow: hidden; }
+    .input-err { border-color: #f43f5e !important; }
   </style>
 </head>
 <body class="min-h-screen">
 
+  <!-- Boot Loader -->
   <div id="bootLoader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0b0f19]">
     <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 grid place-items-center shadow-lg shadow-emerald-900/40 mb-4">
       <i data-lucide="shield-check" class="w-7 h-7 text-white"></i>
@@ -29,6 +33,7 @@
     <p class="text-xs sm:text-sm text-slate-400">লোড হচ্ছে...</p>
   </div>
 
+  <!-- Login View -->
   <div id="loginView" class="hidden min-h-screen items-center justify-center p-4">
     <div class="w-full max-w-md">
       <div class="text-center mb-6">
@@ -85,6 +90,7 @@
     </div>
   </div>
 
+  <!-- Dashboard View -->
   <div id="dashboardView" class="hidden">
     <header class="sticky top-0 z-40 bg-[#0b0f19]/95 backdrop-blur-md border-b border-slate-800/80">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
@@ -145,6 +151,7 @@
           <button data-tab="settings" class="tab-btn-mobile shrink-0 px-3 py-2 rounded-xl text-xs font-bold transition">সেটিংস</button>
         </div>
 
+        <!-- Profile Tab -->
         <section id="tab-profile" class="tab-panel space-y-4">
           <div class="glass-card rounded-2xl p-5 sm:p-6 glow-accent">
             <div class="flex flex-col sm:flex-row sm:items-center gap-4">
@@ -201,6 +208,7 @@
           </div>
         </section>
 
+        <!-- Orders Tab -->
         <section id="tab-orders" class="tab-panel hidden space-y-4">
           <div class="glass-card rounded-2xl p-4 sm:p-5">
             <div class="flex items-center justify-between gap-3 mb-4">
@@ -217,6 +225,7 @@
           </div>
         </section>
 
+        <!-- Queue Tab -->
         <section id="tab-queue" class="tab-panel hidden space-y-4">
           <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
             <div class="glass-card rounded-2xl p-3 sm:p-4 text-center">
@@ -257,6 +266,7 @@
           </div>
         </section>
 
+        <!-- Chat Tab -->
         <section id="tab-chat" class="tab-panel hidden space-y-3">
           <div class="flex gap-2">
             <button type="button" id="chatSubSupport" class="flex-1 px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition bg-emerald-600 text-white">
@@ -304,6 +314,7 @@
           <p class="text-[10px] text-slate-500 text-center">সাপোর্ট চ্যাট সরাসরি অ্যাডমিন প্যানেলের সাথে যুক্ত। গ্রুপ চ্যাট শুধু ভেরিফাইড সদস্যদের জন্য প্রাইভেট।</p>
         </section>
 
+        <!-- Settings Tab -->
         <section id="tab-settings" class="tab-panel hidden space-y-4">
           <div class="glass-card rounded-2xl p-5 sm:p-6">
             <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2 mb-4">
@@ -342,6 +353,7 @@
     </div>
   </div>
 
+  <!-- Mobile Bottom Nav -->
   <nav id="mobileBottomNav" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0b0f19]/95 backdrop-blur-md border-t border-slate-800/80">
     <div class="flex items-end justify-around px-2 pt-1.5 pb-1.5 relative">
       <button data-tab="profile" class="bottom-nav-btn flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-lg text-slate-400 min-w-[56px]">
@@ -369,6 +381,7 @@
     </div>
   </nav>
 
+  <!-- ===== New Order Modal (শুধু Minor / অপ্রাপ্তবয়স্ক) ===== -->
   <div id="newOrderModal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/70 p-3 sm:p-4 backdrop-blur-sm">
     <div class="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-2xl bg-[#111827] border border-slate-800 shadow-2xl fade-in">
       <div class="p-5 sm:p-6">
@@ -390,77 +403,153 @@
         </div>
 
         <form id="newOrderForm" class="space-y-3.5">
-          <div>
-            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">
-              আবেদনকারীর নাম <span class="text-red-400">*</span>
-            </label>
-            <input type="text" id="orderApplicantName" required placeholder="পূর্ণ নাম লিখুন"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
-          </div>
-
-          <div>
-            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">
-              জন্ম নিবন্ধন নম্বর <span class="text-red-400">*</span>
-            </label>
-            <input type="text" id="orderBirthCertNumber" required placeholder="জন্ম নিবন্ধন নম্বর"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
-          </div>
-
-          <div>
-            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">
-              জন্ম নিবন্ধন সনদের ছবি <span class="text-red-400">*</span>
-            </label>
-            <input type="file" id="orderBirthCertFile" required accept="image/*"
-              class="w-full px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700 text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-emerald-600 file:text-white file:font-bold file:text-xs file:cursor-pointer cursor-pointer">
-            <p class="text-[10px] sm:text-[11px] text-slate-500 mt-1">সনদের পরিষ্কার ছবি আপলোড করুন (সর্বোচ্চ ৫MB)</p>
-          </div>
-
-          <div>
-            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">
+          <!-- Applicant Photo (optional) -->
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3">
+            <label class="block text-xs font-medium text-slate-300 mb-1.5">
               আবেদনকারীর ছবি <span class="text-slate-500 text-[10px]">(ঐচ্ছিক)</span>
             </label>
-            <input type="file" id="orderApplicantPhoto" accept="image/*"
-              class="w-full px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700 text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-slate-700 file:text-white file:font-bold file:text-xs file:cursor-pointer cursor-pointer">
+            <div class="flex items-center gap-3">
+              <img id="orderPhotoPreview" src="dp.png" class="w-14 h-14 rounded-lg object-cover border border-slate-700 shrink-0" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22%3E%3Crect fill=%22%231e293b%22 width=%2280%22 height=%2280%22/%3E%3Ctext x=%2240%22 y=%2248%22 font-size=%2224%22 fill=%22%2394a3b8%22 text-anchor=%22middle%22%3E%3F%3C/text%3E%3C/svg%3E'">
+              <div class="flex-1 min-w-0 space-y-1.5">
+                <input type="file" id="orderApplicantPhoto" accept="image/jpeg,image/png,image/jpg"
+                  class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-[11px] text-slate-300 file:mr-2 file:py-1 file:px-2.5 file:rounded file:border-0 file:bg-emerald-600 file:text-white file:font-bold file:text-[10px] file:cursor-pointer cursor-pointer">
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" id="orderUseDefaultPhoto" class="w-3.5 h-3.5 accent-emerald-600">
+                  <span class="text-[10px] font-semibold text-emerald-300">ডিফল্ট avatar ব্যবহার করুন</span>
+                </label>
+              </div>
+            </div>
           </div>
 
+          <!-- Personal Info -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-medium text-slate-300 mb-1">আবেদনকারীর নাম <span class="text-red-400">*</span></label>
+              <input type="text" id="orderApplicantName" required placeholder="পূর্ণ নাম লিখুন"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">পিতার নাম <span class="text-red-400">*</span></label>
+              <input type="text" id="orderFatherName" required placeholder="পিতার নাম"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">মাতার নাম <span class="text-red-400">*</span></label>
+              <input type="text" id="orderMotherName" required placeholder="মাতার নাম"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+            </div>
+          </div>
+
+          <!-- Identity -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">জন্ম নিবন্ধন নম্বর (১৭ ডিজিট) <span class="text-red-400">*</span></label>
+              <input type="text" id="orderBirthCertNumber" required inputmode="numeric" maxlength="17" placeholder="১৭ ডিজিটের নম্বর"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">জন্ম তারিখ <span class="text-red-400">*</span></label>
+              <input type="date" id="orderBirthDate" required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-medium text-slate-300 mb-1">গ্রাহকের সম্পর্ক <span class="text-slate-500 text-[10px]">(ঐচ্ছিক)</span></label>
+              <input type="text" id="orderRelationship" placeholder="যেমন: পুত্র, কন্যা, ভাই"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+            </div>
+          </div>
+
+          <!-- Address -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">বিভাগ <span class="text-red-400">*</span></label>
+              <input type="text" id="orderDivision" required placeholder="ঢাকা"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">জেলা <span class="text-red-400">*</span></label>
+              <input type="text" id="orderDistrict" required placeholder="ঢাকা"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">উপজেলা <span class="text-red-400">*</span></label>
+              <input type="text" id="orderUpazila" required placeholder="সাভার"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-xs font-medium text-slate-300 mb-1">বিস্তারিত ঠিকানা <span class="text-red-400">*</span></label>
+              <textarea id="orderAddress" rows="2" required placeholder="হোল্ডিং নম্বর, গ্রাম/রাস্তা, ডাকঘর"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition"></textarea>
+            </div>
+          </div>
+
+          <!-- Birth Certificate Image (Required) -->
           <div>
-            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">
-              land.gov.bd অ্যাকাউন্টের মোবাইল নম্বর <span class="text-red-400">*</span>
+            <label class="block text-xs font-medium text-slate-300 mb-1">
+              জন্ম নিবন্ধন সনদের ছবি <span class="text-red-400">*</span>
             </label>
-            <input type="tel" id="orderLandAccountMobile" required placeholder="01XXXXXXXXX"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+            <div class="border-2 border-dashed border-slate-700 bg-slate-900/70 rounded-xl p-3">
+              <input type="file" id="orderBirthCertFile" required accept="image/jpeg,image/png,image/jpg"
+                class="w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-emerald-600 file:text-white file:font-bold file:text-xs file:cursor-pointer cursor-pointer">
+              <p class="text-[10px] text-slate-500 mt-1.5">স্পষ্ট ছবি (JPG / PNG, সর্বোচ্চ ৫MB) — বাধ্যতামূলক</p>
+              <div id="orderCertPreviewWrap" class="mt-2 hidden">
+                <img id="orderCertPreview" class="h-24 w-auto rounded-lg border border-slate-700" alt="প্রিভিউ">
+              </div>
+            </div>
           </div>
 
+          <!-- land.gov.bd Account -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">land.gov.bd মোবাইল নম্বর <span class="text-red-400">*</span></label>
+              <input type="tel" id="orderLandAccountMobile" required inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">land.gov.bd পাসওয়ার্ড <span class="text-red-400">*</span></label>
+              <input type="password" id="orderLandAccountPassword" required placeholder="পাসওয়ার্ড"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+            </div>
+          </div>
+
+          <!-- Receiver Email & Payment Mobile -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">রিসিভার ইমেইল <span class="text-red-400">*</span></label>
+              <input type="email" id="orderReceiverEmail" required placeholder="example@mail.com"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1">পেমেন্ট মোবাইল নম্বর <span class="text-red-400">*</span></label>
+              <input type="tel" id="orderPaymentMobile" required inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+            </div>
+          </div>
+
+          <!-- Payment Method -->
           <div>
-            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">
-              land.gov.bd অ্যাকাউন্টের পাসওয়ার্ড <span class="text-red-400">*</span>
-            </label>
-            <input type="password" id="orderLandAccountPassword" required placeholder="পাসওয়ার্ড"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+            <label class="block text-xs font-medium text-slate-300 mb-1.5">পেমেন্ট পদ্ধতি <span class="text-red-400">*</span></label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-pm="cash-in" class="pm-card px-3 py-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-500/10 text-left transition">
+                <p class="text-xs font-bold text-white">নগদ Cash In</p>
+                <p class="text-[10px] text-slate-400 mt-0.5">এজেন্টের মাধ্যমে</p>
+              </button>
+              <button type="button" data-pm="send-money" class="pm-card px-3 py-2.5 rounded-xl border-2 border-slate-700 bg-slate-900/70 text-left transition">
+                <p class="text-xs font-bold text-white">Nagad Send Money</p>
+                <p class="text-[10px] text-slate-400 mt-0.5">নিজের নম্বর থেকে</p>
+              </button>
+            </div>
+            <input type="hidden" id="orderPaymentMethod" value="cash-in">
           </div>
 
-          <div>
-            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">
-              রিসিভার ইমেইল <span class="text-red-400">*</span>
-            </label>
-            <input type="email" id="orderReceiverEmail" required placeholder="example@mail.com"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
-          </div>
-
-          <div>
-            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">
-              পেমেন্ট মোবাইল নম্বর <span class="text-red-400">*</span>
-            </label>
-            <input type="tel" id="orderPaymentMobile" required placeholder="01XXXXXXXXX"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
-          </div>
-
-          <input type="hidden" id="orderAgeType" value="Minor">
-
+          <!-- Price Display -->
           <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/70 border border-slate-800">
             <span class="text-xs text-slate-400 font-semibold">মূল্য</span>
-            <span class="text-base sm:text-lg font-extrabold text-emerald-400">৳৪০০</span>
+            <span id="orderPriceDisplay" class="text-base sm:text-lg font-extrabold text-emerald-400">৳৫০০</span>
           </div>
+
+          <!-- Hidden Fields -->
+          <input type="hidden" id="orderAgeType" value="Minor">
 
           <button type="submit" id="orderSubmitBtn"
             class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-900/40 transition flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
@@ -472,6 +561,7 @@
     </div>
   </div>
 
+  <!-- ===== Order Details Modal (Dashboard) ===== -->
   <div id="orderDetailsModal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
     <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl bg-[#111827] border border-slate-800 shadow-2xl fade-in">
       <div class="p-5 sm:p-6">
@@ -489,9 +579,139 @@
     </div>
   </div>
 
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[95] hidden max-w-[92vw] rounded-xl px-4 py-3 text-xs font-bold shadow-2xl transition-opacity duration-300"></div>
+  <!-- ===== Verify Payment Modal (Old App Flow) ===== -->
+  <div id="verifyModal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/75 p-3 sm:p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md max-h-[92vh] overflow-y-auto rounded-2xl bg-[#111827] border border-slate-800 shadow-2xl fade-in">
+      <div id="verifyHeader" class="bg-gradient-to-r from-emerald-600 to-emerald-500 px-5 py-4 text-white rounded-t-2xl">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 id="verifyTitle" class="text-base sm:text-lg font-extrabold">অর্ডার সফলভাবে জমা হয়েছে</h3>
+            <p id="verifySub" class="text-[11px] sm:text-xs opacity-90 mt-0.5">১০ মিনিটের মধ্যে পেমেন্ট সম্পন্ন করুন</p>
+          </div>
+          <button id="closeVerifyBtn" class="hidden p-1.5 rounded-lg hover:bg-white/20 text-white transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
 
-  <!-- ===== Non-module helpers ===== -->
+      <div class="p-5 space-y-4">
+        <div class="bg-slate-900/70 rounded-xl p-4 border border-slate-800 space-y-2 text-xs sm:text-sm">
+          <div class="flex justify-between">
+            <span class="text-slate-400">অর্ডার আইডি:</span>
+            <span id="verifyOrderId" class="font-mono font-bold text-emerald-400">—</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">পরিমাণ:</span>
+            <span id="verifyAmount" class="font-extrabold text-white">৳০</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">আবেদনকারী:</span>
+            <span id="verifyApplicant" class="font-semibold text-white text-right">—</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">পেমেন্ট পদ্ধতি:</span>
+            <span id="verifyMethod" class="font-bold text-emerald-400">Cash In</span>
+          </div>
+        </div>
+
+        <!-- Payment instruction -->
+        <div id="verifyFormSection" class="space-y-4">
+          <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3.5 space-y-2">
+            <p id="verifyMethodHint" class="text-xs text-emerald-200 leading-relaxed"></p>
+            <div class="flex items-center justify-between bg-slate-900/80 rounded-lg px-3 py-2">
+              <span class="font-mono font-extrabold text-base text-white tracking-wider">01350141762</span>
+              <button type="button" onclick="copyBkashNumber()" class="px-2.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold transition">কপি</button>
+            </div>
+          </div>
+
+          <div>
+            <label id="agentLast3Label" class="block text-xs font-medium text-slate-300 mb-1">নগদ এজেন্ট নম্বরের শেষ ৩ ডিজিট <span class="text-rose-500">*</span></label>
+            <input type="text" id="agentLast3" inputmode="numeric" maxlength="3" placeholder="যেমন: ৪৫৬"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 text-sm text-white outline-none transition">
+            <p id="agentLast3-err" class="hidden text-[10px] text-rose-400 mt-1">৩ ডিজিট দিন</p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">ইমার্জেন্সি মোবাইল নম্বর <span class="text-rose-500">*</span></label>
+            <input type="tel" id="emergencyPhone" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 text-sm text-white outline-none transition">
+            <p id="emergencyPhone-err" class="hidden text-[10px] text-rose-400 mt-1">সঠিক ১১ ডিজিটের নম্বর দিন</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="cancelOrderBtn" class="py-2.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 font-bold text-xs transition">
+              অর্ডার বাতিল
+            </button>
+            <button type="button" id="verifySubmitBtn" class="py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs transition">
+              ভেরিফাই করুন
+            </button>
+          </div>
+        </div>
+
+        <!-- Verified state actions -->
+        <div id="verifySuccessSection" class="hidden space-y-3">
+          <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4 text-center">
+            <i data-lucide="check-circle-2" class="w-10 h-10 text-emerald-400 mx-auto mb-2"></i>
+            <p class="text-sm font-bold text-emerald-300">পেমেন্ট ভেরিফিকেশন জমা হয়েছে</p>
+            <p class="text-[11px] text-slate-400 mt-1">অ্যাডমিন যাচাই করে কাজ শুরু করবেন</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="newApplicationBtn" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-700 transition">
+              নতুন আবেদন
+            </button>
+            <button type="button" id="viewInvoiceBtn" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">
+              ইনভয়েস দেখুন
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Invoice Modal ===== -->
+  <div id="invoiceModal" class="fixed inset-0 z-[96] hidden items-center justify-center bg-black/75 p-3 sm:p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md max-h-[92vh] overflow-y-auto rounded-2xl bg-white text-slate-900 shadow-2xl fade-in">
+      <div class="p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-200">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">অর্ডার ইনভয়েস</h3>
+            <p class="text-[10px] text-slate-500">EMB-Support</p>
+          </div>
+          <button id="closeInvoice" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="space-y-2 text-xs mb-4">
+          <div class="flex justify-between"><span class="text-slate-500">অর্ডার আইডি:</span><span id="invOrderId" class="font-mono font-bold">—</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">তারিখ:</span><span id="invDate" class="font-semibold">—</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">গ্রহীতার ধরন:</span><span id="invAgeBadge" class="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">Minor</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">সংখ্যা:</span><span id="invCount" class="font-semibold">—</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">ইমেইল:</span><span id="invEmail" class="font-semibold truncate max-w-[60%]">—</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">পেমেন্ট:</span><span id="invSender" class="font-semibold">—</span></div>
+        </div>
+
+        <div class="border-t border-slate-200 pt-3 mb-3">
+          <p class="text-[11px] font-bold text-slate-700 mb-2">আবেদনকারীর তথ্য</p>
+          <ul id="invApplicants" class="space-y-2.5"></ul>
+        </div>
+
+        <div class="flex justify-between items-center pt-3 border-t-2 border-slate-200">
+          <span class="text-sm font-bold text-slate-700">মোট:</span>
+          <span id="invTotal" class="text-lg font-extrabold text-emerald-700">৳০</span>
+        </div>
+
+        <div class="mt-4 flex gap-2">
+          <button type="button" onclick="window.print()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition">প্রিন্ট করুন</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[99] hidden max-w-[92vw] rounded-xl px-4 py-3 text-xs font-bold shadow-2xl transition-opacity duration-300"></div>
+
+  <!-- Non-module helpers -->
   <script>
     function togglePassword() {
       const input = document.getElementById('loginPassword');
@@ -504,28 +724,26 @@
 
     if (window.lucide) { try { lucide.createIcons(); } catch(e) {} }
 
-    // গ্লোবাল error ক্যাপচার
-    window.__EMB_ERRORS = [];
-    window.addEventListener('error', function(e) {
-      if (e.message) window.__EMB_ERRORS.push({ type: 'error', msg: e.message, src: e.filename || '', line: e.lineno || 0 });
-    });
-    window.addEventListener('unhandledrejection', function(e) {
-      window.__EMB_ERRORS.push({ type: 'promise', msg: (e.reason && e.reason.message) ? e.reason.message : String(e.reason) });
-    });
+    window.copyBkashNumber = function() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('01350141762').then(() => {
+          const t = document.getElementById('toast');
+          if (t) { t.textContent = 'নম্বর কপি হয়েছে'; t.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-[99] max-w-[92vw] rounded-xl px-4 py-3 text-xs font-bold shadow-2xl transition-opacity duration-300 bg-emerald-600 text-white'; t.classList.remove('hidden'); setTimeout(() => t.classList.add('hidden'), 2500); }
+        }).catch(()=>{});
+      }
+    };
   </script>
 
-  <!-- ===== মূল অ্যাপ্লিকেশন (async IIFE + dynamic import) ===== -->
+  <!-- Main Application Script -->
   <script>
   (async function() {
     'use strict';
 
     const log = (...args) => console.log('[EMB-Dash]', ...args);
     const logErr = (...args) => console.error('[EMB-Dash]', ...args);
-
-    // ✅ Module load flag — fallback ডিটেকশনের জন্য
     window.__EMB_MODULE_LOADED = false;
 
-    // ===== Firebase কনফিগ =====
+    // ✅ আপনার আসল Firebase কনফিগ
     const firebaseConfig = {
       apiKey: "AIzaSyDbNC1ZD67zcwpLHZL3WB41dE_z8WmjbK8",
       authDomain: "emutationbirth.firebaseapp.com",
@@ -535,16 +753,17 @@
       appId: "1:200454817186:web:b28e3cbe6f72a1f4cfdefb"
     };
 
-    // ===== Cloudinary কনফিগ — এখানে বসান =====
-    const CLOUDINARY_CLOUD_NAME    = "YOUR_CLOUD_NAME";
-    const CLOUDINARY_UPLOAD_PRESET = "YOUR_UPLOAD_PRESET";
-    const CLOUDINARY_FOLDER        = "emb-support/orders";
+    // ✅ আপনার আসল Cloudinary কনফিগ (পুরনো অ্যাপ থেকে)
+    const CLOUDINARY_CLOUD_NAME = 'zmoyykj7';
+    const CLOUDINARY_UPLOAD_PRESET = 'codecurebd';
+    const BKASH_NUMBER = '01350141762';
+    const DEFAULT_DP = 'dp.png';
 
-    // ===== ১) Firebase SDK dynamic import =====
+    // Dynamic import Firebase
     let initializeApp, getApps, getAuth, onAuthStateChanged, signOut,
         signInWithEmailAndPassword, setPersistence, browserLocalPersistence,
         getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc,
-        getDocs, onSnapshot, serverTimestamp, sendPasswordResetEmail;
+        getDocs, onSnapshot, serverTimestamp, sendPasswordResetEmail, increment;
 
     try {
       log('Importing Firebase SDK...');
@@ -558,22 +777,18 @@
       ({ getAuth, onAuthStateChanged, signOut, signInWithEmailAndPassword,
          setPersistence, browserLocalPersistence, sendPasswordResetEmail } = authMod);
       ({ getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc,
-         getDocs, onSnapshot, serverTimestamp } = fsMod);
+         getDocs, onSnapshot, serverTimestamp, increment } = fsMod);
 
       log('Firebase SDK imported ✓');
     } catch (importErr) {
       logErr('Firebase SDK import FAILED:', importErr);
-      window.__EMB_MODULE_LOADED = true; // লোড হয়েছে, কিন্তু import ব্যর্থ
-      showFatalError(
-        'Firebase লোড হয়নি',
+      window.__EMB_MODULE_LOADED = true;
+      showFatalError('Firebase লোড হয়নি',
         'ইন্টারনেট বা CDN সমস্যা। Wi-Fi বদলে মোবাইল ডেটা দিয়ে চেষ্টা করুন।\n\n' +
-        (importErr && importErr.message ? importErr.message : ''),
-        false
-      );
+        (importErr && importErr.message ? importErr.message : ''));
       return;
     }
 
-    // ===== ২) Firebase init =====
     let app, auth, db;
     try {
       app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
@@ -584,16 +799,19 @@
     } catch (initErr) {
       logErr('Firebase init FAILED:', initErr);
       window.__EMB_MODULE_LOADED = true;
-      showFatalError('Firebase init ব্যর্থ', initErr.message || 'Unknown error', false);
+      showFatalError('Firebase init ব্যর্থ', initErr.message || 'Unknown error');
       return;
     }
 
-    // ===== ৩) হেল্পার =====
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
-    const toBn = (n) => Number(n || 0).toLocaleString('bn-BD');
+    const BN_DIGITS = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+    const toBn = n => String(n ?? 0).replace(/\d/g, d => BN_DIGITS[+d]);
+    const BN_TO_EN = {'০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9'};
+    const toEnDigits = s => String(s ?? '').replace(/[০-৯]/g, d => BN_TO_EN[d]);
+    const digitsOnly = s => toEnDigits(s).replace(/\D/g, '');
 
-    function showFatalError(title, msg, showReload = true) {
+    function showFatalError(title, msg) {
       const loader = $('bootLoader');
       if (!loader) return;
       loader.classList.remove('hidden');
@@ -604,33 +822,50 @@
           '</div>' +
           '<p class="text-sm font-bold text-rose-300 mb-2">' + esc(title) + '</p>' +
           '<p class="text-[11px] text-slate-400 whitespace-pre-wrap leading-relaxed mb-4">' + esc(msg) + '</p>' +
-          (showReload ? '<button onclick="location.reload()" style="padding:10px 22px;border-radius:10px;background:#059669;color:#fff;border:none;font-weight:700;font-size:13px;cursor:pointer">রিফ্রেশ করুন</button>' : '') +
+          '<button onclick="location.reload()" style="padding:10px 22px;border-radius:10px;background:#059669;color:#fff;border:none;font-weight:700;font-size:13px;cursor:pointer">রিফ্রেশ করুন</button>' +
         '</div>';
     }
 
-    async function uploadToCloudinary(file) {
-      if (!CLOUDINARY_CLOUD_NAME || CLOUDINARY_CLOUD_NAME === 'YOUR_CLOUD_NAME') {
-        throw new Error('Cloudinary cloud name সেট করা হয়নি');
-      }
-      if (!CLOUDINARY_UPLOAD_PRESET || CLOUDINARY_UPLOAD_PRESET === 'YOUR_UPLOAD_PRESET') {
-        throw new Error('Cloudinary upload preset সেট করা হয়নি');
-      }
-      const formData = new FormData();
-      formData.append('file', file);
-      formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
-      if (CLOUDINARY_FOLDER) formData.append('folder', CLOUDINARY_FOLDER);
+    // ✅ Cloudinary Upload (XHR + Progress — পুরনো অ্যাপের মতো)
+    function uploadToCloudinary(file, onProgress) {
+      return new Promise((resolve, reject) => {
+        const fd = new FormData();
+        fd.append('file', file);
+        fd.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`);
+        xhr.upload.onprogress = e => {
+          if (e.lengthComputable && onProgress) onProgress(Math.round((e.loaded / e.total) * 100));
+        };
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            try {
+              const data = JSON.parse(xhr.responseText);
+              if (!data.secure_url) return reject(new Error('URL পাওয়া যায়নি'));
+              resolve(data.secure_url);
+            } catch { reject(new Error('রেসপন্স পড়া যায়নি')); }
+          } else {
+            let msg = 'আপলোড ব্যর্থ';
+            try { msg = JSON.parse(xhr.responseText)?.error?.message || msg; } catch {}
+            reject(new Error(msg));
+          }
+        };
+        xhr.onerror = () => reject(new Error('নেটওয়ার্ক সমস্যা'));
+        xhr.send(fd);
+      });
+    }
 
-      const res = await fetch(
-        `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
-        { method: 'POST', body: formData }
-      );
-      if (!res.ok) {
-        const j = await res.json().catch(() => ({}));
-        throw new Error((j && j.error && j.error.message) || 'Cloudinary আপলোড ব্যর্থ');
-      }
-      const data = await res.json();
-      if (!data.secure_url) throw new Error('Cloudinary থেকে URL পাওয়া যায়নি');
-      return data.secure_url;
+    // State
+    const state = {
+      basePrice: 500,
+      paymentMethod: 'cash-in'
+    };
+
+    function generateOrderId() {
+      const d = new Date();
+      const ymd = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+      const rand = Math.random().toString(36).slice(2,7).toUpperCase();
+      return `EMB-${ymd}-${rand}`;
     }
 
     function formatDate(ts) {
@@ -679,7 +914,7 @@
 
     const TYPE_LABELS = {
       'account-registration': 'একাউন্ট রেজিস্ট্রেশন',
-      'mutation': 'মিউটেশন আবেদন',
+      'mutation': 'মিউটেশন আবেদন (অপ্রাপ্তবয়স্ক)',
       'mutation-minor': 'মিউটেশন আবেদন (অপ্রাপ্তবয়স্ক)'
     };
 
@@ -702,13 +937,14 @@
     let toastTimer = null;
     function showToast(msg, type = 'info') {
       const el = $('toast');
+      if (!el) return;
       const cls = {
         success: 'bg-emerald-600 text-white',
         error: 'bg-rose-600 text-white',
         warn: 'bg-amber-500 text-slate-900',
         info: 'bg-slate-800 text-white'
       }[type] || 'bg-slate-800 text-white';
-      el.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-[95] max-w-[92vw] rounded-xl px-4 py-3 text-xs font-bold shadow-2xl transition-opacity duration-300 ' + cls;
+      el.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-[99] max-w-[92vw] rounded-xl px-4 py-3 text-xs font-bold shadow-2xl transition-opacity duration-300 ' + cls;
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
@@ -716,7 +952,6 @@
     }
 
     function showLogin() {
-      log('showLogin');
       bootLoader.classList.add('hidden');
       loginView.classList.remove('hidden');
       loginView.classList.add('flex');
@@ -725,7 +960,6 @@
     }
 
     function showDashboard(user) {
-      log('showDashboard for', user.email);
       bootLoader.classList.add('hidden');
       loginView.classList.add('hidden');
       loginView.classList.remove('flex');
@@ -781,6 +1015,32 @@
       } else {
         lockGroupChat();
       }
+      fetchDynamicPrice();
+      checkPendingGate();
+    }
+
+    async function fetchDynamicPrice() {
+      try {
+        const pricingRef = doc(db, 'settings', 'pricing');
+        const snap = await getDoc(pricingRef);
+        if (snap.exists()) {
+          const d = snap.data();
+          const p = Number(d.minorPrice || d.basePrice || d.price || d.single || 0);
+          if (p > 0) { state.basePrice = p; updatePriceDisplay(); return; }
+        }
+        const legacyRef = doc(db, 'settings', 'global');
+        const snap2 = await getDoc(legacyRef);
+        if (snap2.exists()) {
+          const d2 = snap2.data();
+          const p2 = Number(d2.minorPrice || d2.basePrice || d2.price || 0);
+          if (p2 > 0) { state.basePrice = p2; updatePriceDisplay(); }
+        }
+      } catch (e) { log('Dynamic price fetch skipped:', e.message); }
+    }
+
+    function updatePriceDisplay() {
+      const el = $('orderPriceDisplay');
+      if (el) el.textContent = '৳' + toBn(state.basePrice);
     }
 
     function startQueueConfigListener() {
@@ -853,8 +1113,9 @@
 
     function isMineOrder(o) {
       const email = ((currentUser && currentUser.email) || '').trim().toLowerCase();
-      return [o.accountEmail, o.receiverEmail, o.applicantEmail, o.email]
-        .some(v => String(v || '').trim().toLowerCase() === email);
+      const uid = currentUser ? currentUser.uid : '';
+      return [o.accountEmail, o.receiverEmail, o.applicantEmail, o.email, o.userId]
+        .some(v => String(v || '').trim().toLowerCase() === email || (uid && v === uid));
     }
 
     function updateStats(orders) {
@@ -891,7 +1152,7 @@
 
     function renderOrderRow(o) {
       const meta = STATUS_META[o._statusNorm] || STATUS_META.pending;
-      const typeLabel = TYPE_LABELS[o.orderType] || 'মিউটেশন আবেদন';
+      const typeLabel = TYPE_LABELS[o.orderType] || 'মিউটেশন আবেদন (অপ্রাপ্তবয়স্ক)';
       const recipientCount = o.applicantCount || (Array.isArray(o.applicants) ? o.applicants.length : 1);
       return '' +
         '<div class="rounded-xl bg-slate-900/70 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center gap-3 fade-in">' +
@@ -973,7 +1234,7 @@
                     allOrdersCache.find(o => o.id === orderId);
       if (!order) return;
       const meta = STATUS_META[order._statusNorm || normalizeStatus(order.status)] || STATUS_META.pending;
-      const typeLabel = TYPE_LABELS[order.orderType] || 'মিউটেশন আবেদন';
+      const typeLabel = TYPE_LABELS[order.orderType] || 'মিউটেশন আবেদন (অপ্রাপ্তবয়স্ক)';
       const pairs = [
         ['অর্ডার আইডি', order.orderId || order.id],
         ['ধরন', typeLabel],
@@ -981,22 +1242,18 @@
         ['তারিখ', formatDate(order.createdAtMs || order.createdAt)],
         ['পরিমাণ', '৳' + toBn(order.amount || 0)]
       ];
-      if (order.accountType === 'pending') pairs.push(['একাউন্ট টাইপ', 'পেন্ডিং অর্ডার (৳৫০০)']);
-      else if (order.accountType === 'new') pairs.push(['একাউন্ট টাইপ', 'নতুন ক্লায়েন্ট (৳৯৩০)']);
-      if (order.transactionId) pairs.push(['TrxID', order.transactionId]);
-      if (order.paymentMethod) pairs.push(['পেমেন্ট মাধ্যম', order.paymentMethod]);
       if (order.applicantName) pairs.push(['নাম', order.applicantName]);
       if (order.birthCertNumber) pairs.push(['জন্ম নিবন্ধন নম্বর', order.birthCertNumber]);
-      if (order.ageType) pairs.push(['বয়সের ধরন', order.ageType === 'Minor' ? 'অপ্রাপ্তবয়স্ক (Minor)' : order.ageType]);
+      if (order.recipientAgeCategory) pairs.push(['বয়সের ধরন', order.recipientAgeCategory === 'minor' ? 'অপ্রাপ্তবয়স্ক (Minor)' : order.recipientAgeCategory]);
       if (order.accountEmail || order.receiverEmail) pairs.push(['ইমেইল', order.accountEmail || order.receiverEmail]);
-      if (order.phoneNumber || order.landAccountMobile) pairs.push(['মোবাইল', order.phoneNumber || order.landAccountMobile]);
+      if (order.phoneNumber || order.landAccountMobile || order.landAccountNumber) pairs.push(['মোবাইল', order.phoneNumber || order.landAccountMobile || order.landAccountNumber]);
+      if (order.paymentMethod) pairs.push(['পেমেন্ট পদ্ধতি', order.paymentMethod === 'send-money' ? 'Send Money' : 'Cash In']);
       pairs.push(['গ্রহীতা সংখ্যা', toBn(order.applicantCount || (Array.isArray(order.applicants) ? order.applicants.length : 1))]);
 
       $('orderDetailsBody').innerHTML = pairs.map(p => {
-        const label = p[0], value = p[1];
         return '<div class="flex justify-between items-start gap-3 text-xs sm:text-sm border-b border-slate-800/60 pb-2">' +
-          '<span class="text-slate-500 shrink-0">' + esc(label) + '</span>' +
-          '<span class="text-white font-semibold text-right break-words">' + esc(value || '—') + '</span>' +
+          '<span class="text-slate-500 shrink-0">' + esc(p[0]) + '</span>' +
+          '<span class="text-white font-semibold text-right break-words">' + esc(p[1] || '—') + '</span>' +
         '</div>';
       }).join('');
 
@@ -1017,6 +1274,7 @@
       if (e.target.id === 'orderDetailsModal') closeOrderDetails();
     });
 
+    // ===== New Order Modal =====
     const newOrderModal = $('newOrderModal');
 
     function openNewOrderModal() {
@@ -1025,6 +1283,14 @@
         showToast('ভেরিফিকেশনের পর অর্ডার করতে পারবেন', 'warn');
         return;
       }
+      // pending থাকলে verify modal দেখান
+      const pending = getPending();
+      if (pending) {
+        showToast('প্রথমে চলমান অর্ডার সম্পন্ন বা বাতিল করুন', 'warn');
+        showVerifyModal(pending, pending.verifiedAt ? 'fresh' : 'gate');
+        return;
+      }
+      updatePriceDisplay();
       newOrderModal.classList.remove('hidden');
       newOrderModal.classList.add('flex');
       document.body.style.overflow = 'hidden';
@@ -1042,38 +1308,388 @@
       if (e.target.id === 'newOrderModal') closeNewOrderModal();
     });
 
-    async function canSubmitOrder() {
-      if (!currentUser) return { ok: true };
+    // Payment method cards
+    document.querySelectorAll('.pm-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.pm-card').forEach(c => {
+          c.classList.remove('border-emerald-500', 'bg-emerald-500/10');
+          c.classList.add('border-slate-700', 'bg-slate-900/70');
+        });
+        card.classList.remove('border-slate-700', 'bg-slate-900/70');
+        card.classList.add('border-emerald-500', 'bg-emerald-500/10');
+        state.paymentMethod = card.dataset.pm;
+        $('orderPaymentMethod').value = state.paymentMethod;
+      });
+    });
+
+    // Photo preview & default checkbox
+    const orderPhotoInput = $('orderApplicantPhoto');
+    const orderPhotoPreview = $('orderPhotoPreview');
+    const orderUseDefaultPhoto = $('orderUseDefaultPhoto');
+
+    orderUseDefaultPhoto?.addEventListener('change', () => {
+      if (orderUseDefaultPhoto.checked) {
+        orderPhotoInput.disabled = true;
+        orderPhotoInput.value = '';
+        orderPhotoPreview.src = DEFAULT_DP;
+        orderPhotoInput.classList.add('opacity-50');
+      } else {
+        orderPhotoInput.disabled = false;
+        orderPhotoInput.classList.remove('opacity-50');
+      }
+    });
+
+    orderPhotoInput?.addEventListener('change', e => {
+      const f = e.target.files?.[0];
+      if (!f) { orderPhotoPreview.src = DEFAULT_DP; return; }
+      if (!['image/jpeg','image/png','image/jpg'].includes(f.type)) { showToast('শুধু JPG / PNG', 'error'); e.target.value = ''; return; }
+      if (f.size > 5 * 1024 * 1024) { showToast('সর্বোচ্চ ৫MB', 'error'); e.target.value = ''; return; }
+      orderPhotoPreview.src = URL.createObjectURL(f);
+    });
+
+    // Birth cert preview
+    const orderCertInput = $('orderBirthCertFile');
+    const orderCertPreviewWrap = $('orderCertPreviewWrap');
+    const orderCertPreview = $('orderCertPreview');
+
+    orderCertInput?.addEventListener('change', e => {
+      const f = e.target.files?.[0];
+      if (!f) { orderCertPreviewWrap.classList.add('hidden'); orderCertPreview.removeAttribute('src'); return; }
+      if (!['image/jpeg','image/png','image/jpg'].includes(f.type)) { showToast('শুধু JPG / PNG ছবি দিন', 'error'); e.target.value = ''; return; }
+      if (f.size > 5 * 1024 * 1024) { showToast('সর্বোচ্চ ৫MB', 'error'); e.target.value = ''; return; }
+      orderCertPreview.src = URL.createObjectURL(f);
+      orderCertPreviewWrap.classList.remove('hidden');
+    });
+
+    // Phone / cert number input formatting
+    $('orderBirthCertNumber')?.addEventListener('input', e => {
+      e.target.value = digitsOnly(e.target.value).slice(0, 17);
+    });
+    $('orderLandAccountMobile')?.addEventListener('input', e => {
+      e.target.value = digitsOnly(e.target.value).slice(0, 11);
+    });
+    $('orderPaymentMobile')?.addEventListener('input', e => {
+      e.target.value = digitsOnly(e.target.value).slice(0, 11);
+    });
+
+    // ===== Pending Verification & Local Storage (Old App Flow) =====
+    const PENDING_KEY = 'em_pending_verification';
+
+    function getPending() {
       try {
-        const now = Date.now();
-        const recent = allOrdersCache
-          .filter(o => String(o.accountEmail || '').toLowerCase() === String(currentUser.email || '').toLowerCase())
-          .map(o => o.createdAtMs || (o.createdAt && o.createdAt.seconds ? o.createdAt.seconds * 1000 : 0))
-          .filter(t => t > 0)
-          .sort((a, b) => b - a)[0];
-        if (!recent) return { ok: true };
-        const elapsedMin = (now - recent) / 60000;
-        if (elapsedMin < 3) return { ok: false, remain: Math.ceil(3 - elapsedMin) };
-        return { ok: true };
-      } catch { return { ok: true }; }
+        const raw = localStorage.getItem(PENDING_KEY);
+        if (!raw) return null;
+        const p = JSON.parse(raw);
+        if (!p.orderId) return null;
+        if (p.createdAt && Date.now() - p.createdAt > 7 * 24 * 60 * 60 * 1000) {
+          localStorage.removeItem(PENDING_KEY); return null;
+        }
+        return p;
+      } catch { return null; }
+    }
+    function savePending(data) {
+      try { localStorage.setItem(PENDING_KEY, JSON.stringify(data)); } catch {}
+    }
+    function clearPending() {
+      try { localStorage.removeItem(PENDING_KEY); } catch {}
     }
 
+    function checkPendingGate() {
+      const pending = getPending();
+      if (!pending) return;
+      if (!pending.verifiedAt) showVerifyModal(pending, 'gate');
+      else showVerifyModal(pending, 'fresh');
+    }
+
+    // ===== Verify Modal =====
+    function showVerifyModal(pending, mode = 'fresh') {
+      if (!pending) return;
+
+      $('verifyOrderId').textContent = pending.orderId || '—';
+      $('verifyAmount').textContent = '৳ ' + toBn(pending.amount || 0);
+      $('verifyApplicant').textContent = (pending.name || '—') + (pending.applicantCount ? ` · ${toBn(pending.applicantCount)} জন` : '');
+
+      const pm = pending.paymentMethod || 'cash-in';
+      $('verifyMethod').textContent = pm === 'send-money' ? 'Send Money' : 'Cash In';
+      $('verifyMethod').className = pm === 'send-money' ? 'font-bold text-emerald-400' : 'font-bold text-emerald-400';
+      $('verifyMethodHint').innerHTML = pm === 'send-money'
+        ? '<b>১০ মিনিটের মধ্যে</b> নিজের Nagad থেকে <b>01350141762</b> নম্বরে <b>Send Money</b> করুন।'
+        : '<b>১০ মিনিটের মধ্যে</b> নগদ এজেন্ট থেকে <b>01350141762</b> নম্বরে <b>Cash In</b> করুন।';
+
+      if (pm === 'send-money') {
+        $('agentLast3Label').innerHTML = 'আপনার Nagad নম্বরের শেষ ৩ ডিজিট <span class="text-rose-500">*</span>';
+      } else {
+        $('agentLast3Label').innerHTML = 'নগদ এজেন্ট নম্বরের শেষ ৩ ডিজিট <span class="text-rose-500">*</span>';
+      }
+
+      const isVerified = !!pending.verifiedAt;
+      const isGate = mode === 'gate';
+
+      $('verifyFormSection').classList.toggle('hidden', isVerified);
+      $('verifySuccessSection').classList.toggle('hidden', !isVerified);
+      $('closeVerifyBtn').classList.toggle('hidden', !isVerified);
+
+      if (isVerified) {
+        $('verifyHeader').className = 'bg-gradient-to-r from-emerald-600 to-emerald-500 px-5 py-4 text-white rounded-t-2xl';
+        $('verifyTitle').textContent = 'পেমেন্ট ভেরিফাইড';
+        $('verifySub').textContent = 'আমরা কাজ শুরু করছি';
+      } else if (isGate) {
+        $('verifyHeader').className = 'bg-gradient-to-r from-amber-600 to-orange-500 px-5 py-4 text-white rounded-t-2xl';
+        $('verifyTitle').textContent = 'পেমেন্ট ভেরিফিকেশন প্রয়োজন';
+        $('verifySub').textContent = 'অর্ডার সচল রাখতে ভেরিফাই করুন';
+      } else {
+        $('verifyHeader').className = 'bg-gradient-to-r from-emerald-600 to-emerald-500 px-5 py-4 text-white rounded-t-2xl';
+        $('verifyTitle').textContent = 'অর্ডার সফলভাবে জমা হয়েছে';
+        $('verifySub').textContent = '১০ মিনিটের মধ্যে পেমেন্ট সম্পন্ন করুন';
+      }
+
+      if (!isVerified && pending.agentLast3) $('agentLast3').value = pending.agentLast3;
+      if (!isVerified && pending.emergencyPhone) $('emergencyPhone').value = pending.emergencyPhone;
+
+      $('verifyModal').classList.remove('hidden');
+      $('verifyModal').classList.add('flex');
+      document.body.classList.add('gated');
+      try { lucide.createIcons(); } catch {}
+    }
+
+    function hideVerifyModal() {
+      $('verifyModal').classList.add('hidden');
+      $('verifyModal').classList.remove('flex');
+      document.body.classList.remove('gated');
+    }
+
+    $('agentLast3')?.addEventListener('input', e => { e.target.value = digitsOnly(e.target.value).slice(0, 3); });
+    $('emergencyPhone')?.addEventListener('input', e => { e.target.value = digitsOnly(e.target.value).slice(0, 11); });
+
+    // Verify submit
+    $('verifySubmitBtn')?.addEventListener('click', async () => {
+      const agentLast3 = digitsOnly($('agentLast3').value);
+      const emergencyPhone = digitsOnly($('emergencyPhone').value);
+      const a3Err = $('agentLast3-err'), eErr = $('emergencyPhone-err');
+
+      let ok = true;
+      if (!/^\d{3}$/.test(agentLast3)) { $('agentLast3').classList.add('input-err'); a3Err.classList.remove('hidden'); ok = false; }
+      else { $('agentLast3').classList.remove('input-err'); a3Err.classList.add('hidden'); }
+
+      if (!/^01[3-9]\d{8}$/.test(emergencyPhone)) { $('emergencyPhone').classList.add('input-err'); eErr.classList.remove('hidden'); ok = false; }
+      else { $('emergencyPhone').classList.remove('input-err'); eErr.classList.add('hidden'); }
+
+      if (!ok) { showToast('সব তথ্য সঠিকভাবে দিন', 'error'); return; }
+
+      const pending = getPending();
+      if (!pending) { showToast('অর্ডার পাওয়া যায়নি', 'error'); return; }
+
+      const btn = $('verifySubmitBtn');
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = 'ভেরিফাই হচ্ছে…';
+
+      try {
+        const updated = { ...pending, agentLast3, emergencyPhone, verifiedAt: Date.now() };
+        savePending(updated);
+
+        // Send verification message to admin via dashboard chat system
+        if (currentUser) {
+          try {
+            const uid = currentUser.uid;
+            const methodLabel = pending.paymentMethod === 'send-money' ? 'Nagad Send Money' : 'Nagad Cash In';
+            const text =
+              `✅ পেমেন্ট ভেরিফিকেশন\n` +
+              `━━━━━━━━━━━━━━━━━━━\n` +
+              `অর্ডার আইডি: ${pending.orderId}\n` +
+              `পরিমাণ: ৳${pending.amount}\n` +
+              `আবেদনকারী: ${pending.name} (${pending.applicantCount} জন)\n` +
+              `পেমেন্ট পদ্ধতি: ${methodLabel}\n` +
+              `রেফারেন্স (শেষ ৩ ডিজিট): ${agentLast3}\n` +
+              `ইমার্জেন্সি নম্বর: ${emergencyPhone}\n` +
+              `সময়: ${new Date().toLocaleString('en-GB')}`;
+            await addDoc(collection(db, 'chats', uid, 'messages'), {
+              text, message: text,
+              sender: 'user', role: 'user', isAdmin: false,
+              senderName: currentAccount?.name || currentUser.displayName || 'User',
+              senderEmail: currentUser.email || '',
+              createdAt: serverTimestamp(),
+              timestamp: serverTimestamp(),
+              createdAtMs: Date.now()
+            });
+            await setDoc(doc(db, 'chats', uid), {
+              userId: uid,
+              userName: currentAccount?.name || currentUser.displayName || 'User',
+              userEmail: currentUser.email || '',
+              lastMessage: `✅ পেমেন্ট ভেরিফিকেশন — ${pending.orderId}`,
+              lastSender: 'user',
+              lastMessageAt: serverTimestamp(),
+              updatedAt: serverTimestamp()
+            }, { merge: true });
+          } catch (e) { logErr('Chat notify failed:', e); }
+        }
+
+        showVerifyModal(updated, 'fresh');
+        showToast('পেমেন্ট ভেরিফিকেশন জমা হয়েছে', 'success');
+      } catch (err) {
+        logErr('Verification error:', err);
+        showToast('ভেরিফিকেশন জমা দেওয়া যায়নি', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+      }
+    });
+
+    // Cancel order
+    $('cancelOrderBtn')?.addEventListener('click', async () => {
+      if (!confirm('আপনি কি নিশ্চিত?\n\nঅর্ডারটি বাতিল হয়ে যাবে এবং এই অর্ডারের জন্য প্রদত্ত তথ্য মুছে যাবে। এটি ফেরানো যাবে না।')) return;
+      const pending = getPending();
+      if (pending && currentUser) {
+        try {
+          const uid = currentUser.uid;
+          await addDoc(collection(db, 'chats', uid, 'messages'), {
+            text: `❌ অর্ডার বাতিলের অনুরোধ\nঅর্ডার: ${pending.orderId}\nপরিমাণ: ৳${pending.amount}\nকারণ: ক্লায়েন্ট বাতিল করেছেন`,
+            sender: 'user', role: 'user', isAdmin: false,
+            createdAt: serverTimestamp(),
+            createdAtMs: Date.now()
+          });
+        } catch {}
+      }
+      clearPending();
+      hideVerifyModal();
+      resetOrderForm();
+      showToast('অর্ডার বাতিল হয়েছে', 'success');
+    });
+
+    $('newApplicationBtn')?.addEventListener('click', () => {
+      if (!confirm('আপনি কি নিশ্চিত?\n\nবর্তমান অর্ডারটি বাতিল হয়ে যাবে এবং নতুন আবেদন শুরু হবে।')) return;
+      clearPending();
+      hideVerifyModal();
+      resetOrderForm();
+      openNewOrderModal();
+      showToast('নতুন আবেদন শুরু করুন', 'success');
+    });
+
+    $('closeVerifyBtn')?.addEventListener('click', () => {
+      hideVerifyModal();
+      clearPending();
+      resetOrderForm();
+    });
+
+    // ===== Invoice =====
+    function renderInvoice(data) {
+      $('invOrderId').textContent = data.orderId;
+      $('invDate').textContent = formatDateTime(new Date());
+      $('invCount').textContent = `${toBn(data.applicantCount)} জন`;
+      $('invAgeBadge').textContent = 'Minor (অপ্রাপ্তবয়স্ক)';
+      $('invEmail').textContent = data.receiverEmail || '—';
+      $('invSender').textContent = data.paymentMethod === 'send-money' ? 'Nagad Send Money' : 'নগদ Cash In';
+      $('invTotal').textContent = `৳ ${toBn(data.amount)}`;
+
+      $('invApplicants').innerHTML = (data.applicants || []).map((a, i) => `
+        <li class="flex items-start gap-2.5 pb-2.5 border-b border-slate-200 last:border-0 last:pb-0">
+          <span class="w-6 h-6 bg-emerald-600 text-white rounded-full grid place-items-center text-[10px] font-bold shrink-0 mt-0.5">${toBn(i+1)}</span>
+          <div class="min-w-0 flex-1">
+            <p class="font-bold text-slate-900 text-xs">${esc(a.name || '—')}</p>
+            <p class="text-[11px] text-slate-700 mt-0.5">জন্ম নিবন্ধন: <b>${esc(a.certNo || '—')}</b></p>
+            <p class="text-[10px] text-slate-500 mt-0.5">জন্ম তারিখ: ${esc(a.birthDate || '—')}</p>
+            <p class="text-[10px] text-slate-500">${esc(a.division || '')} · ${esc(a.district || '')} · ${esc(a.upazila || '')}</p>
+            ${a.relationship ? `<p class="text-[10px] text-emerald-700 font-semibold mt-0.5">সম্পর্ক: ${esc(a.relationship)}</p>` : ''}
+          </div>
+        </li>
+      `).join('');
+    }
+
+    $('viewInvoiceBtn')?.addEventListener('click', () => {
+      const pending = getPending();
+      if (!pending) { showToast('ইনভয়েস ডেটা পাওয়া যায়নি', 'error'); return; }
+      renderInvoice({
+        orderId: pending.orderId,
+        amount: pending.amount,
+        applicantCount: pending.applicantCount,
+        receiverEmail: pending.receiverEmail,
+        applicants: pending.applicants || [],
+        paymentMethod: pending.paymentMethod || 'cash-in'
+      });
+      hideVerifyModal();
+      $('invoiceModal').classList.remove('hidden');
+      $('invoiceModal').classList.add('flex');
+      document.body.classList.add('invoice-open');
+    });
+
+    $('closeInvoice')?.addEventListener('click', () => {
+      $('invoiceModal').classList.add('hidden');
+      $('invoiceModal').classList.remove('flex');
+      document.body.classList.remove('invoice-open');
+      const pending = getPending();
+      if (pending && pending.verifiedAt) clearPending();
+      resetOrderForm();
+    });
+
+    // ===== Reset Form =====
+    function resetOrderForm() {
+      $('newOrderForm')?.reset();
+      $('orderPhotoPreview').src = DEFAULT_DP;
+      $('orderUseDefaultPhoto').checked = false;
+      $('orderPhotoInput').disabled = false;
+      $('orderCertPreviewWrap').classList.add('hidden');
+      state.paymentMethod = 'cash-in';
+      $('orderPaymentMethod').value = 'cash-in';
+      document.querySelectorAll('.pm-card').forEach(c => {
+        c.classList.remove('border-emerald-500', 'bg-emerald-500/10');
+        c.classList.add('border-slate-700', 'bg-slate-900/70');
+      });
+      document.querySelector('.pm-card[data-pm="cash-in"]')?.classList.remove('border-slate-700', 'bg-slate-900/70');
+      document.querySelector('.pm-card[data-pm="cash-in"]')?.classList.add('border-emerald-500', 'bg-emerald-500/10');
+      updatePriceDisplay();
+    }
+
+    // ===== New Order Submit (Exact Old App Payload) =====
     $('newOrderForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+
       if (!currentUser) { showToast('আগে লগইন করুন', 'error'); return; }
       if (!isVerifiedUser) { showToast('ভেরিফিকেশনের পর অর্ডার করতে পারবেন', 'warn'); return; }
 
+      const existingPending = getPending();
+      if (existingPending) {
+        showToast('প্রথমে চলমান অর্ডার সম্পন্ন বা বাতিল করুন', 'warn');
+        closeNewOrderModal();
+        showVerifyModal(existingPending, existingPending.verifiedAt ? 'fresh' : 'gate');
+        return;
+      }
+
       const name = $('orderApplicantName').value.trim();
-      const certNo = $('orderBirthCertNumber').value.trim();
-      const certFileInput = $('orderBirthCertFile');
-      const photoInput = $('orderApplicantPhoto');
-      const landMobile = $('orderLandAccountMobile').value.trim();
+      const fatherName = $('orderFatherName').value.trim();
+      const motherName = $('orderMotherName').value.trim();
+      const certNo = digitsOnly($('orderBirthCertNumber').value);
+      const birthDate = $('orderBirthDate').value;
+      const relationship = $('orderRelationship').value.trim();
+      const division = $('orderDivision').value.trim();
+      const district = $('orderDistrict').value.trim();
+      const upazila = $('orderUpazila').value.trim();
+      const address = $('orderAddress').value.trim();
+      const landMobile = digitsOnly($('orderLandAccountMobile').value);
       const landPass = $('orderLandAccountPassword').value.trim();
       const receiverEmail = $('orderReceiverEmail').value.trim();
-      const paymentMobile = $('orderPaymentMobile').value.trim();
+      const paymentMobile = digitsOnly($('orderPaymentMobile').value);
+      const certFileInput = $('orderBirthCertFile');
+      const photoInput = $('orderApplicantPhoto');
+      const useDefaultPhoto = !!$('orderUseDefaultPhoto').checked;
 
-      if (!name || !certNo || !landMobile || !landPass || !receiverEmail || !paymentMobile) {
+      if (!name || !fatherName || !motherName || !certNo || !birthDate || !division || !district || !upazila || !address || !landMobile || !landPass || !receiverEmail || !paymentMobile) {
         showToast('সব প্রয়োজনীয় তথ্য পূরণ করুন', 'error');
+        return;
+      }
+      if (certNo.length !== 17) {
+        showToast('জন্ম নিবন্ধন নম্বর ১৭ ডিজিট হতে হবে', 'error');
+        return;
+      }
+      if (!/^01[3-9]\d{8}$/.test(landMobile)) {
+        showToast('land.gov.bd মোবাইল নম্বর সঠিক নয়', 'error');
+        return;
+      }
+      if (!/^01[3-9]\d{8}$/.test(paymentMobile)) {
+        showToast('পেমেন্ট মোবাইল নম্বর সঠিক নয়', 'error');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(receiverEmail)) {
+        showToast('রিসিভার ইমেইল সঠিক নয়', 'error');
         return;
       }
       if (!certFileInput.files || !certFileInput.files.length) {
@@ -1081,18 +1697,19 @@
         return;
       }
       const certFile = certFileInput.files[0];
-      if (!certFile.type.startsWith('image/')) {
-        showToast('শুধু ছবি (jpg, png) আপলোড করুন', 'error');
+      if (!['image/jpeg','image/png','image/jpg'].includes(certFile.type)) {
+        showToast('শুধু ছবি (JPG / PNG) আপলোড করুন', 'error');
         return;
       }
       if (certFile.size > 5 * 1024 * 1024) {
         showToast('ছবির সাইজ ৫MB এর বেশি হতে পারবে না', 'error');
         return;
       }
-      const rl = await canSubmitOrder();
-      if (!rl.ok) {
-        showToast('অনুগ্রহ করে ' + toBn(rl.remain) + ' মিনিট পর আবার চেষ্টা করুন', 'warn');
-        return;
+      if (!useDefaultPhoto) {
+        if (!photoInput.files || !photoInput.files.length) {
+          showToast('আবেদনকারীর ছবি দিন অথবা ডিফল্ট avatar নির্বাচন করুন', 'error');
+          return;
+        }
       }
 
       const submitBtn = $('orderSubmitBtn');
@@ -1101,24 +1718,66 @@
       submitBtnText.innerHTML = '<span class="spinner" style="width:14px;height:14px;border-width:2px;vertical-align:-2px"></span> আপলোড হচ্ছে...';
 
       try {
-        const ts = Date.now();
-        const certURL = await uploadToCloudinary(certFile);
+        // 1) Upload birth cert image to Cloudinary
+        let certURL = '';
+        submitBtnText.innerHTML = '<span class="spinner" style="width:14px;height:14px;border-width:2px;vertical-align:-2px"></span> সনদ আপলোড হচ্ছে...';
+        certURL = await uploadToCloudinary(certFile);
 
-        let photoURL = '';
-        if (photoInput.files && photoInput.files.length) {
-          const photoFile = photoInput.files[0];
-          if (photoFile.type.startsWith('image/') && photoFile.size <= 5 * 1024 * 1024) {
-            try { photoURL = await uploadToCloudinary(photoFile); }
-            catch (photoErr) { logErr('Photo upload failed (continuing):', photoErr); }
+        // 2) Upload applicant photo (optional)
+        let photoURL = DEFAULT_DP;
+        if (!useDefaultPhoto && photoInput.files && photoInput.files.length) {
+          submitBtnText.innerHTML = '<span class="spinner" style="width:14px;height:14px;border-width:2px;vertical-align:-2px"></span> ছবি আপলোড হচ্ছে...';
+          try {
+            photoURL = await uploadToCloudinary(photoInput.files[0]);
+          } catch (photoErr) {
+            logErr('Photo upload failed (continuing with default):', photoErr);
+            photoURL = DEFAULT_DP;
           }
         }
 
-        const orderId = 'MUT' + ts.toString().slice(-8) + Math.random().toString(36).slice(2, 5).toUpperCase();
-        const orderData = {
+        submitBtnText.innerHTML = '<span class="spinner" style="width:14px;height:14px;border-width:2px;vertical-align:-2px"></span> অর্ডার সেভ হচ্ছে...';
+
+        const orderId = generateOrderId();
+        const ts = Date.now();
+        const total = state.basePrice;
+
+        // 3) Exact Old App Payload + Dashboard fields
+        const applicants = [{
+          certNo, birthDate, name, fatherName, motherName,
+          division, district, upazila,
+          relationship: relationship || '',
+          address,
+          imageUrl: certURL,           // জন্ম নিবন্ধন সনদ (Cloudinary URL)
+          photoUrl: photoURL,          // আবেদনকারীর ছবি বা dp.png
+          useDefaultPhoto: !!useDefaultPhoto
+        }];
+
+        const payload = {
+          // Old app exact fields (Admin panel compatibility)
           orderId,
+          createdAt: serverTimestamp(),
+          status: 'pending',
+          paymentStatus: 'awaiting-payment',
+          paymentMethod: state.paymentMethod || 'cash-in',
+          applicantCount: 1,
+          pricePerPerson: state.basePrice,
+          basePrice: state.basePrice,
+          tier: 1,
+          recipientAgeCategory: 'minor',  // ✅ সবসময় Minor (Adult নেই)
+          amount: total,
+          savings: 0,
+          applicants,
+          draftNumber: '',
+          usedDemoInfo: false,
+          usedRepresentativeInfo: false,
+          landAccountNumber: landMobile,
+          landAccountPassword: landPass,
+          receiverEmail,
+          bkashReceiverNumber: BKASH_NUMBER,
+
+          // Dashboard additional fields
           userId: currentUser.uid,
           accountEmail: currentUser.email || '',
-          receiverEmail,
           orderType: 'mutation',
           ageType: 'Minor',
           applicantName: name,
@@ -1126,21 +1785,35 @@
           birthCertFileURL: certURL,
           applicantPhotoURL: photoURL,
           landAccountMobile: landMobile,
-          landAccountPassword: landPass,
           paymentMobile,
           phoneNumber: paymentMobile,
-          amount: 400,
-          status: 'pending',
-          applicantCount: 1,
-          applicants: [{ name, birthCertNumber: certNo }],
-          createdAt: serverTimestamp(),
           createdAtMs: ts,
           updatedAt: serverTimestamp()
         };
-        await addDoc(collection(db, 'orders'), orderData);
-        showToast('✅ অর্ডার সফলভাবে জমা হয়েছে! (' + orderId + ')', 'success');
-        $('newOrderForm').reset();
+
+        await addDoc(collection(db, 'orders'), payload);
+
+        // Save pending verification
+        const pendingData = {
+          orderId,
+          amount: total,
+          applicantCount: 1,
+          name,
+          receiverEmail,
+          applicants,
+          paymentMethod: state.paymentMethod || 'cash-in',
+          createdAt: Date.now(),
+          verifiedAt: null,
+          agentLast3: null,
+          emergencyPhone: null
+        };
+        savePending(pendingData);
+
+        showToast(`✅ অর্ডার সফলভাবে জমা হয়েছে! (${orderId})`, 'success');
+        resetOrderForm();
         closeNewOrderModal();
+        showVerifyModal(pendingData, 'fresh');
+
       } catch (err) {
         logErr('Order submit failed:', err);
         let msg = 'অর্ডার জমা দিতে সমস্যা হয়েছে';
@@ -1153,6 +1826,7 @@
       }
     });
 
+    // ===== Chat Listeners =====
     function stopSupportChatListener() { if (supportUnsub) { supportUnsub(); supportUnsub = null; } }
 
     async function ensureSupportChatDoc(user, name) {
@@ -1378,7 +2052,6 @@
     $('groupInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); sendGroupMessage(); } });
 
     // ===== Auth listener =====
-    log('registering onAuthStateChanged');
     onAuthStateChanged(auth, (user) => {
       log('auth state:', user ? (user.email + ' / ' + user.uid) : 'null');
       if (user) {
@@ -1398,19 +2071,16 @@
       }
     });
 
-    // ✅ Safety: module সফলভাবে লোড হয়েছে
     window.__EMB_MODULE_LOADED = true;
     log('Module setup complete ✓');
 
-    // Safety: auth ধীর হলে ৫ সেকেন্ডে লগইন দেখান
     setTimeout(() => {
       if (!bootLoader.classList.contains('hidden')) {
-        log('Auth slow — showing login as fallback');
         showLogin();
       }
     }, 5000);
 
-    // ===== Login form =====
+    // Login form
     $('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = $('loginBtn');
@@ -1444,7 +2114,7 @@
       await signOut(auth).catch(() => {});
     });
 
-    // ===== Tabs =====
+    // Tabs
     const tabButtons = document.querySelectorAll('.tab-btn, .tab-btn-mobile, .bottom-nav-btn');
     const tabPanels = document.querySelectorAll('.tab-panel');
 
@@ -1469,7 +2139,7 @@
     tabButtons.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
     switchTab('profile');
 
-    // ===== data-action handlers =====
+    // data-action handlers
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-action]');
       if (!btn) return;
@@ -1510,7 +2180,6 @@
     });
 
   })().catch((err) => {
-    // IIFE-এর যেকোনো অপ্রত্যাশিত error এখানে ধরা পড়বে
     console.error('[EMB-Dash] Fatal:', err);
     window.__EMB_MODULE_LOADED = true;
     const loader = document.getElementById('bootLoader');
@@ -1528,13 +2197,11 @@
   });
   </script>
 
-  <!-- ===== Fallback (৫ সেকেন্ড পর module না চললে) ===== -->
   <script>
     setTimeout(function () {
-      if (window.__EMB_MODULE_LOADED) return; // module চলেছে, কিছু করার নেই
+      if (window.__EMB_MODULE_LOADED) return;
       var loader = document.getElementById('bootLoader');
       if (!loader) return;
-      // module লোডই হয়নি — সম্ভবত script parsing-এ সমস্যা
       loader.innerHTML =
         '<div class="text-center max-w-sm px-4">' +
           '<div class="w-14 h-14 rounded-2xl bg-rose-500/15 grid place-items-center mb-4 mx-auto">' +
