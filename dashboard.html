@@ -45,27 +45,27 @@
       </div>
 
       <div class="glass-card rounded-2xl p-5 sm:p-7 glow-accent">
-        <form i<form id="loginForm" class="space-y-4">
-  <div>
-    <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">ইমেইল</label>
-    <input type="email" id="loginEmail" required placeholder="example@gmail.com" autocomplete="username"
-      class="w-full px-3.5 py-3 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
-  </div>
-  <div>
-    <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">পাসওয়ার্ড</label>
-    <div class="relative">
-      <input type="password" id="loginPassword" required placeholder="••••••••" autocomplete="current-password"
-        class="w-full px-3.5 py-3 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition pr-10">
-      <button type="button" onclick="togglePassword()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-emerald-400 transition">
-        <i data-lucide="eye" id="eyeIcon" class="w-4 h-4"></i>
-      </button>
-    </div>
-  </div>
-  <button type="submit" id="loginBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-900/40 transition flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
-    <i data-lucide="log-in" class="w-4 h-4"></i>
-    <span id="loginBtnText">সাইন ইন করুন</span>
-  </button>
-</form>
+        <form id="loginForm" class="space-y-4">
+          <div>
+            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">ইমেইল</label>
+            <input type="email" id="loginEmail" required placeholder="example@gmail.com" autocomplete="username"
+              class="w-full px-3.5 py-3 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+          </div>
+          <div>
+            <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">পাসওয়ার্ড</label>
+            <div class="relative">
+              <input type="password" id="loginPassword" required placeholder="••••••••" autocomplete="current-password"
+                class="w-full px-3.5 py-3 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition pr-10">
+              <button type="button" onclick="togglePassword()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-emerald-400 transition">
+                <i data-lucide="eye" id="eyeIcon" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+          <button type="submit" id="loginBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-900/40 transition flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            <span id="loginBtnText">সাইন ইন করুন</span>
+          </button>
+        </form>
 
         <div id="loginError" class="hidden mt-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-300 leading-relaxed break-words"></div>
 
@@ -447,19 +447,18 @@
               class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
           </div>
 
-);
           <div>
             <label class="block text-xs sm:text-sm font-medium text-slate-300 mb-1.5">
-              পেমেন্ট মোব   াইল নম্বর <span class="text-red-400">*</span>
+              পেমেন্ট মোবাইল নম্বর <span class="text-red-400">*</span>
             </label>
-            <input type="tel" id="orderPaymentMobile" required placeholder="01XXXXXXXXX const"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring esc-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
+            <input type="tel" id="orderPaymentMobile" required placeholder="01XXXXXXXXX"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-white outline-none transition">
           </div>
 
-          <input type="hidden" id="orderAgeType" value=" =Minor">
+          <input type="hidden" id="orderAgeType" value="Minor">
 
           <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/70 border border-slate-800">
-            <span class (="text-xs text-slate-400 font-semibold">মূল্য</span>
+            <span class="text-xs text-slate-400 font-semibold">মূল্য</span>
             <span class="text-base sm:text-lg font-extrabold text-emerald-400">৳৪০০</span>
           </div>
 
@@ -492,31 +491,41 @@
 
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[95] hidden max-w-[92vw] rounded-xl px-4 py-3 text-xs font-bold shadow-2xl transition-opacity duration-300"></div>
 
+  <!-- ===== Non-module helpers ===== -->
   <script>
-    lucide.createIcons();
     function togglePassword() {
       const input = document.getElementById('loginPassword');
       const icon = document.getElementById('eyeIcon');
+      if (!input || !icon) return;
       if (input.type === 'password') { input.type = 'text'; icon.setAttribute('data-lucide', 'eye-off'); }
       else { input.type = 'password'; icon.setAttribute('data-lucide', 'eye'); }
-      lucide.createIcons();
+      if (window.lucide) { try { lucide.createIcons(); } catch(e) {} }
     }
+
+    if (window.lucide) { try { lucide.createIcons(); } catch(e) {} }
+
+    // গ্লোবাল error ক্যাপচার
+    window.__EMB_ERRORS = [];
+    window.addEventListener('error', function(e) {
+      if (e.message) window.__EMB_ERRORS.push({ type: 'error', msg: e.message, src: e.filename || '', line: e.lineno || 0 });
+    });
+    window.addEventListener('unhandledrejection', function(e) {
+      window.__EMB_ERRORS.push({ type: 'promise', msg: (e.reason && e.reason.message) ? e.reason.message : String(e.reason) });
+    });
   </script>
 
-  <script type="module">
-    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getAuth, onAuthStateChanged, signOut,
-      signInWithEmailAndPassword, setPersistence, browserLocalPersistence
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
-      getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs,
-      onSnapshot, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  <!-- ===== মূল অ্যাপ্লিকেশন (async IIFE + dynamic import) ===== -->
+  <script>
+  (async function() {
+    'use strict';
 
     const log = (...args) => console.log('[EMB-Dash]', ...args);
     const logErr = (...args) => console.error('[EMB-Dash]', ...args);
 
+    // ✅ Module load flag — fallback ডিটেকশনের জন্য
+    window.__EMB_MODULE_LOADED = false;
+
+    // ===== Firebase কনফিগ =====
     const firebaseConfig = {
       apiKey: "AIzaSyDbNC1ZD67zcwpLHZL3WB41dE_z8WmjbK8",
       authDomain: "emutationbirth.firebaseapp.com",
@@ -526,14 +535,45 @@
       appId: "1:200454817186:web:b28e3cbe6f72a1f4cfdefb"
     };
 
-    /* =========================================================
-       ✅ Cloudinary কনফিগ — আপনার Cloudinary ড্যাশবোর্ড থেকে বসান
-       ========================================================= */
-    const CLOUDINARY_CLOUD_NAME   = "YOUR_CLOUD_NAME";      // ← আপনার cloud name
-    const CLOUDINARY_UPLOAD_PRESET = "YOUR_UPLOAD_PRESET";  // ← unsigned upload preset
-    const CLOUDINARY_FOLDER       = "emb-support/orders";   // ঐচ্ছিক ফোল্ডার
-    /* ========================================================= */
+    // ===== Cloudinary কনফিগ — এখানে বসান =====
+    const CLOUDINARY_CLOUD_NAME    = "YOUR_CLOUD_NAME";
+    const CLOUDINARY_UPLOAD_PRESET = "YOUR_UPLOAD_PRESET";
+    const CLOUDINARY_FOLDER        = "emb-support/orders";
 
+    // ===== ১) Firebase SDK dynamic import =====
+    let initializeApp, getApps, getAuth, onAuthStateChanged, signOut,
+        signInWithEmailAndPassword, setPersistence, browserLocalPersistence,
+        getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc,
+        getDocs, onSnapshot, serverTimestamp, sendPasswordResetEmail;
+
+    try {
+      log('Importing Firebase SDK...');
+      const [appMod, authMod, fsMod] = await Promise.all([
+        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),
+        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")
+      ]);
+
+      ({ initializeApp, getApps } = appMod);
+      ({ getAuth, onAuthStateChanged, signOut, signInWithEmailAndPassword,
+         setPersistence, browserLocalPersistence, sendPasswordResetEmail } = authMod);
+      ({ getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc,
+         getDocs, onSnapshot, serverTimestamp } = fsMod);
+
+      log('Firebase SDK imported ✓');
+    } catch (importErr) {
+      logErr('Firebase SDK import FAILED:', importErr);
+      window.__EMB_MODULE_LOADED = true; // লোড হয়েছে, কিন্তু import ব্যর্থ
+      showFatalError(
+        'Firebase লোড হয়নি',
+        'ইন্টারনেট বা CDN সমস্যা। Wi-Fi বদলে মোবাইল ডেটা দিয়ে চেষ্টা করুন।\n\n' +
+        (importErr && importErr.message ? importErr.message : ''),
+        false
+      );
+      return;
+    }
+
+    // ===== ২) Firebase init =====
     let app, auth, db;
     try {
       app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
@@ -541,17 +581,33 @@
       db = getFirestore(app);
       setPersistence(auth, browserLocalPersistence).catch(e => console.warn('persistence:', e));
       log('Firebase init OK');
-    } catch (e) {
-      logErr('Firebase init FAILED:', e);
-      throw e;
+    } catch (initErr) {
+      logErr('Firebase init FAILED:', initErr);
+      window.__EMB_MODULE_LOADED = true;
+      showFatalError('Firebase init ব্যর্থ', initErr.message || 'Unknown error', false);
+      return;
     }
 
-    const $ = (id) => document.getElementById(ids) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+    // ===== ৩) হেল্পার =====
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
     const toBn = (n) => Number(n || 0).toLocaleString('bn-BD');
 
-    /* =========================================================
-       ✅ Cloudinary আপলোড হেল্পার (unsigned upload)
-       ========================================================= */
+    function showFatalError(title, msg, showReload = true) {
+      const loader = $('bootLoader');
+      if (!loader) return;
+      loader.classList.remove('hidden');
+      loader.innerHTML =
+        '<div class="text-center max-w-sm px-4">' +
+          '<div class="w-14 h-14 rounded-2xl bg-rose-500/15 grid place-items-center mb-4 mx-auto">' +
+            '<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>' +
+          '</div>' +
+          '<p class="text-sm font-bold text-rose-300 mb-2">' + esc(title) + '</p>' +
+          '<p class="text-[11px] text-slate-400 whitespace-pre-wrap leading-relaxed mb-4">' + esc(msg) + '</p>' +
+          (showReload ? '<button onclick="location.reload()" style="padding:10px 22px;border-radius:10px;background:#059669;color:#fff;border:none;font-weight:700;font-size:13px;cursor:pointer">রিফ্রেশ করুন</button>' : '') +
+        '</div>';
+    }
+
     async function uploadToCloudinary(file) {
       if (!CLOUDINARY_CLOUD_NAME || CLOUDINARY_CLOUD_NAME === 'YOUR_CLOUD_NAME') {
         throw new Error('Cloudinary cloud name সেট করা হয়নি');
@@ -559,7 +615,6 @@
       if (!CLOUDINARY_UPLOAD_PRESET || CLOUDINARY_UPLOAD_PRESET === 'YOUR_UPLOAD_PRESET') {
         throw new Error('Cloudinary upload preset সেট করা হয়নি');
       }
-
       const formData = new FormData();
       formData.append('file', file);
       formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
@@ -569,17 +624,14 @@
         `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,
         { method: 'POST', body: formData }
       );
-
       if (!res.ok) {
-        const errJson = await res.json().catch(() => ({}));
-        throw new Error(errJson?.error?.message || 'Cloudinary আপলোড ব্যর্থ');
+        const j = await res.json().catch(() => ({}));
+        throw new Error((j && j.error && j.error.message) || 'Cloudinary আপলোড ব্যর্থ');
       }
-
       const data = await res.json();
       if (!data.secure_url) throw new Error('Cloudinary থেকে URL পাওয়া যায়নি');
       return data.secure_url;
     }
-    /* ========================================================= */
 
     function formatDate(ts) {
       if (!ts) return '—';
@@ -695,27 +747,19 @@
       currentUser = user;
       currentAccount = null;
       isVerifiedUser = false;
-
       try {
-        log('fetching account doc for', user.uid);
         const snap = await getDoc(doc(db, 'accounts', user.uid));
         if (snap.exists()) {
           currentAccount = snap.data();
-          log('account doc found, verifyStatus =', currentAccount.verifyStatus);
           $('profileName').textContent = currentAccount.name || user.displayName || 'ব্যবহারকারী';
           $('profilePhone').textContent = currentAccount.phone || '—';
           $('profileFee').textContent = '৳' + toBn(currentAccount.fee || 930);
           $('profileTrx').textContent = currentAccount.trxId || '—';
-        } else {
-          log('account doc does NOT exist');
         }
-      } catch (e) {
-        logErr('account doc fetch failed:', e.code, e.message);
-      }
+      } catch (e) { logErr('account doc fetch failed:', e.code, e.message); }
 
       const isAdminEmail = (user.email || '').toLowerCase() === 'nopqrshov337@gmail.com';
-      isVerifiedUser = (currentAccount?.verifyStatus === 'verified') || isAdminEmail || currentAccount?.role === 'admin';
-      log('isVerifiedUser =', isVerifiedUser);
+      isVerifiedUser = (currentAccount && currentAccount.verifyStatus === 'verified') || isAdminEmail || (currentAccount && currentAccount.role === 'admin');
 
       const badge = $('verifyBadge');
       if (isVerifiedUser) {
@@ -726,13 +770,11 @@
         badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px] sm:text-xs font-bold';
       }
 
-      const name = currentAccount?.name || user.displayName || 'ব্যবহারকারী';
+      const name = (currentAccount && currentAccount.name) || user.displayName || 'ব্যবহারকারী';
       ensureSupportChatDoc(user, name);
-
       startQueueConfigListener();
       startOrdersListener();
       startSupportChatListener(user);
-
       if (isVerifiedUser) {
         startGroupChatListener(user);
         enableGroupInput(true);
@@ -749,7 +791,6 @@
           addedOrders: Array.isArray(data.addedOrders) ? data.addedOrders : [],
           countOverrides: (data.countOverrides && typeof data.countOverrides === 'object') ? data.countOverrides : {}
         };
-        log('queueConfig updated:', queueConfig.addedOrders.length, 'dummy orders');
         if (currentUser) applyAndRenderOrders();
       }, (err) => logErr('queueConfig listen failed:', err.code, err.message));
     }
@@ -758,20 +799,15 @@
 
     function startOrdersListener() {
       stopOrdersListener();
-
       if (!isVerifiedUser) {
         renderOrdersError('ভেরিফিকেশন পেন্ডিং', 'অ্যাডমিন অনুমোদনের পর আপনার অর্ডার ও অর্ডার স্ট্যাটাস দেখা যাবে।');
         updateStats([]);
         lockQueue();
         return;
       }
-
       const listEl = $('ordersList');
-      if (listEl) listEl.innerHTML = `<div class="text-center py-8"><div class="spinner"></div><p class="text-xs text-slate-500 mt-3">অর্ডার লোড হচ্ছে...</p></div>`;
-
-      log('starting orders listener');
+      if (listEl) listEl.innerHTML = '<div class="text-center py-8"><div class="spinner"></div><p class="text-xs text-slate-500 mt-3">অর্ডার লোড হচ্ছে...</p></div>';
       ordersUnsub = onSnapshot(collection(db, 'orders'), (snap) => {
-        log('orders snapshot received:', snap.size, 'docs');
         allOrdersCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         applyAndRenderOrders();
       }, async (err) => {
@@ -792,27 +828,22 @@
     function applyAndRenderOrders() {
       try {
         const sortDesc = (a, b) => {
-          const ta = a.createdAtMs || (a.createdAt?.seconds ? a.createdAt.seconds * 1000 : 0);
-          const tb = b.createdAtMs || (b.createdAt?.seconds ? b.createdAt.seconds * 1000 : 0);
+          const ta = a.createdAtMs || (a.createdAt && a.createdAt.seconds ? a.createdAt.seconds * 1000 : 0);
+          const tb = b.createdAtMs || (b.createdAt && b.createdAt.seconds ? b.createdAt.seconds * 1000 : 0);
           return tb - ta;
         };
-
         const realProcessed = allOrdersCache.map(o => ({ ...o, _statusNorm: normalizeStatus(o.status) }));
-
         const dummy = (queueConfig.addedOrders || []).map((o, idx) => ({
           ...o,
           id: 'dummy-' + (o.orderId || idx),
           _dummy: true,
           _statusNorm: normalizeStatus(o.status)
         }));
-
         const mine = realProcessed.filter(o => isMineOrder(o)).sort(sortDesc);
         currentMyOrders = mine;
-
         const queueAll = [...realProcessed, ...dummy].sort(sortDesc);
-
         updateStats(mine);
-        renderOrders(mine, currentUser?.email || '');
+        renderOrders(mine, currentUser ? currentUser.email : '');
         renderQueue(queueAll);
       } catch (err) {
         logErr('applyAndRenderOrders error:', err);
@@ -821,7 +852,7 @@
     }
 
     function isMineOrder(o) {
-      const email = (currentUser?.email || '').trim().toLowerCase();
+      const email = ((currentUser && currentUser.email) || '').trim().toLowerCase();
       return [o.accountEmail, o.receiverEmail, o.applicantEmail, o.email]
         .some(v => String(v || '').trim().toLowerCase() === email);
     }
@@ -834,7 +865,6 @@
         const spent = orders
           .filter(o => o._statusNorm !== 'rejected')
           .reduce((sum, o) => sum + (Number(o.amount) || 0), 0);
-
         $('statTotal').textContent = toBn(total);
         $('statPending').textContent = toBn(pending);
         $('statCompleted').textContent = toBn(completed);
@@ -846,12 +876,12 @@
       const listEl = $('ordersList');
       if (!listEl) return;
       if (!orders.length) {
-        listEl.innerHTML = `
-          <div class="text-center py-10">
-            <i data-lucide="inbox" class="w-10 h-10 text-slate-600 mx-auto mb-3"></i>
-            <p class="text-sm font-semibold text-slate-400">কোনো অর্ডার নেই</p>
-            <p class="text-xs text-slate-500 mt-1">এই ইমেইল (<span class="font-mono">${esc(userEmail)}</span>) দিয়ে এখনো কোনো অর্ডার করা হয়নি।</p>
-          </div>`;
+        listEl.innerHTML =
+          '<div class="text-center py-10">' +
+            '<i data-lucide="inbox" class="w-10 h-10 text-slate-600 mx-auto mb-3"></i>' +
+            '<p class="text-sm font-semibold text-slate-400">কোনো অর্ডার নেই</p>' +
+            '<p class="text-xs text-slate-500 mt-1">এই ইমেইল (<span class="font-mono">' + esc(userEmail) + '</span>) দিয়ে এখনো কোনো অর্ডার করা হয়নি।</p>' +
+          '</div>';
         try { lucide.createIcons(); } catch {}
         return;
       }
@@ -863,36 +893,32 @@
       const meta = STATUS_META[o._statusNorm] || STATUS_META.pending;
       const typeLabel = TYPE_LABELS[o.orderType] || 'মিউটেশন আবেদন';
       const recipientCount = o.applicantCount || (Array.isArray(o.applicants) ? o.applicants.length : 1);
-
-      return `
-        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center gap-3 fade-in">
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="font-mono text-xs font-bold text-emerald-400">#${esc(o.orderId || o.id)}</span>
-              <span class="px-2 py-0.5 rounded-full ${meta.cls} text-[10px] font-bold">${meta.label}</span>
-            </div>
-            <p class="text-xs text-slate-400 mt-1">${esc(typeLabel)} • ${toBn(recipientCount)} জন গ্রহীতা</p>
-            <p class="text-[11px] text-slate-500 mt-0.5">${esc(formatDate(o.createdAtMs || o.createdAt))}</p>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <span class="text-sm font-bold text-white">৳${toBn(o.amount || 0)}</span>
-            <button data-action="view-order" data-order-id="${esc(o.id)}"
-              class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition">
-              বিস্তারিত
-            </button>
-          </div>
-        </div>`;
+      return '' +
+        '<div class="rounded-xl bg-slate-900/70 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center gap-3 fade-in">' +
+          '<div class="flex-1 min-w-0">' +
+            '<div class="flex items-center gap-2 flex-wrap">' +
+              '<span class="font-mono text-xs font-bold text-emerald-400">#' + esc(o.orderId || o.id) + '</span>' +
+              '<span class="px-2 py-0.5 rounded-full ' + meta.cls + ' text-[10px] font-bold">' + meta.label + '</span>' +
+            '</div>' +
+            '<p class="text-xs text-slate-400 mt-1">' + esc(typeLabel) + ' • ' + toBn(recipientCount) + ' জন গ্রহীতা</p>' +
+            '<p class="text-[11px] text-slate-500 mt-0.5">' + esc(formatDate(o.createdAtMs || o.createdAt)) + '</p>' +
+          '</div>' +
+          '<div class="flex items-center gap-2 shrink-0">' +
+            '<span class="text-sm font-bold text-white">৳' + toBn(o.amount || 0) + '</span>' +
+            '<button data-action="view-order" data-order-id="' + esc(o.id) + '" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold transition">বিস্তারিত</button>' +
+          '</div>' +
+        '</div>';
     }
 
     function renderOrdersError(title, message) {
       const listEl = $('ordersList');
       if (!listEl) return;
-      listEl.innerHTML = `
-        <div class="text-center py-10">
-          <i data-lucide="alert-triangle" class="w-10 h-10 text-rose-500 mx-auto mb-3"></i>
-          <p class="text-sm font-semibold text-rose-400">${esc(title)}</p>
-          <p class="text-xs text-slate-500 mt-1">${esc(message)}</p>
-        </div>`;
+      listEl.innerHTML =
+        '<div class="text-center py-10">' +
+          '<i data-lucide="alert-triangle" class="w-10 h-10 text-rose-500 mx-auto mb-3"></i>' +
+          '<p class="text-sm font-semibold text-rose-400">' + esc(title) + '</p>' +
+          '<p class="text-xs text-slate-500 mt-1">' + esc(message) + '</p>' +
+        '</div>';
       try { lucide.createIcons(); } catch {}
     }
 
@@ -911,14 +937,11 @@
         const pending = queueAll.filter(o => o._statusNorm === 'pending');
         const processing = queueAll.filter(o => o._statusNorm === 'processing');
         const completed = queueAll.filter(o => o._statusNorm === 'completed');
-
         const ov = queueConfig.countOverrides || {};
         const pick = (key, actual) => (typeof ov[key] === 'number' && !isNaN(ov[key])) ? ov[key] : actual;
-
         $('queuePendingCount').textContent = toBn(pick('pending', pending.length));
         $('queueProcessingCount').textContent = toBn(pick('processing', processing.length));
         $('queueCompletedCount').textContent = toBn(pick('completed', completed.length));
-
         renderQueueList('queuePendingList', pending, 'পেন্ডিং অর্ডার নেই');
         renderQueueList('queueProcessingList', processing, 'প্রসেসিং অর্ডার নেই');
         renderQueueList('queueCompletedList', completed, 'সম্পন্ন অর্ডার নেই');
@@ -929,19 +952,19 @@
       const el = $(elId);
       if (!el) return;
       if (!orders.length) {
-        el.innerHTML = `<p class="text-xs text-slate-500 py-2">${esc(emptyMsg)}</p>`;
+        el.innerHTML = '<p class="text-xs text-slate-500 py-2">' + esc(emptyMsg) + '</p>';
         return;
       }
       el.innerHTML = orders.map(o => {
         const mine = isMineOrder(o);
-        return `
-          <div class="flex items-center justify-between gap-2 rounded-lg bg-slate-900/70 border border-slate-800 px-3 py-2 fade-in">
-            <div class="min-w-0 flex items-center gap-2">
-              <span class="font-mono text-[11px] sm:text-xs font-bold text-emerald-400 truncate">#${esc(o.orderId || o.id)}</span>
-              ${mine ? '<span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 text-[9px] font-bold shrink-0">নিজের</span>' : ''}
-            </div>
-            <span class="text-[10px] text-slate-500 shrink-0">${esc(formatDateTime(o.createdAtMs || o.createdAt))}</span>
-          </div>`;
+        return '' +
+          '<div class="flex items-center justify-between gap-2 rounded-lg bg-slate-900/70 border border-slate-800 px-3 py-2 fade-in">' +
+            '<div class="min-w-0 flex items-center gap-2">' +
+              '<span class="font-mono text-[11px] sm:text-xs font-bold text-emerald-400 truncate">#' + esc(o.orderId || o.id) + '</span>' +
+              (mine ? '<span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 text-[9px] font-bold shrink-0">নিজের</span>' : '') +
+            '</div>' +
+            '<span class="text-[10px] text-slate-500 shrink-0">' + esc(formatDateTime(o.createdAtMs || o.createdAt)) + '</span>' +
+          '</div>';
       }).join('');
     }
 
@@ -949,13 +972,8 @@
       const order = currentMyOrders.find(o => o.id === orderId) ||
                     allOrdersCache.find(o => o.id === orderId);
       if (!order) return;
-
       const meta = STATUS_META[order._statusNorm || normalizeStatus(order.status)] || STATUS_META.pending;
       const typeLabel = TYPE_LABELS[order.orderType] || 'মিউটেশন আবেদন';
-      const accountTypeLabel = order.accountType === 'pending'
-        ? 'পেন্ডিং অর্ডার (৳৫০০)'
-        : (order.accountType === 'new' ? 'নতুন ক্লায়েন্ট (৳৯৩০)' : null);
-
       const pairs = [
         ['অর্ডার আইডি', order.orderId || order.id],
         ['ধরন', typeLabel],
@@ -963,7 +981,8 @@
         ['তারিখ', formatDate(order.createdAtMs || order.createdAt)],
         ['পরিমাণ', '৳' + toBn(order.amount || 0)]
       ];
-      if (accountTypeLabel) pairs.push(['একাউন্ট টাইপ', accountTypeLabel]);
+      if (order.accountType === 'pending') pairs.push(['একাউন্ট টাইপ', 'পেন্ডিং অর্ডার (৳৫০০)']);
+      else if (order.accountType === 'new') pairs.push(['একাউন্ট টাইপ', 'নতুন ক্লায়েন্ট (৳৯৩০)']);
       if (order.transactionId) pairs.push(['TrxID', order.transactionId]);
       if (order.paymentMethod) pairs.push(['পেমেন্ট মাধ্যম', order.paymentMethod]);
       if (order.applicantName) pairs.push(['নাম', order.applicantName]);
@@ -973,11 +992,13 @@
       if (order.phoneNumber || order.landAccountMobile) pairs.push(['মোবাইল', order.phoneNumber || order.landAccountMobile]);
       pairs.push(['গ্রহীতা সংখ্যা', toBn(order.applicantCount || (Array.isArray(order.applicants) ? order.applicants.length : 1))]);
 
-      $('orderDetailsBody').innerHTML = pairs.map(([label, value]) => `
-        <div class="flex justify-between items-start gap-3 text-xs sm:text-sm border-b border-slate-800/60 pb-2">
-          <span class="text-slate-500 shrink-0">${esc(label)}</span>
-          <span class="text-white font-semibold text-right break-words">${esc(value || '—')}</span>
-        </div>`).join('');
+      $('orderDetailsBody').innerHTML = pairs.map(p => {
+        const label = p[0], value = p[1];
+        return '<div class="flex justify-between items-start gap-3 text-xs sm:text-sm border-b border-slate-800/60 pb-2">' +
+          '<span class="text-slate-500 shrink-0">' + esc(label) + '</span>' +
+          '<span class="text-white font-semibold text-right break-words">' + esc(value || '—') + '</span>' +
+        '</div>';
+      }).join('');
 
       $('orderDetailsModal').classList.remove('hidden');
       $('orderDetailsModal').classList.add('flex');
@@ -996,9 +1017,6 @@
       if (e.target.id === 'orderDetailsModal') closeOrderDetails();
     });
 
-    /* =========================================================
-       নতুন অর্ডার মোডাল (Cloudinary আপলোড সহ)
-       ========================================================= */
     const newOrderModal = $('newOrderModal');
 
     function openNewOrderModal() {
@@ -1030,21 +1048,18 @@
         const now = Date.now();
         const recent = allOrdersCache
           .filter(o => String(o.accountEmail || '').toLowerCase() === String(currentUser.email || '').toLowerCase())
-          .map(o => o.createdAtMs || (o.createdAt?.seconds ? o.createdAt.seconds * 1000 : 0))
+          .map(o => o.createdAtMs || (o.createdAt && o.createdAt.seconds ? o.createdAt.seconds * 1000 : 0))
           .filter(t => t > 0)
           .sort((a, b) => b - a)[0];
         if (!recent) return { ok: true };
         const elapsedMin = (now - recent) / 60000;
-        if (elapsedMin < 3) {
-          return { ok: false, remain: Math.ceil(3 - elapsedMin) };
-        }
+        if (elapsedMin < 3) return { ok: false, remain: Math.ceil(3 - elapsedMin) };
         return { ok: true };
       } catch { return { ok: true }; }
     }
 
     $('newOrderForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-
       if (!currentUser) { showToast('আগে লগইন করুন', 'error'); return; }
       if (!isVerifiedUser) { showToast('ভেরিফিকেশনের পর অর্ডার করতে পারবেন', 'warn'); return; }
 
@@ -1061,7 +1076,6 @@
         showToast('সব প্রয়োজনীয় তথ্য পূরণ করুন', 'error');
         return;
       }
-
       if (!certFileInput.files || !certFileInput.files.length) {
         showToast('জন্ম নিবন্ধন সনদের ছবি আপলোড করা বাধ্যতামূলক!', 'error');
         return;
@@ -1075,42 +1089,31 @@
         showToast('ছবির সাইজ ৫MB এর বেশি হতে পারবে না', 'error');
         return;
       }
-
       const rl = await canSubmitOrder();
       if (!rl.ok) {
-        showToast(`অনুগ্রহ করে ${toBn(rl.remain)} মিনিট পর আবার চেষ্টা করুন`, 'warn');
+        showToast('অনুগ্রহ করে ' + toBn(rl.remain) + ' মিনিট পর আবার চেষ্টা করুন', 'warn');
         return;
       }
 
       const submitBtn = $('orderSubmitBtn');
       const submitBtnText = $('orderSubmitBtnText');
       submitBtn.disabled = true;
-      submitBtnText.innerHTML = '<span class="spinner" style="width:14px;height:14px;border-width:2px;vertical-align:-2px"></span> ছবি আপলোড হচ্ছে...';
+      submitBtnText.innerHTML = '<span class="spinner" style="width:14px;height:14px;border-width:2px;vertical-align:-2px"></span> আপলোড হচ্ছে...';
 
       try {
         const ts = Date.now();
-
-        // ১) জন্ম নিবন্ধন সনদের ছবি → Cloudinary
         const certURL = await uploadToCloudinary(certFile);
 
-        // ২) আবেদনকারীর ছবি (ঐচ্ছিক) → Cloudinary
         let photoURL = '';
         if (photoInput.files && photoInput.files.length) {
           const photoFile = photoInput.files[0];
           if (photoFile.type.startsWith('image/') && photoFile.size <= 5 * 1024 * 1024) {
-            try {
-              photoURL = await uploadToCloudinary(photoFile);
-            } catch (photoErr) {
-              logErr('Photo upload failed (continuing):', photoErr);
-              // ঐচ্ছিক ফাইল, তাই ব্যর্থ হলেও অর্ডার চলবে
-            }
+            try { photoURL = await uploadToCloudinary(photoFile); }
+            catch (photoErr) { logErr('Photo upload failed (continuing):', photoErr); }
           }
         }
 
-        // ৩) অর্ডার আইডি
         const orderId = 'MUT' + ts.toString().slice(-8) + Math.random().toString(36).slice(2, 5).toUpperCase();
-
-        // ৪) Firestore-এ সেভ
         const orderData = {
           orderId,
           userId: currentUser.uid,
@@ -1134,13 +1137,10 @@
           createdAtMs: ts,
           updatedAt: serverTimestamp()
         };
-
         await addDoc(collection(db, 'orders'), orderData);
-
-        showToast(`✅ অর্ডার সফলভাবে জমা হয়েছে! (${orderId})`, 'success');
+        showToast('✅ অর্ডার সফলভাবে জমা হয়েছে! (' + orderId + ')', 'success');
         $('newOrderForm').reset();
         closeNewOrderModal();
-
       } catch (err) {
         logErr('Order submit failed:', err);
         let msg = 'অর্ডার জমা দিতে সমস্যা হয়েছে';
@@ -1152,11 +1152,8 @@
         submitBtnText.textContent = 'অর্ডার জমা দিন';
       }
     });
-    /* ========================================================= */
 
-    function stopSupportChatListener() {
-      if (supportUnsub) { supportUnsub(); supportUnsub = null; }
-    }
+    function stopSupportChatListener() { if (supportUnsub) { supportUnsub(); supportUnsub = null; } }
 
     async function ensureSupportChatDoc(user, name) {
       try {
@@ -1164,67 +1161,53 @@
         const snap = await getDoc(ref);
         if (!snap.exists()) {
           await setDoc(ref, {
-            userId: user.uid,
-            userName: name, name,
+            userId: user.uid, userName: name, name,
             userEmail: user.email || '', email: user.email || '',
-            lastMessage: '', lastMsg: '',
-            lastSender: '',
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp()
+            lastMessage: '', lastMsg: '', lastSender: '',
+            createdAt: serverTimestamp(), updatedAt: serverTimestamp()
           });
         } else {
-          await updateDoc(ref, {
-            userName: name, name,
-            userEmail: user.email || '', email: user.email || ''
-          }).catch(() => {});
+          await updateDoc(ref, { userName: name, name, userEmail: user.email || '', email: user.email || '' }).catch(() => {});
         }
       } catch (e) { logErr('ensureSupportChatDoc:', e); }
     }
 
     function msgTime(m) {
       return m.createdAtMs ||
-        (m.createdAt?.seconds ? m.createdAt.seconds * 1000 : 0) ||
-        (m.timestamp?.seconds ? m.timestamp.seconds * 1000 : 0);
+        (m.createdAt && m.createdAt.seconds ? m.createdAt.seconds * 1000 : 0) ||
+        (m.timestamp && m.timestamp.seconds ? m.timestamp.seconds * 1000 : 0);
     }
-
     function timeStr(m) {
       const ms = msgTime(m);
       if (!ms) return '';
       try { return new Date(ms).toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' }); }
       catch { return ''; }
     }
-
     function scrollBottom(box) { try { box.scrollTop = box.scrollHeight; } catch {} }
-
-    function chatLoadingHtml() {
-      return `<div class="text-center py-8"><div class="spinner"></div><p class="text-[11px] text-slate-500 mt-2">মেসেজ লোড হচ্ছে...</p></div>`;
-    }
-
+    function chatLoadingHtml() { return '<div class="text-center py-8"><div class="spinner"></div><p class="text-[11px] text-slate-500 mt-2">মেসেজ লোড হচ্ছে...</p></div>'; }
     function emptyChatHtml(msg) {
-      return `<div class="text-center py-10">
-        <i data-lucide="message-square" class="w-9 h-9 text-slate-700 mx-auto mb-2"></i>
-        <p class="text-xs text-slate-500">${esc(msg)}</p>
-      </div>`;
+      return '<div class="text-center py-10">' +
+        '<i data-lucide="message-square" class="w-9 h-9 text-slate-700 mx-auto mb-2"></i>' +
+        '<p class="text-xs text-slate-500">' + esc(msg) + '</p>' +
+      '</div>';
     }
-
     function leftBubble(name, text, m, isAdmin) {
-      return `<div class="flex flex-col items-start fade-in">
-        <div class="max-w-[85%] rounded-2xl rounded-tl-sm bg-slate-800 border border-slate-700 px-3.5 py-2">
-          <p class="text-[10px] font-bold ${isAdmin ? 'text-emerald-400' : 'text-sky-400'} mb-0.5">${esc(name)}</p>
-          <p class="text-xs sm:text-sm text-slate-100 whitespace-pre-wrap break-words">${esc(text)}</p>
-        </div>
-        <span class="text-[9px] text-slate-600 mt-0.5 ml-1">${esc(timeStr(m))}</span>
-      </div>`;
+      return '<div class="flex flex-col items-start fade-in">' +
+        '<div class="max-w-[85%] rounded-2xl rounded-tl-sm bg-slate-800 border border-slate-700 px-3.5 py-2">' +
+          '<p class="text-[10px] font-bold ' + (isAdmin ? 'text-emerald-400' : 'text-sky-400') + ' mb-0.5">' + esc(name) + '</p>' +
+          '<p class="text-xs sm:text-sm text-slate-100 whitespace-pre-wrap break-words">' + esc(text) + '</p>' +
+        '</div>' +
+        '<span class="text-[9px] text-slate-600 mt-0.5 ml-1">' + esc(timeStr(m)) + '</span>' +
+      '</div>';
     }
-
     function rightBubble(name, text, m) {
-      return `<div class="flex flex-col items-end fade-in">
-        <div class="max-w-[85%] rounded-2xl rounded-tr-sm bg-emerald-600/90 px-3.5 py-2">
-          <p class="text-[10px] font-bold text-emerald-100/90 mb-0.5">${esc(name)}</p>
-          <p class="text-xs sm:text-sm text-white whitespace-pre-wrap break-words">${esc(text)}</p>
-        </div>
-        <span class="text-[9px] text-slate-600 mt-0.5 mr-1">${esc(timeStr(m))}</span>
-      </div>`;
+      return '<div class="flex flex-col items-end fade-in">' +
+        '<div class="max-w-[85%] rounded-2xl rounded-tr-sm bg-emerald-600/90 px-3.5 py-2">' +
+          '<p class="text-[10px] font-bold text-emerald-100/90 mb-0.5">' + esc(name) + '</p>' +
+          '<p class="text-xs sm:text-sm text-white whitespace-pre-wrap break-words">' + esc(text) + '</p>' +
+        '</div>' +
+        '<span class="text-[9px] text-slate-600 mt-0.5 mr-1">' + esc(timeStr(m)) + '</span>' +
+      '</div>';
     }
 
     function startSupportChatListener(user) {
@@ -1232,14 +1215,13 @@
       const box = $('supportMessages');
       if (!box) return;
       box.innerHTML = chatLoadingHtml();
-
       supportUnsub = onSnapshot(collection(db, 'chats', user.uid, 'messages'), (snap) => {
         const msgs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         msgs.sort((a, b) => msgTime(a) - msgTime(b));
         renderSupportMessages(msgs);
       }, (err) => {
         logErr('support chat error:', err.code, err.message);
-        box.innerHTML = `<p class="text-center text-xs text-rose-400 py-6">চ্যাট লোড করা যায়নি</p>`;
+        box.innerHTML = '<p class="text-center text-xs text-rose-400 py-6">চ্যাট লোড করা যায়নি</p>';
       });
     }
 
@@ -1252,7 +1234,7 @@
       }
       box.innerHTML = msgs.map(m => {
         const fromAdmin = m.isAdmin === true || m.sender === 'admin' || m.from === 'admin' || m.role === 'admin';
-        const text = m.text ?? m.message ?? '';
+        const text = m.text != null ? m.text : (m.message != null ? m.message : '');
         if (fromAdmin) return leftBubble('অ্যাডমিন', text, m, true);
         return rightBubble('আপনি', text, m);
       }).join('');
@@ -1267,8 +1249,7 @@
       const user = currentUser;
       if (!user) return;
       inp.value = '';
-      const name = currentAccount?.name || user.displayName || 'ব্যবহারকারী';
-
+      const name = (currentAccount && currentAccount.name) || user.displayName || 'ব্যবহারকারী';
       try {
         await addDoc(collection(db, 'chats', user.uid, 'messages'), {
           text, message: text,
@@ -1280,13 +1261,10 @@
           createdAtMs: Date.now()
         });
         await setDoc(doc(db, 'chats', user.uid), {
-          userId: user.uid,
-          userName: name, name,
+          userId: user.uid, userName: name, name,
           userEmail: user.email || '', email: user.email || '',
-          lastMessage: text, lastMsg: text,
-          lastSender: 'user',
-          lastMessageAt: serverTimestamp(),
-          updatedAt: serverTimestamp()
+          lastMessage: text, lastMsg: text, lastSender: 'user',
+          lastMessageAt: serverTimestamp(), updatedAt: serverTimestamp()
         }, { merge: true });
       } catch (e) {
         logErr('support send failed:', e);
@@ -1294,25 +1272,21 @@
       }
     }
 
-    function stopGroupChatListener() {
-      if (groupUnsub) { groupUnsub(); groupUnsub = null; }
-    }
-
+    function stopGroupChatListener() { if (groupUnsub) { groupUnsub(); groupUnsub = null; } }
     function enableGroupInput(enabled) {
       const inp = $('groupInput'), btn = $('groupSendBtn');
       if (inp) inp.disabled = !enabled;
       if (btn) btn.disabled = !enabled;
       if (btn) btn.classList.toggle('opacity-50', !enabled);
     }
-
     function lockGroupChat() {
       stopGroupChatListener();
       const box = $('groupMessages');
       if (box) {
-        box.innerHTML = `<div class="text-center py-10">
-          <i data-lucide="lock" class="w-9 h-9 text-slate-700 mx-auto mb-2"></i>
-          <p class="text-xs text-slate-500">গ্রুপ চ্যাট শুধু ভেরিফাইড সদস্যদের জন্য।<br>অ্যাডমিন অনুমোদনের পর যোগ দিতে পারবেন।</p>
-        </div>`;
+        box.innerHTML = '<div class="text-center py-10">' +
+          '<i data-lucide="lock" class="w-9 h-9 text-slate-700 mx-auto mb-2"></i>' +
+          '<p class="text-xs text-slate-500">গ্রুপ চ্যাট শুধু ভেরিফাইড সদস্যদের জন্য।<br>অ্যাডমিন অনুমোদনের পর যোগ দিতে পারবেন।</p>' +
+        '</div>';
       }
       enableGroupInput(false);
       try { lucide.createIcons(); } catch {}
@@ -1323,14 +1297,13 @@
       const box = $('groupMessages');
       if (!box) return;
       box.innerHTML = chatLoadingHtml();
-
       groupUnsub = onSnapshot(collection(db, 'groupChats', 'private', 'messages'), (snap) => {
         const msgs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         msgs.sort((a, b) => msgTime(a) - msgTime(b));
         renderGroupMessages(msgs, user);
       }, (err) => {
         logErr('group chat error:', err.code, err.message);
-        box.innerHTML = `<p class="text-center text-xs text-rose-400 py-6">গ্রুপ চ্যাট লোড করা যায়নি (ভেরিফিকেশন প্রয়োজন)</p>`;
+        box.innerHTML = '<p class="text-center text-xs text-rose-400 py-6">গ্রুপ চ্যাট লোড করা যায়নি (ভেরিফিকেশন প্রয়োজন)</p>';
       });
     }
 
@@ -1347,7 +1320,7 @@
         const mine = m.senderUid === uid || m.uid === uid ||
           (m.senderEmail && String(m.senderEmail).toLowerCase() === email);
         const name = m.nickname || m.senderName || m.name || 'সদস্য';
-        const text = m.text ?? m.message ?? '';
+        const text = m.text != null ? m.text : (m.message != null ? m.message : '');
         if (mine) return rightBubble('আপনি', text, m);
         return leftBubble(name, text, m, false);
       }).join('');
@@ -1361,14 +1334,12 @@
       if (!text) return;
       const user = currentUser;
       if (!user) return;
-
       if (!isVerifiedUser) {
         showToast('গ্রুপ চ্যাটে শুধু ভেরিফাইড সদস্যরা মেসেজ পাঠাতে পারবেন', 'warn');
         return;
       }
-
       inp.value = '';
-      const name = currentAccount?.name || user.displayName || 'সদস্য';
+      const name = (currentAccount && currentAccount.name) || user.displayName || 'সদস্য';
       try {
         await addDoc(collection(db, 'groupChats', 'private', 'messages'), {
           text, message: text,
@@ -1385,12 +1356,9 @@
       }
     }
 
-    let chatSub = 'support';
     function switchChatSub(sub) {
-      chatSub = sub;
       $('chatSupportWrap').classList.toggle('hidden', sub !== 'support');
       $('chatGroupWrap').classList.toggle('hidden', sub !== 'group');
-
       const sBtn = $('chatSubSupport'), gBtn = $('chatSubGroup');
       if (sub === 'support') {
         sBtn.className = 'flex-1 px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition bg-emerald-600 text-white';
@@ -1404,12 +1372,12 @@
 
     $('chatSubSupport').addEventListener('click', () => switchChatSub('support'));
     $('chatSubGroup').addEventListener('click', () => switchChatSub('group'));
-
     $('supportSendBtn').addEventListener('click', sendSupportMessage);
     $('supportInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); sendSupportMessage(); } });
     $('groupSendBtn').addEventListener('click', sendGroupMessage);
     $('groupInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); sendGroupMessage(); } });
 
+    // ===== Auth listener =====
     log('registering onAuthStateChanged');
     onAuthStateChanged(auth, (user) => {
       log('auth state:', user ? (user.email + ' / ' + user.uid) : 'null');
@@ -1430,6 +1398,19 @@
       }
     });
 
+    // ✅ Safety: module সফলভাবে লোড হয়েছে
+    window.__EMB_MODULE_LOADED = true;
+    log('Module setup complete ✓');
+
+    // Safety: auth ধীর হলে ৫ সেকেন্ডে লগইন দেখান
+    setTimeout(() => {
+      if (!bootLoader.classList.contains('hidden')) {
+        log('Auth slow — showing login as fallback');
+        showLogin();
+      }
+    }, 5000);
+
+    // ===== Login form =====
     $('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = $('loginBtn');
@@ -1437,17 +1418,12 @@
       const errBox = $('loginError');
       errBox.classList.add('hidden');
       errBox.textContent = '';
-
       const email = $('loginEmail').value.trim();
       const password = $('loginPassword').value;
-
       btn.disabled = true;
       btnText.innerHTML = '<span class="spinner"></span> সাইন ইন হচ্ছে...';
-
       try {
-        log('login attempt:', email);
         await signInWithEmailAndPassword(auth, email, password);
-        log('login success');
       } catch (err) {
         logErr('Login error:', err.code, err.message);
         let msg = 'লগইন করতে সমস্যা হয়েছে।';
@@ -1468,6 +1444,7 @@
       await signOut(auth).catch(() => {});
     });
 
+    // ===== Tabs =====
     const tabButtons = document.querySelectorAll('.tab-btn, .tab-btn-mobile, .bottom-nav-btn');
     const tabPanels = document.querySelectorAll('.tab-panel');
 
@@ -1475,7 +1452,6 @@
       tabPanels.forEach(p => p.classList.add('hidden'));
       const target = $('tab-' + tabName);
       if (target) target.classList.remove('hidden');
-
       tabButtons.forEach(btn => {
         const isActive = btn.dataset.tab === tabName;
         if (btn.classList.contains('bottom-nav-btn')) {
@@ -1493,23 +1469,17 @@
     tabButtons.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
     switchTab('profile');
 
+    // ===== data-action handlers =====
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-action]');
       if (!btn) return;
-
       const action = btn.dataset.action;
-
-      if (action === 'new-order') {
-        openNewOrderModal();
-        return;
-      }
-
+      if (action === 'new-order') { openNewOrderModal(); return; }
       if (action === 'view-order') {
         const orderId = btn.dataset.orderId;
         if (orderId) showOrderDetails(orderId);
         return;
       }
-
       if (action === 'toggle-notification' || action === 'toggle-email') {
         btn.classList.toggle('bg-emerald-600');
         btn.classList.toggle('bg-slate-700');
@@ -1518,20 +1488,15 @@
         showToast('এই সেটিং শীঘ্রই কার্যকর হবে');
         return;
       }
-
       if (action === 'change-password') {
-        if (!currentUser?.email) { showToast('ইমেইলসহ লগইন করুন', 'error'); return; }
+        if (!currentUser || !currentUser.email) { showToast('ইমেইলসহ লগইন করুন', 'error'); return; }
         if (!confirm('পাসওয়ার্ড রিসেট লিংক আপনার ইমেইলে পাঠানো হবে। ঠিক আছে?')) return;
-        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js")
-          .then(({ sendPasswordResetEmail }) => sendPasswordResetEmail(auth, currentUser.email))
+        sendPasswordResetEmail(auth, currentUser.email)
           .then(() => showToast('✅ রিসেট লিংক ইমেইলে পাঠানো হয়েছে', 'success'))
           .catch(err => showToast('পাঠানো যায়নি: ' + err.message, 'error'));
         return;
       }
-
-      const messages = {
-        'edit-profile': 'প্রোফাইল এডিট শীঘ্রই চালু হবে',
-      };
+      const messages = { 'edit-profile': 'প্রোফাইল এডিট শীঘ্রই চালু হবে' };
       showToast(messages[action] || 'শীঘ্রই চালু হবে');
     });
 
@@ -1544,24 +1509,42 @@
       }
     });
 
-    try { lucide.createIcons(); } catch {}
-    log('module setup complete');
+  })().catch((err) => {
+    // IIFE-এর যেকোনো অপ্রত্যাশিত error এখানে ধরা পড়বে
+    console.error('[EMB-Dash] Fatal:', err);
+    window.__EMB_MODULE_LOADED = true;
+    const loader = document.getElementById('bootLoader');
+    if (loader) {
+      loader.classList.remove('hidden');
+      loader.innerHTML = '<div class="text-center max-w-sm px-4">' +
+        '<div class="w-14 h-14 rounded-2xl bg-rose-500/15 grid place-items-center mb-4 mx-auto">' +
+          '<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>' +
+        '</div>' +
+        '<p class="text-sm font-bold text-rose-300 mb-2">লোড করতে সমস্যা হয়েছে</p>' +
+        '<p class="text-[11px] text-slate-400 whitespace-pre-wrap leading-relaxed mb-4">' + (err && err.message ? err.message : String(err)) + '</p>' +
+        '<button onclick="location.reload()" style="padding:10px 22px;border-radius:10px;background:#059669;color:#fff;border:none;font-weight:700;font-size:13px;cursor:pointer">রিফ্রেশ করুন</button>' +
+      '</div>';
+    }
+  });
   </script>
 
+  <!-- ===== Fallback (৫ সেকেন্ড পর module না চললে) ===== -->
   <script>
     setTimeout(function () {
+      if (window.__EMB_MODULE_LOADED) return; // module চলেছে, কিছু করার নেই
       var loader = document.getElementById('bootLoader');
-      if (loader && !loader.classList.contains('hidden')) {
-        console.warn('[EMB-Dash] Fallback triggered: module did not initialize in time');
-        loader.innerHTML =
-          '<div class="w-14 h-14 rounded-2xl bg-rose-500/15 grid place-items-center mb-4">' +
+      if (!loader) return;
+      // module লোডই হয়নি — সম্ভবত script parsing-এ সমস্যা
+      loader.innerHTML =
+        '<div class="text-center max-w-sm px-4">' +
+          '<div class="w-14 h-14 rounded-2xl bg-rose-500/15 grid place-items-center mb-4 mx-auto">' +
             '<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>' +
           '</div>' +
-          '<p class="text-sm font-bold text-rose-300 mb-1">লোড করতে সমস্যা হয়েছে</p>' +
-          '<p class="text-[11px] text-slate-400 text-center px-6 mb-4">ব্রাউজার কনসোল (F12) চেক করুন — লাল এরর থাকলে সেটি আমাকে জানান।</p>' +
-          '<button onclick="location.reload()" style="padding:10px 22px;border-radius:10px;background:#059669;color:#fff;border:none;font-weight:700;font-size:13px;cursor:pointer">রিফ্রেশ করুন</button>';
-      }
-    }, 10000);
+          '<p class="text-sm font-bold text-rose-300 mb-2">লোড করতে সমস্যা হয়েছে</p>' +
+          '<p class="text-[11px] text-slate-400 text-center leading-relaxed mb-3">জাভাস্ক্রিপ্ট চালু হয়নি — সম্ভবত ফাইলে কোনো HTML/JS ভাঙা আছে অথবা নেটওয়ার্ক সমস্যা।</p>' +
+          '<button onclick="location.reload()" style="padding:10px 22px;border-radius:10px;background:#059669;color:#fff;border:none;font-weight:700;font-size:13px;cursor:pointer">রিফ্রেশ করুন</button>' +
+        '</div>';
+    }, 5000);
   </script>
 </body>
 </html>
