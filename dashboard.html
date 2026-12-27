@@ -2030,22 +2030,7 @@
       }
     }
 
-    function switchChatSub(sub) {
-      $('chatSupportWrap').classList.toggle('hidden', sub !== 'support');
-      $('chatGroupWrap').classList.toggle('hidden', sub !== 'group');
-      const sBtn = $('chatSubSupport'), gBtn = $('chatSubGroup');
-      if (sub === 'support') {
-        sBtn.className = 'flex-1 px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition bg-emerald-600 text-white';
-        gBtn.className = 'flex-1 px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition bg-slate-800 text-slate-300 border border-slate-700';
-      } else {
-        gBtn.className = 'flex-1 px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition bg-emerald-600 text-white';
-        sBtn.className = 'flex-1 px-3 py-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition bg-slate-800 text-slate-300 border border-slate-700';
-      }
-      try { lucide.createIcons(); } catch {}
-    }
-
-    $('chatSubSupport').addEventListener('click', () => switchChatSub('support'));
-    $('chatSubGroup').addEventListener('click', () => switchChatSub('group'));
+    
     $('supportSendBtn').addEventListener('click', sendSupportMessage);
     $('supportInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); sendSupportMessage(); } });
     $('groupSendBtn').addEventListener('click', sendGroupMessage);
