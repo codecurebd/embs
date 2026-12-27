@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Update Notice</title>
+  <!-- Bangla Font (Hind Siliguri) -->
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Popup Overlay */
+    .notice-popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      padding: 16px;
+      box-sizing: border-box;
+      font-family: 'Hind Siliguri', sans-serif;
+    }
+
+    /* Popup Card */
+    .notice-popup-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 16px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      animation: popupFadeIn 0.35s ease-out;
+      position: relative;
+      text-align: left;
+    }
+
+    @keyframes popupFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-15px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Header */
+    .notice-popup-header {
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #ffffff;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .notice-popup-header h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .notice-close-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: #ffffff;
+      font-size: 20px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+      line-height: 1;
+    }
+
+    .notice-close-btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    /* Body */
+    .notice-popup-body {
+      padding: 20px 22px;
+      color: #1e293b;
+      font-size: 15.5px;
+      line-height: 1.65;
+      max-height: 65vh;
+      overflow-y: auto;
+    }
+
+    .notice-popup-body p {
+      margin: 0 0 12px;
+    }
+
+    .notice-highlight-box {
+      background: #f0fdfa;
+      border-left: 4px solid #0d9488;
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin: 14px 0;
+      font-size: 15px;
+      color: #134e4a;
+      font-weight: 500;
+    }
+
+    .notice-popup-body strong {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .notice-popup-footer {
+      padding: 14px 22px 20px;
+      display: flex;
+      justify-content: flex-end;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .notice-ok-btn {
+      background: #0d9488;
+      color: #ffffff;
+      border: none;
+      padding: 10px 26px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: 'Hind Siliguri', sans-serif;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .notice-ok-btn:hover {
+      background: #0f766e;
+    }
+
+    .notice-ok-btn:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HTML Popup Div -->
+  <div id="serviceNoticePopup" class="notice-popup-overlay">
+    <div class="notice-popup-box" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+      
+      <div class="notice-popup-header">
+        <h3 id="noticeTitle">গুরুত্বপূর্ণ বিজ্ঞপ্তি ও আন্তরিক অনুরোধ</h3>
+        <button type="button" class="notice-close-btn" onclick="closeServicePopup()" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="notice-popup-body">
+        <p><strong>সম্মানিত গ্রাহকবৃন্দ, আসসালামু আলাইকুম।</strong></p>
+
+        <p>আমরা আপনাদের একটি বিষয় পরিষ্কারভাবে জানাতে চাই—<strong>আমাদের মাধ্যমে কখনোই কারো সাথে কোনো ধরনের প্রতারণা করা হয়নি।</strong> যাঁরা আমাদের সাথে আগে কাজ করেছেন, তাঁরা ভালোভাবেই জানেন যে আমরা সবসময় সর্বোচ্চ আন্তরিকতার সাথে সঠিক সেবা দেওয়ার চেষ্টা করে থাকি।</p>
+
+        <div class="notice-highlight-box">
+          গত আপডেটের পর সমস্যাটি সমাধান করতে কিছুটা সময় লেগে গিয়েছিল। সিস্টেম ঠিক হওয়ার পর <strong>৬০+ অর্ডারের মধ্যে ১৮টি অর্ডার</strong> ইতোমধ্যেই সম্পন্ন করে দেওয়া হয়েছে।
+        </div>
+
+        <p>দুর্ভাগ্যবশত, এরপর সার্ভারে পুনরায় একাধিক আপডেট ও বাগ প্যাচ (Bug Patches) আসার কারণে আবারও আমাদের কাজে সাময়িক জটিলতা সৃষ্টি হয়েছে। বর্তমানে আমাদের <strong>সিস্টেম ফিক্সিংয়ের কাজ চলমান</strong> রয়েছে।</p>
+
+        <p>ব্যবসাটিকে সঠিকভাবে ও দীর্ঘমেয়াদে এগিয়ে নেওয়ার জন্য আমরাও এখানে বড় অঙ্কের অর্থ বিনিয়োগ করেছি। তাই অনুগ্রহ করে কেউ রাগ বা ভুল বোঝাবুঝি করবেন না ভাই। যাঁদের কাজ এখনো সম্পন্ন করে দেওয়ার সুযোগ হয়নি, তাঁরা আমাদের কাছে <strong>সর্বোচ্চ সম্মানের ব্যক্তি</strong>।</p>
+
+        <p>দয়া করে আমাদের কিছুটা সময় দিয়ে সহযোগিতা করুন। সারা বাংলাদেশে এই কাজটি যখন হচ্ছে, তখন সবার আগেই আমাদের এখানেই এটি শুরু হয়েছিল। ইনশাআল্লাহ, খুব শীঘ্রই আরও শক্তিশালীভাবে আমরা ফিরবো—যাতে আপনাদের সাথে আমাদের সম্পর্ক স্থায়ীভাবে অটুট থাকে।</p>
+
+        <p style="margin-bottom: 0; font-weight: 600; color: #0f766e;">আপনার ধৈর্য ও আস্থার জন্য আন্তরিক ধন্যবাদ।</p>
+      </div>
+
+      <div class="notice-popup-footer">
+        <button type="button" class="notice-ok-btn" onclick="closeServicePopup()">বুঝেছি, ধন্যবাদ</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JavaScript to Close Popup -->
+  <script>
+    function closeServicePopup() {
+      const popup = document.getElementById('serviceNoticePopup');
+      if (popup) {
+        popup.style.display = 'none';
+      }
+    }
+
+    // Popup er baire click korle close hobe
+    window.addEventListener('click', function(event) {
+      const popup = document.getElementById('serviceNoticePopup');
+      if (event.target === popup) {
+        closeServicePopup();
+      }
+    });
+  </script>
+
+</body>
+</html>
